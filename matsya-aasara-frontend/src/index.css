@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ocean-950: #07192f;
+  --color-ocean-900: #0b2545;
+  --color-ocean-800: #133c55;
+  --color-ocean-700: #1c5170;
+  --color-teal-700: #0b6665;
+  --color-teal-600: #0e7c7b;
+  --color-teal-500: #14919b;
+  --color-teal-100: #d9f2f2;
+  --color-teal-50: #eefafa;
+  --color-sand-50: #f4f7fa;
+  --color-sand-100: #e8eef4;
+  --color-sand-200: #d6e0ea;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f4f7fa;
+  color: #102a43;
+}
+
+@layer base {
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+.coastal-hero-bg {
+  background: radial-gradient(circle at 85% 20%, rgba(20, 145, 155, 0.28), transparent 46%),
+    radial-gradient(circle at 12% 90%, rgba(28, 81, 112, 0.45), transparent 50%),
+    linear-gradient(135deg, #07192f 0%, #0b2545 52%, #133c55 100%);
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@keyframes wave-bar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-wave-bar {
+  animation: wave-bar 0.9s ease-in-out infinite;
+}

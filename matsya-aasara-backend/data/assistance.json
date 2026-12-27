@@ -1,0 +1,48 @@
+
+{
+  "last_verified": "2026-12-27",
+  "state": "Andhra Pradesh",
+  "schemes": [
+    {
+      "id": "GAIS_PMMSY_AP_2026_27",
+      "name": "Group Accident Insurance Scheme",
+      "parent_scheme": "Pradhan Mantri Matsya Sampada Yojana",
+      "category": "accident_insurance",
+      "status": "reported_for_current_policy_period",
+      "valid_from": "2026-06-01",
+      "valid_until": "2027-05-31",
+      "benefits": {
+        "accidental_death": 500000,
+        "permanent_total_disability": 500000,
+        "permanent_partial_disability": 250000,
+        "accidental_hospitalization": 25000,
+        "currency": "INR"
+      },
+      "claim_timelines": {
+        "accident_intimation_days": 120,
+        "complete_claim_submission_days": 180
+      },
+      "eligibility_notes": [
+        "Coverage is subject to the applicable insurance policy terms.",
+        "The fisherman must meet the policy's coverage and eligibility conditions.",
+        "A missing-person incident alone does not establish an insurance claim."
+      ],
+      "application_notes": [
+        "Contact the local Fisheries Department to confirm coverage.",
+        "Request the current official claim checklist.",
+        "Confirm the claim submission procedure and applicable deadlines."
+      ],
+      "unverified_information": [
+        "Individual enrollment status",
+        "Exact document checklist",
+        "Claim approval",
+        "Current claim processing status"
+      ],
+      "source": {
+        "title": "PIB - Fishermen Insurance Claims in Andhra Pradesh under GAIS",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2291002&lang=2&reg=48",
+        "published": "2026-07-29"
+      }
+    }
+  ]
+}
