@@ -141,6 +141,31 @@ export interface VoiceConversationResponse {
   conversation_id: number;
 }
 
+export interface ConversationSummary {
+  id: number;
+  title: string;
+  language: string;
+  created_at: string | null;
+}
+
+export interface ConversationsListResponse {
+  success: boolean;
+  conversations: ConversationSummary[];
+}
+
+export interface ConversationMessage {
+  id: number;
+  role: 'user' | 'assistant';
+  content: string;
+  created_at: string | null;
+}
+
+export interface ConversationDetailsResponse {
+  success: boolean;
+  conversation_id: number;
+  messages: ConversationMessage[];
+}
+
 export interface VoiceTranscribeResponse {
   success: boolean;
   transcript: string;

@@ -1,3 +1,4 @@
+
 import {
   AudioLines,
   MessageSquarePlus,
@@ -9,6 +10,7 @@ import {
   Upload,
   Volume2,
   VolumeX,
+  History,
 } from 'lucide-react';
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { AlertBanner } from '../components/AlertBanner';
@@ -16,6 +18,7 @@ import { LoadingSpinner } from '../components/LoadingSpinner';
 import { WaveformVisualizer } from '../components/WaveformVisualizer';
 import { useApp } from '../context/AppContext';
 import { api, ApiError } from '../services/api';
+import type { ConversationSummary } from '../types/api';
 import {
   base64AudioToUrl,
   startWavRecording,
@@ -39,6 +42,8 @@ export function VoiceAssistantPage() {
   const [mode, setMode] = useState<VoiceMode>('chat');
   const [conversationId, setConversationId] = useState<number | null>(null);
   const [turns, setTurns] = useState<VoiceTurn[]>([]);
+  const [conversations, setConversations] = useState<ConversationSummary[]>([]);
+  const [loadingHistory, setLoadingHistory] = useState(false);
   const [recording, setRecording] = useState(false);
   const [recordSeconds, setRecordSeconds] = useState(0);
   const [processing, setProcessing] = useState(false);
@@ -53,6 +58,24 @@ export function VoiceAssistantPage() {
   const audioUrlsRef = useRef<string[]>([]);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const historyEndRef = useRef<HTMLDivElement | null>(null);
+
+  // Load all previous conversations
+  const loadConversations = async () => {
+    setLoadingHistory(true);
+
+    try {
+      const res = await api.getConversations();
+      setConversations(res.conversations || []);
+    } catch (err) {
+      console.error('Could not load conversation history:', err);
+    } finally {
+      setLoadingHistory(false);
+    }
+  };
+
+  useEffect(() => {
+    void loadConversations();
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -77,20 +100,30 @@ export function VoiceAssistantPage() {
 
   const ensureConversation = async (): Promise<number> => {
     if (conversationId !== null) return conversationId;
+
     const res = await api.createConversation();
     setConversationId(res.conversation_id);
+    await loadConversations();
+
     return res.conversation_id;
   };
 
+  // Start a completely new conversation
   const handleNewConversation = async () => {
+    if (processing || recording) return;
+
     setError(null);
     audioRef.current?.pause();
     setPlayingTurnId(null);
     setProcessing(true);
+
     try {
       const res = await api.createConversation();
+
       setConversationId(res.conversation_id);
       setTurns([]);
+
+      await loadConversations();
     } catch (err) {
       setError(
         err instanceof ApiError
@@ -102,6 +135,55 @@ export function VoiceAssistantPage() {
     }
   };
 
+  // Open an existing conversation and load its messages
+  const handleOpenConversation = async (id: number) => {
+    if (processing || recording || conversationId === id) return;
+
+    setError(null);
+    audioRef.current?.pause();
+    setPlayingTurnId(null);
+    setProcessing(true);
+
+    try {
+      const res = await api.getConversationMessages(id);
+
+      const messages = res.messages || [];
+
+      const loadedTurns: VoiceTurn[] = messages
+        .filter((message) => message.role === 'user')
+        .map((message) => {
+          const nextAssistant = messages.find(
+            (item) => item.role === 'assistant' && item.id > message.id
+          );
+
+          return {
+            id: String(message.id),
+            mode: 'chat',
+            transcript: message.content,
+            response: nextAssistant?.content,
+            timestamp: message.created_at
+              ? new Date(message.created_at).toLocaleTimeString([], {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })
+              : '',
+          };
+        });
+
+      setConversationId(id);
+      setTurns(loadedTurns);
+    } catch (err) {
+      setError(
+        err instanceof ApiError
+          ? err.message
+          : 'Could not load this conversation.'
+      );
+    } finally {
+      setProcessing(false);
+    }
+  };
+
+  // Play assistant audio
   const playTurnAudio = (turnId: string, url: string) => {
     if (audioRef.current && playingTurnId === turnId) {
       audioRef.current.pause();
@@ -120,6 +202,7 @@ export function VoiceAssistantPage() {
     audio.onended = () => {
       setPlayingTurnId(null);
     };
+
     audio.onerror = () => {
       setPlayingTurnId(null);
       setError(t.voice.noAudioSupport);
@@ -130,13 +213,18 @@ export function VoiceAssistantPage() {
     });
   };
 
-  const processAudioBlob = async (blob: Blob, filename = 'recording.wav') => {
+  // Process recorded or uploaded audio
+  const processAudioBlob = async (
+    blob: Blob,
+    filename = 'recording.wav'
+  ) => {
     setError(null);
     setProcessing(true);
 
     try {
       if (mode === 'transcribe') {
         const res = await api.transcribeAudio(blob, filename);
+
         setTurns((prev) => [
           ...prev,
           {
@@ -151,13 +239,17 @@ export function VoiceAssistantPage() {
         ]);
       } else {
         const activeConvId = await ensureConversation();
+
         const res = await api.voiceChat(blob, activeConvId, filename);
+
         const url = res.audio
           ? base64AudioToUrl(res.audio, res.audio_format || 'wav')
           : undefined;
+
         if (url) audioUrlsRef.current.push(url);
 
         const newTurnId = `${Date.now()}`;
+
         setTurns((prev) => [
           ...prev,
           {
@@ -176,6 +268,8 @@ export function VoiceAssistantPage() {
         if (url && autoPlay) {
           playTurnAudio(newTurnId, url);
         }
+
+        await loadConversations();
       }
     } catch (err) {
       setError(
@@ -188,8 +282,10 @@ export function VoiceAssistantPage() {
     }
   };
 
+  // Microphone recording
   const handleMicToggle = async () => {
     if (processing) return;
+
     setError(null);
 
     if (recording && recorderRef.current) {
@@ -205,6 +301,7 @@ export function VoiceAssistantPage() {
       } catch {
         setError('Could not finalize the recording. Please try again.');
       }
+
       return;
     }
 
@@ -213,10 +310,12 @@ export function VoiceAssistantPage() {
 
     try {
       const handle = await startWavRecording();
+
       recorderRef.current = handle;
       setAnalyser(handle.getAnalyser());
       setRecording(true);
       setRecordSeconds(0);
+
       timerRef.current = window.setInterval(() => {
         setRecordSeconds((s) => s + 1);
       }, 1000);
@@ -233,17 +332,30 @@ export function VoiceAssistantPage() {
     stopTimer();
   };
 
+  // Upload audio file
   const handleFileUpload = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = '';
+
     if (!file) return;
+
     await processAudioBlob(file, file.name);
   };
 
   const formatDuration = (totalSeconds: number) => {
     const mins = Math.floor(totalSeconds / 60);
     const secs = totalSeconds % 60;
+
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  };
+
+  const formatConversationDate = (date: string | null) => {
+    if (!date) return '';
+
+    return new Date(date).toLocaleDateString([], {
+      day: '2-digit',
+      month: 'short',
+    });
   };
 
   return (
@@ -254,6 +366,7 @@ export function VoiceAssistantPage() {
           <h1 className="text-2xl font-extrabold tracking-tight text-ocean-900 sm:text-3xl">
             {t.voice.title}
           </h1>
+
           <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-600">
             {t.voice.subtitle}
           </p>
@@ -266,13 +379,13 @@ export function VoiceAssistantPage() {
           className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-sand-200 bg-white px-4 py-2.5 text-sm font-semibold text-ocean-900 shadow-xs transition hover:border-teal-500 hover:text-teal-700 disabled:opacity-50"
         >
           <MessageSquarePlus className="h-4 w-4" aria-hidden="true" />
-          {t.voice.newConversation}
+          New Conversation
         </button>
       </div>
 
       {/* Controls Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sand-200 bg-white p-3.5 shadow-xs">
-        <div className="inline-flex rounded-xl bg-sand-50 p-1 border border-sand-100">
+        <div className="inline-flex rounded-xl border border-sand-100 bg-sand-50 p-1">
           <button
             type="button"
             onClick={() => setMode('chat')}
@@ -286,6 +399,7 @@ export function VoiceAssistantPage() {
             <AudioLines className="h-4 w-4" aria-hidden="true" />
             {t.voice.modeChat}
           </button>
+
           <button
             type="button"
             onClick={() => setMode('transcribe')}
@@ -302,10 +416,12 @@ export function VoiceAssistantPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
-          <span className="rounded-lg bg-sand-50 px-3 py-1.5 font-medium border border-sand-100">
+          <span className="rounded-lg border border-sand-100 bg-sand-50 px-3 py-1.5 font-medium">
             {t.voice.conversationLabel}:{' '}
             <strong className="text-ocean-900">
-              {conversationId !== null ? `#${conversationId}` : t.voice.noConversation}
+              {conversationId !== null
+                ? `#${conversationId}`
+                : t.voice.noConversation}
             </strong>
           </span>
 
@@ -328,23 +444,83 @@ export function VoiceAssistantPage() {
         </div>
       </div>
 
-      {error && (
-        <AlertBanner variant="error">{error}</AlertBanner>
-      )}
+      {error && <AlertBanner variant="error">{error}</AlertBanner>}
 
-      {/* Main Split Studio */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Mic Control Panel */}
-        <section className="flex flex-col items-center justify-center rounded-2xl border border-sand-200 bg-white p-6 text-center shadow-xs lg:col-span-5 lg:p-8">
+      {/* Main Layout */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        {/* Conversation Sidebar */}
+        <aside className="flex min-h-[300px] flex-col overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-xs lg:col-span-3">
+          <div className="flex items-center justify-between border-b border-sand-100 px-4 py-4">
+            <div className="flex items-center gap-2">
+              <History className="h-4 w-4 text-teal-700" />
+              <h2 className="text-sm font-bold text-ocean-900">
+                Chat History
+              </h2>
+            </div>
+
+            <span className="rounded-full bg-sand-50 px-2 py-1 text-xs font-semibold text-slate-500">
+              {conversations.length}
+            </span>
+          </div>
+
+          <div className="flex-1 space-y-2 overflow-y-auto p-3">
+            {loadingHistory ? (
+              <div className="flex justify-center py-8">
+                <LoadingSpinner size="sm" />
+              </div>
+            ) : conversations.length === 0 ? (
+              <div className="px-3 py-8 text-center">
+                <MessageSquarePlus className="mx-auto h-8 w-8 text-slate-300" />
+                <p className="mt-3 text-sm font-semibold text-slate-600">
+                  No conversations yet
+                </p>
+                <p className="mt-1 text-xs text-slate-400">
+                  Your previous chats will appear here.
+                </p>
+              </div>
+            ) : (
+              conversations.map((conversation) => (
+                <button
+                  key={conversation.id}
+                  type="button"
+                  disabled={processing || recording}
+                  onClick={() => void handleOpenConversation(conversation.id)}
+                  className={`w-full rounded-xl border p-3 text-left transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                    conversationId === conversation.id
+                      ? 'border-teal-300 bg-teal-50'
+                      : 'border-transparent bg-sand-50 hover:border-sand-200 hover:bg-sand-100'
+                  }`}
+                >
+                  <p className="truncate text-sm font-semibold text-ocean-900">
+                    {conversation.title || 'New conversation'}
+                  </p>
+
+                  <div className="mt-2 flex items-center justify-between gap-2">
+                    <span className="text-[11px] text-slate-500">
+                      {formatConversationDate(conversation.created_at)}
+                    </span>
+
+                    <span className="text-[10px] font-medium text-teal-700">
+                      #{conversation.id}
+                    </span>
+                  </div>
+                </button>
+              ))
+            )}
+          </div>
+        </aside>
+
+        {/* Microphone Panel */}
+        <section className="flex flex-col items-center justify-center rounded-2xl border border-sand-200 bg-white p-6 text-center shadow-xs lg:col-span-4 lg:p-8">
           <p className="mb-5 text-xs font-semibold uppercase tracking-wider text-teal-700">
             {t.voice.tipLanguage}
           </p>
 
-          {/* Mic Button with Pulse Ring */}
           <div className="relative flex h-36 w-36 items-center justify-center">
             {recording && (
-              <span className="absolute inset-0 rounded-full bg-rose-400/35 animate-pulse-ring" />
+              <span className="absolute inset-0 animate-pulse-ring rounded-full bg-rose-400/35" />
             )}
+
             <button
               type="button"
               onClick={() => void handleMicToggle()}
@@ -374,8 +550,8 @@ export function VoiceAssistantPage() {
             {processing
               ? t.voice.processing
               : recording
-              ? `${t.voice.listening} (${formatDuration(recordSeconds)})`
-              : t.voice.tapToSpeak}
+                ? `${t.voice.listening} (${formatDuration(recordSeconds)})`
+                : t.voice.tapToSpeak}
           </p>
 
           {recording && (
@@ -388,7 +564,7 @@ export function VoiceAssistantPage() {
             </button>
           )}
 
-          {/* Upload Audio File fallback */}
+          {/* Audio Upload */}
           <div className="mt-6 w-full border-t border-sand-100 pt-5">
             <input
               ref={fileInputRef}
@@ -397,6 +573,7 @@ export function VoiceAssistantPage() {
               onChange={(e) => void handleFileUpload(e)}
               className="hidden"
             />
+
             <button
               type="button"
               disabled={recording || processing}
@@ -413,11 +590,12 @@ export function VoiceAssistantPage() {
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
               {t.voice.samplePromptsTitle}
             </p>
+
             <ul className="mt-2.5 space-y-2">
               {t.voice.samplePrompts.map((prompt, idx) => (
                 <li
                   key={idx}
-                  className="rounded-lg bg-sand-50 px-3 py-2 text-xs leading-relaxed text-slate-700 border border-sand-100"
+                  className="rounded-lg border border-sand-100 bg-sand-50 px-3 py-2 text-xs leading-relaxed text-slate-700"
                 >
                   “{prompt}”
                 </li>
@@ -426,26 +604,31 @@ export function VoiceAssistantPage() {
           </div>
         </section>
 
-        {/* Conversation History */}
-        <section className="flex min-h-[420px] flex-col rounded-2xl border border-sand-200 bg-white shadow-xs lg:col-span-7">
+        {/* Current Conversation Messages */}
+        <section className="flex min-h-[420px] flex-col rounded-2xl border border-sand-200 bg-white shadow-xs lg:col-span-5">
           <div className="flex items-center justify-between border-b border-sand-100 px-5 py-3.5">
             <h2 className="text-sm font-bold text-ocean-900">
               {t.voice.assistantReply} · {turns.length}
             </h2>
+
             {conversationId !== null && (
-              <span className="font-mono text-xs text-slate-500">ID #{conversationId}</span>
+              <span className="font-mono text-xs text-slate-500">
+                ID #{conversationId}
+              </span>
             )}
           </div>
 
-          <div className="flex-1 space-y-4 overflow-y-auto p-5 max-h-[560px]">
+          <div className="max-h-[650px] flex-1 space-y-4 overflow-y-auto p-5">
             {turns.length === 0 && !processing ? (
-              <div className="flex h-full min-h-[300px] flex-col items-center justify-center text-center px-6">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-teal-600 border border-teal-100">
+              <div className="flex h-full min-h-[300px] flex-col items-center justify-center px-6 text-center">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-teal-100 bg-teal-50 text-teal-600">
                   <AudioLines className="h-7 w-7" aria-hidden="true" />
                 </div>
+
                 <h3 className="mt-4 text-base font-bold text-ocean-900">
                   {t.voice.emptyHistoryTitle}
                 </h3>
+
                 <p className="mt-1.5 max-w-md text-sm leading-relaxed text-slate-500">
                   {t.voice.emptyHistoryDesc}
                 </p>
@@ -453,32 +636,38 @@ export function VoiceAssistantPage() {
             ) : (
               turns.map((turn) => (
                 <div key={turn.id} className="space-y-3">
-                  {/* User Transcript Bubble */}
+                  {/* User Message */}
                   <div className="flex justify-end">
-                    <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-ocean-900 px-4 py-3 text-white shadow-xs">
+                    <div className="max-w-[90%] rounded-2xl rounded-tr-sm bg-ocean-900 px-4 py-3 text-white shadow-xs">
                       <div className="mb-1 flex items-center justify-between gap-3 text-[11px] text-teal-200">
                         <span className="font-semibold">
                           {turn.mode === 'transcribe'
                             ? t.voice.transcribedOnlyLabel
                             : t.voice.youSaid}
                         </span>
+
                         <span>{turn.timestamp}</span>
                       </div>
-                      <p className="text-sm leading-relaxed whitespace-pre-wrap">
+
+                      <p className="whitespace-pre-wrap text-sm leading-relaxed">
                         {turn.transcript}
                       </p>
                     </div>
                   </div>
 
-                  {/* Assistant Response Bubble */}
+                  {/* Assistant Message */}
                   {turn.response && (
                     <div className="flex justify-start">
-                      <div className="max-w-[88%] rounded-2xl rounded-tl-sm border border-teal-200 bg-teal-50/60 px-4 py-3 text-ocean-900 shadow-xs">
+                      <div className="max-w-[92%] rounded-2xl rounded-tl-sm border border-teal-200 bg-teal-50/60 px-4 py-3 text-ocean-900 shadow-xs">
                         <div className="mb-1 flex items-center justify-between gap-3 text-[11px] text-teal-800">
-                          <span className="font-bold">{t.voice.assistantReply}</span>
+                          <span className="font-bold">
+                            {t.voice.assistantReply}
+                          </span>
+
                           <span>{turn.timestamp}</span>
                         </div>
-                        <p className="text-sm leading-relaxed whitespace-pre-wrap">
+
+                        <p className="whitespace-pre-wrap text-sm leading-relaxed">
                           {turn.response}
                         </p>
 
@@ -486,17 +675,19 @@ export function VoiceAssistantPage() {
                           <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-teal-200/70 pt-2.5">
                             <button
                               type="button"
-                              onClick={() => playTurnAudio(turn.id, turn.audioUrl!)}
+                              onClick={() =>
+                                playTurnAudio(turn.id, turn.audioUrl!)
+                              }
                               className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-teal-600"
                             >
                               {playingTurnId === turn.id ? (
                                 <>
-                                  <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                                  <Pause className="h-3.5 w-3.5" />
                                   {t.voice.pauseAudio}
                                 </>
                               ) : (
                                 <>
-                                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                                  <Play className="h-3.5 w-3.5" />
                                   {t.voice.playAudio}
                                 </>
                               )}
@@ -508,16 +699,21 @@ export function VoiceAssistantPage() {
                                 if (audioRef.current) {
                                   audioRef.current.pause();
                                 }
+
                                 setPlayingTurnId(null);
                                 playTurnAudio(turn.id, turn.audioUrl!);
                               }}
                               className="inline-flex items-center gap-1 rounded-lg border border-teal-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-teal-800 hover:bg-teal-50"
                             >
-                              <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                              <RotateCcw className="h-3 w-3" />
                               {t.voice.replayAudio}
                             </button>
 
-                            <audio controls src={turn.audioUrl} className="mt-1 h-8 w-full max-w-[260px]" />
+                            <audio
+                              controls
+                              src={turn.audioUrl}
+                              className="mt-1 h-8 w-full max-w-[260px]"
+                            />
                           </div>
                         )}
                       </div>
@@ -530,7 +726,11 @@ export function VoiceAssistantPage() {
             {processing && (
               <div className="flex justify-start">
                 <div className="rounded-2xl border border-sand-200 bg-sand-50 px-5 py-3">
-                  <LoadingSpinner size="sm" label={t.voice.processing} className="flex-row" />
+                  <LoadingSpinner
+                    size="sm"
+                    label={t.voice.processing}
+                    className="flex-row"
+                  />
                 </div>
               </div>
             )}

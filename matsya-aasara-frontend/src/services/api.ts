@@ -14,6 +14,8 @@ import type {
   VoiceChatResponse,
   VoiceConversationResponse,
   VoiceTranscribeResponse,
+  ConversationsListResponse,
+  ConversationDetailsResponse,
 } from '../types/api';
 
 export const API_BASE_URL = (
@@ -175,6 +177,18 @@ export const api = {
     });
   },
 
+    // Conversation History
+  getConversations(): Promise<ConversationsListResponse> {
+    return request<ConversationsListResponse>('/api/voice/conversations');
+  },
+
+  getConversationMessages(
+    conversationId: number
+  ): Promise<ConversationDetailsResponse> {
+    return request<ConversationDetailsResponse>(
+      `/api/voice/conversations/${conversationId}`
+    );
+  },
   transcribeAudio(audioBlob: Blob, filename = 'recording.wav'): Promise<VoiceTranscribeResponse> {
     const formData = new FormData();
     formData.append('audio', audioBlob, filename);

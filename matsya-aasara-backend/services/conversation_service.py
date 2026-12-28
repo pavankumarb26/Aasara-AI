@@ -67,3 +67,62 @@ def conversation_exists(conversation_id):
 
     finally:
         db.close()
+def get_all_conversations():
+    db = SessionLocal()
+
+    try:
+        conversations = (
+            db.query(Conversation)
+            .order_by(Conversation.created_at.desc())
+            .all()
+        )
+
+        result = []
+
+        for conversation in conversations:
+            first_message = (
+                db.query(Message)
+                .filter(
+                    Message.conversation_id == conversation.id,
+                    Message.role == "user"
+                )
+                .order_by(Message.id)
+                .first()
+            )
+
+            result.append({
+                "id": conversation.id,
+                "language": conversation.language,
+                "created_at": conversation.created_at.isoformat() if conversation.created_at else None,
+                "title": first_message.content[:50] if first_message else "New conversation"
+            })
+
+        return result
+
+    finally:
+        db.close()
+
+
+def get_conversation_messages(conversation_id):
+    db = SessionLocal()
+
+    try:
+        messages = (
+            db.query(Message)
+            .filter(Message.conversation_id == conversation_id)
+            .order_by(Message.id)
+            .all()
+        )
+
+        return [
+            {
+                "id": message.id,
+                "role": message.role,
+                "content": message.content,
+                "created_at": message.created_at.isoformat() if message.created_at else None
+            }
+            for message in messages
+        ]
+
+    finally:
+        db.close()

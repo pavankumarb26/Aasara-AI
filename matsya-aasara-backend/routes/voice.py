@@ -11,7 +11,9 @@ from services.conversation_service import (
     create_conversation,
     save_message,
     get_conversation_history,
-    conversation_exists
+    conversation_exists,
+    get_all_conversations,
+    get_conversation_messages
 )
 
 voice_bp = Blueprint("voice", __name__)
@@ -140,3 +142,44 @@ def voice_chat():
             "success": False,
             "error": "Voice processing failed"
         }), 502
+@voice_bp.route("/conversations", methods=["GET"])
+def list_conversations():
+    try:
+        conversations = get_all_conversations()
+
+        return jsonify({
+            "success": True,
+            "conversations": conversations
+        })
+
+    except Exception as e:
+        print("History error:", str(e))
+        return jsonify({
+            "success": False,
+            "error": "Could not retrieve conversations"
+        }), 500
+
+
+@voice_bp.route("/conversations/<int:conversation_id>", methods=["GET"])
+def conversation_details(conversation_id):
+    try:
+        if not conversation_exists(conversation_id):
+            return jsonify({
+                "success": False,
+                "error": "Conversation not found"
+            }), 404
+
+        messages = get_conversation_messages(conversation_id)
+
+        return jsonify({
+            "success": True,
+            "conversation_id": conversation_id,
+            "messages": messages
+        })
+
+    except Exception as e:
+        print("Message history error:", str(e))
+        return jsonify({
+            "success": False,
+            "error": "Could not retrieve messages"
+        }), 500
