@@ -941,6 +941,10 @@ export const api = {
     return request('/api/healthcare/dependents');
   },
 
+  getHealthcareStatus(): Promise<{ success: boolean; omnidimension: OmniDimensionStatus }> {
+    return request('/api/healthcare/status');
+  },
+
   createCareDependent(payload: CareDependentInput): Promise<{ success: boolean; dependent: CareDependent }> {
     return request('/api/healthcare/dependents', { method: 'POST', body: JSON.stringify(payload) });
   },
@@ -1042,6 +1046,17 @@ export interface CareDependentInput {
   asha_phone?: string; schedule_frequency: 'daily' | 'weekly'; schedule_time: string;
   language: 'Telugu' | 'English'; custom_questions: string[]; consent_type: 'parent' | 'representative';
   consent_acknowledged: boolean; asha_sharing_authorized: boolean;
+}
+
+export interface OmniDimensionStatus {
+  enabled: boolean;
+  mock_mode: boolean;
+  api_key_configured: boolean;
+  agent_id_configured: boolean;
+  agent_id: string | null;
+  webhook_url_configured: boolean;
+  webhook_token_configured: boolean;
+  live_ready: boolean;
 }
 
 export interface CareCall {

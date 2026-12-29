@@ -11,7 +11,7 @@ from models import CareCall, CareDependent
 from services.auth_service import require_auth
 from services.care_questions import CHECKIN_QUESTIONS
 from services.care_reporting import dashboard_totals, utc_iso
-from services.omnidimension_service import OmniDimensionError, dispatch_checkin
+from services.omnidimension_service import OmniDimensionError, config_status, dispatch_checkin
 from services.sms_service import send_sms
 
 healthcare_bp = Blueprint("healthcare", __name__)
@@ -37,6 +37,12 @@ def _dependent_json(d):
 
 def _owned(db, dependent_id):
     return db.query(CareDependent).filter_by(id=dependent_id, owner_user_id=g.current_user_id).first()
+
+
+@healthcare_bp.route("/status", methods=["GET"])
+def healthcare_status():
+    """Report non-sensitive OmniDimension configuration flags."""
+    return jsonify({"success": True, "omnidimension": config_status()})
 
 
 @healthcare_bp.route("/dependents", methods=["GET", "POST"])

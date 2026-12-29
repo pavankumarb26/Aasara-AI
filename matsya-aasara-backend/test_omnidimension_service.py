@@ -2,7 +2,10 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-from services.omnidimension_service import OmniDimensionError, dispatch_checkin
+from flask import Flask
+
+from routes.healthcare import healthcare_bp
+from services.omnidimension_service import OmniDimensionError, config_status, dispatch_checkin
 
 
 class OmniDimensionServiceTests(unittest.TestCase):
@@ -58,6 +61,64 @@ class OmniDimensionServiceTests(unittest.TestCase):
     def test_live_dispatch_rejects_non_https_webhook(self):
         with self.assertRaises(OmniDimensionError):
             dispatch_checkin(self.dependent, 44, [])
+
+
+    @patch.dict("os.environ", {
+        "OMNIDIM_ENABLED": "true",
+        "OMNIDIM_MOCK_MODE": "false",
+        "OMNIDIM_API_KEY": "secret-api-key",
+        "OMNIDIM_AGENT_ID": "298618",
+        "OMNIDIM_WEBHOOK_URL": "https://care.example.test/api/healthcare/webhooks/call-result",
+        "OMNIDIM_WEBHOOK_TOKEN": "secret-webhook-token",
+    }, clear=True)
+    def test_config_status_reports_safe_flags_without_secrets(self):
+        status = config_status()
+        self.assertTrue(status["enabled"])
+        self.assertFalse(status["mock_mode"])
+        self.assertTrue(status["api_key_configured"])
+        self.assertTrue(status["agent_id_configured"])
+        self.assertEqual(status["agent_id"], "298618")
+        self.assertTrue(status["webhook_url_configured"])
+        self.assertTrue(status["webhook_token_configured"])
+        self.assertTrue(status["live_ready"])
+        serialized = str(status)
+        self.assertNotIn("secret-api-key", serialized)
+        self.assertNotIn("secret-webhook-token", serialized)
+        self.assertNotIn("https://care.example.test", serialized)
+
+    @patch.dict("os.environ", {
+        "OMNIDIM_ENABLED": "false",
+        "OMNIDIM_MOCK_MODE": "false",
+    }, clear=True)
+    def test_disabled_without_mock_mode_raises_error(self):
+        with self.assertRaises(OmniDimensionError):
+            dispatch_checkin(self.dependent, 44, [])
+
+    @patch.dict("os.environ", {
+        "OMNIDIM_ENABLED": "true",
+        "OMNIDIM_MOCK_MODE": "false",
+        "OMNIDIM_API_KEY": "secret-api-key",
+        "OMNIDIM_AGENT_ID": "298618",
+        "OMNIDIM_WEBHOOK_URL": "https://care.example.test/api/healthcare/webhooks/call-result",
+        "OMNIDIM_WEBHOOK_TOKEN": "secret-webhook-token",
+    }, clear=True)
+    def test_healthcare_status_endpoint_reports_safe_flags(self):
+        app = Flask(__name__)
+        app.register_blueprint(healthcare_bp, url_prefix="/api/healthcare")
+        response = app.test_client().get("/api/healthcare/status")
+        self.assertEqual(response.status_code, 200)
+        body = response.get_json()
+        self.assertTrue(body["success"])
+        self.assertEqual(body["omnidimension"], {
+            "enabled": True,
+            "mock_mode": False,
+            "api_key_configured": True,
+            "agent_id_configured": True,
+            "agent_id": "298618",
+            "webhook_url_configured": True,
+            "webhook_token_configured": True,
+            "live_ready": True,
+        })
 
 
 if __name__ == "__main__":

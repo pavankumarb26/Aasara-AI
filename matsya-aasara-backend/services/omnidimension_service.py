@@ -16,11 +16,28 @@ def _truthy(value):
 
 
 def config_status():
+    enabled = _truthy(os.getenv("OMNIDIM_ENABLED", "false"))
+    mock_mode = _truthy(os.getenv("OMNIDIM_MOCK_MODE", "true"))
+    api_key_configured = bool(os.getenv("OMNIDIM_API_KEY", "").strip())
+    agent_id = os.getenv("OMNIDIM_AGENT_ID", "").strip()
+    agent_id_configured = bool(agent_id)
+    webhook_url_configured = bool(os.getenv("OMNIDIM_WEBHOOK_URL", "").strip())
+    webhook_token_configured = bool(os.getenv("OMNIDIM_WEBHOOK_TOKEN", "").strip())
     return {
-        "enabled": _truthy(os.getenv("OMNIDIM_ENABLED", "false")),
-        "mock_mode": _truthy(os.getenv("OMNIDIM_MOCK_MODE", "true")),
-        "api_key_configured": bool(os.getenv("OMNIDIM_API_KEY", "").strip()),
-        "agent_id_configured": bool(os.getenv("OMNIDIM_AGENT_ID", "").strip()),
+        "enabled": enabled,
+        "mock_mode": mock_mode,
+        "api_key_configured": api_key_configured,
+        "agent_id_configured": agent_id_configured,
+        "agent_id": agent_id or None,
+        "webhook_url_configured": webhook_url_configured,
+        "webhook_token_configured": webhook_token_configured,
+        "live_ready": (
+            enabled
+            and api_key_configured
+            and agent_id_configured
+            and webhook_url_configured
+            and webhook_token_configured
+        ),
     }
 
 

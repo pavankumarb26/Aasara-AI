@@ -1,3 +1,4 @@
+import logging
 import os
 
 from dotenv import load_dotenv
@@ -12,6 +13,7 @@ from cors_config import configure_cors
 from database import create_tables, engine, validate_postgresql_schema
 from migrations import run_migrations
 import models  # noqa: F401 - register SQLAlchemy models before create_all
+from services.omnidimension_service import config_status as omnidim_config_status
 from routes.assistance import assistance_bp
 from routes.auth import auth_bp
 from routes.cases import cases_bp
@@ -29,7 +31,9 @@ from routes.weather import weather_bp
 
 
 app = Flask(__name__)
+app.logger.setLevel(logging.INFO)
 configure_cors(app)
+app.logger.info("OmniDimension startup config: %s", omnidim_config_status())
 
 app.register_blueprint(voice_bp, url_prefix="/api/voice")
 app.register_blueprint(cases_bp, url_prefix="/api/cases")
