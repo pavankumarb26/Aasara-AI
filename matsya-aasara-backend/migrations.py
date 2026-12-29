@@ -3,8 +3,7 @@ from database import engine
 
 
 def _existing_columns(conn, table_name):
-    result = conn.execute(text(f"PRAGMA table_info({table_name})"))
-    return {row[1] for row in result.fetchall()}
+    return {column["name"] for column in inspect(conn).get_columns(table_name)}
 
 
 def _add_column_if_missing(conn, table_name, column_name, column_ddl):
@@ -18,9 +17,11 @@ def _add_column_if_missing(conn, table_name, column_name, column_ddl):
 
 def run_migrations():
     """
-    Safely apply additive SQLite schema updates without deleting,
-    resetting, or corrupting any existing records.
+    Apply the existing additive SQLite schema updates without deleting,
+    resetting, or corrupting any existing records. PostgreSQL uses Alembic.
     """
+    if engine.dialect.name != "sqlite":
+        raise RuntimeError("run_migrations() is the legacy SQLite path; use `alembic upgrade head` for PostgreSQL.")
     inspector = inspect(engine)
     existing_tables = set(inspector.get_table_names())
 

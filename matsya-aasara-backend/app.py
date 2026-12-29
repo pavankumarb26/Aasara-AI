@@ -9,7 +9,7 @@ load_dotenv()
 from flask import Flask, jsonify
 
 from cors_config import configure_cors
-from database import create_tables
+from database import create_tables, engine, validate_postgresql_schema
 from migrations import run_migrations
 import models  # noqa: F401 - register SQLAlchemy models before create_all
 from routes.assistance import assistance_bp
@@ -46,10 +46,14 @@ app.register_blueprint(visual_guide_bp, url_prefix="/api/visual-guide")
 app.register_blueprint(guided_app_bp, url_prefix="/api/guided-app")
 app.register_blueprint(healthcare_bp, url_prefix="/api/healthcare")
 
-# Keep the existing additive migrations and table initialization. DATABASE_URL
-# must point to durable storage in production.
-create_tables()
-run_migrations()
+if engine.dialect.name == "sqlite":
+    # Preserve the existing local SQLite initialization path.
+    create_tables()
+    run_migrations()
+else:
+    # Do not mutate a PostgreSQL schema from multiple Gunicorn worker imports.
+    # Apply the guarded Alembic migration once as a deployment pre-step.
+    validate_postgresql_schema()
 
 
 @app.route("/")

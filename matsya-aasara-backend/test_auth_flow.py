@@ -9,6 +9,7 @@ from cors_config import configure_cors
 from database import Base
 from models import AuthSession, User
 from routes import auth
+from services import auth_service
 from services.auth_service import hash_password, verify_password
 
 
@@ -22,9 +23,12 @@ class AuthenticationFlowTests(unittest.TestCase):
         self.client = self.app.test_client()
         self.session_patch = patch.object(auth, "SessionLocal", self.Session)
         self.session_patch.start()
+        self.service_session_patch = patch.object(auth_service, "SessionLocal", self.Session)
+        self.service_session_patch.start()
 
     def tearDown(self):
         self.session_patch.stop()
+        self.service_session_patch.stop()
         self.engine.dispose()
 
     def register(self, **overrides):
@@ -83,6 +87,13 @@ class AuthenticationFlowTests(unittest.TestCase):
         self.register()
         self.assertEqual(self.login("sample_user", "wrong password").status_code, 401)
         self.assertEqual(self.login("no_such_user").status_code, 401)
+
+    def test_bearer_session_validates_and_logout_revokes_it(self):
+        registration = self.register().get_json()
+        headers = {"Authorization": f"Bearer {registration['token']}"}
+        self.assertEqual(self.client.get("/api/auth/me", headers=headers).status_code, 200)
+        self.assertEqual(self.client.post("/api/auth/logout", headers=headers).status_code, 200)
+        self.assertEqual(self.client.get("/api/auth/me", headers=headers).status_code, 401)
 
     def test_duplicate_username_and_normalized_phone_are_rejected(self):
         self.register()
