@@ -15,11 +15,17 @@ This frontend is kept strictly separate from the Python Flask backend (`../matsy
 
 ## Configuration
 
-By default, the frontend connects to `http://127.0.0.1:5000`. To change it, copy `.env.example` to `.env` and update:
+Vite selects the API base URL by mode, so source changes are not needed when switching environments:
 
 ```env
+# .env.development
 VITE_API_BASE_URL=http://127.0.0.1:5000
+
+# .env.production (also set as a Render build environment variable)
+VITE_API_BASE_URL=https://aasara-ai-hji1.onrender.com
 ```
+
+All frontend API requests go through the shared client in `src/services/api.ts`. Keep secrets out of Vite variables; values prefixed with `VITE_` are included in the browser build.
 
 ## Setup & Run
 

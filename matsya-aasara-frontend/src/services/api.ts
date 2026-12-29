@@ -42,13 +42,11 @@ import type {
   WeatherCurrentResponse,
   WeatherForecastResponse,
 } from '../types/api';
-
-const DEFAULT_PROD_API_URL = 'https://matsya-aasara.onrender.com';
-const DEFAULT_DEV_API_URL = 'http://127.0.0.1:5000';
+import { buildApiUrl, normalizeApiBaseUrl } from './apiConfig.mjs';
 
 export const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ||
-  (import.meta.env.PROD ? DEFAULT_PROD_API_URL : DEFAULT_DEV_API_URL)
+  normalizeApiBaseUrl(undefined, import.meta.env.PROD)
 ).replace(/\/+$/, '');
 
 export const AUTH_TOKEN_STORAGE_KEY = 'matsya_aasara_auth_token';
@@ -121,7 +119,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
       };
 
   try {
-    const response = await fetch(`${API_BASE_URL}${path}`, {
+    const response = await fetch(buildApiUrl(API_BASE_URL, path), {
       ...rest,
       headers: mergedHeaders,
       signal: controller.signal,

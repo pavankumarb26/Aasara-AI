@@ -1,72 +1,35 @@
-'''from routes.voice import voice_bp
-from database import create_tables
-import models
-from flask import Flask, jsonify
-from flask_cors import CORS
-from dotenv import load_dotenv
 import os
-from routes.cases import cases_bp
-from routes.users import users_bp
-from routes.assistance import assistance_bp
+
+from dotenv import load_dotenv
+
+# Load local settings before importing database.py, which reads DATABASE_URL
+# while creating its SQLAlchemy engine. Render environment variables still win.
 load_dotenv()
 
-app = Flask(__name__)
-
-CORS(app)
-
-app.register_blueprint(voice_bp, url_prefix="/api/voice")
-app.register_blueprint(cases_bp, url_prefix="/api/cases")
-app.register_blueprint(users_bp, url_prefix="/api/users")
-app.register_blueprint(assistance_bp, url_prefix="/api/assistance")
-
-@app.route("/")
-def home():
-    return jsonify({
-        "project": "Matsya Aasara AI",
-        "message": "Backend is running successfully"
-    })
-
-@app.route("/api/health")
-def health():
-    return jsonify({
-        "status": "healthy",
-        "project": "Matsya Aasara AI"
-    })
-
-if __name__ == "__main__":
-    create_tables()
-    app.run(host="0.0.0.0", port=5000, debug=True)
-'''
-
 from flask import Flask, jsonify
-from flask_cors import CORS
-from dotenv import load_dotenv
-import os
 
+from cors_config import configure_cors
 from database import create_tables
 from migrations import run_migrations
-import models
-
-from routes.voice import voice_bp
-from routes.cases import cases_bp
-from routes.users import users_bp
+import models  # noqa: F401 - register SQLAlchemy models before create_all
 from routes.assistance import assistance_bp
 from routes.auth import auth_bp
-from routes.tracking import tracking_bp
-from routes.guidance import guidance_bp
+from routes.cases import cases_bp
 from routes.emergency import emergency_bp
-from routes.weather import weather_bp
-from routes.market_prices import market_prices_bp
-from routes.schemes import schemes_bp
-from routes.visual_guide import visual_guide_bp
+from routes.guidance import guidance_bp
 from routes.guided_app import guided_app_bp
 from routes.healthcare import healthcare_bp
+from routes.market_prices import market_prices_bp
+from routes.schemes import schemes_bp
+from routes.tracking import tracking_bp
+from routes.users import users_bp
+from routes.visual_guide import visual_guide_bp
+from routes.voice import voice_bp
+from routes.weather import weather_bp
 
-load_dotenv()
 
 app = Flask(__name__)
-
-CORS(app)
+configure_cors(app)
 
 app.register_blueprint(voice_bp, url_prefix="/api/voice")
 app.register_blueprint(cases_bp, url_prefix="/api/cases")
@@ -83,22 +46,27 @@ app.register_blueprint(visual_guide_bp, url_prefix="/api/visual-guide")
 app.register_blueprint(guided_app_bp, url_prefix="/api/guided-app")
 app.register_blueprint(healthcare_bp, url_prefix="/api/healthcare")
 
+# Keep the existing additive migrations and table initialization. DATABASE_URL
+# must point to durable storage in production.
 create_tables()
 run_migrations()
+
 
 @app.route("/")
 def home():
     return jsonify({
         "project": "Matsya Aasara AI",
-        "message": "Backend is running successfully"
+        "message": "Backend is running successfully",
     })
+
 
 @app.route("/api/health")
 def health():
     return jsonify({
         "status": "healthy",
-        "project": "Matsya Aasara AI"
+        "project": "Matsya Aasara AI",
     })
 
+
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=int(os.getenv("PORT", "5000")), debug=True)

@@ -1,6 +1,6 @@
 import re
 from flask import Blueprint, g, jsonify, request
-from sqlalchemy import or_
+from sqlalchemy import func, or_
 from sqlalchemy.exc import IntegrityError
 
 from database import SessionLocal
@@ -8,6 +8,7 @@ from models import AuthSession, User
 from services.auth_service import (
     create_auth_session,
     hash_password,
+    normalize_phone_number,
     require_auth,
     serialize_user,
     verify_password,
@@ -29,12 +30,25 @@ def _clean_optional_str(value, max_len=200):
     return cleaned[:max_len]
 
 
+def _phone_match(phone_number):
+    """Match canonical numbers and common legacy formatting without a migration."""
+    digits = phone_number[3:]
+    compact = User.phone
+    for character in (" ", "-", "(", ")", "+", "."):
+        compact = func.replace(compact, character, "")
+    return or_(
+        User.phone == phone_number,
+        compact.in_((digits, f"91{digits}", f"0{digits}", f"0091{digits}")),
+    )
+
+
 @auth_bp.route("/register", methods=["POST"])
 def register():
     data = request.get_json(silent=True) or {}
 
     name = _clean_optional_str(data.get("name"), 100)
-    phone = _clean_optional_str(data.get("phone"), 20)
+    submitted_phone = _clean_optional_str(data.get("phone"), 30)
+    phone = normalize_phone_number(submitted_phone) if submitted_phone else None
     username = _clean_optional_str(data.get("username"), 60)
     password = data.get("password")
 
@@ -45,6 +59,12 @@ def register():
         return jsonify({
             "success": False,
             "error": "Please provide a phone number or a username.",
+        }), 400
+
+    if submitted_phone and not phone:
+        return jsonify({
+            "success": False,
+            "error": "Enter a valid Indian phone number with 10 digits.",
         }), 400
 
     if username:
@@ -71,6 +91,11 @@ def register():
 
     db = SessionLocal()
     try:
+        if phone and db.query(User.id).filter(_phone_match(phone)).first():
+            return jsonify({
+                "success": False,
+                "error": "This phone number or username is already registered.",
+            }), 409
         user = User(
             name=name,
             phone=phone,
@@ -131,16 +156,21 @@ def login():
 
     db = SessionLocal()
     try:
-        user = (
-            db.query(User)
-            .filter(
-                or_(
-                    User.phone == identifier,
-                    User.username == identifier.lower(),
-                )
-            )
-            .first()
-        )
+        normalized_phone = normalize_phone_number(identifier)
+        if normalized_phone:
+            # Prefer the canonical row so a historic formatting collision does
+            # not make a newly normalized account appear to have a bad password.
+            user = db.query(User).filter(User.phone == normalized_phone).first()
+        else:
+            user = None
+        if not user:
+            identity_filter = [
+                User.username == identifier.lower(),
+                User.phone == identifier,
+            ]
+            if normalized_phone:
+                identity_filter.append(_phone_match(normalized_phone))
+            user = db.query(User).filter(or_(*identity_filter)).first()
 
         if not user or not user.password_hash:
             return jsonify({

@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { AppProvider } from './context/AppContext';
 import { AssistancePage } from './pages/AssistancePage';
@@ -46,7 +46,19 @@ export function App() {
             <Route path="/legacy-assistance" element={<AssistancePage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/healthcare" element={<HealthcarePage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route
+              path="*"
+              element={
+                <main className="mx-auto max-w-3xl px-4 py-20 text-center">
+                  <p className="text-sm font-bold uppercase tracking-wide text-teal-700">404</p>
+                  <h1 className="mt-2 text-3xl font-extrabold text-ocean-900">Page not found</h1>
+                  <p className="mt-3 text-slate-600">This Aasara-AI page does not exist.</p>
+                  <Link to="/" className="mt-6 inline-block rounded-xl bg-teal-700 px-4 py-2 text-sm font-bold text-white">
+                    Return to home
+                  </Link>
+                </main>
+              }
+            />
           </Route>
         </Routes>
       </BrowserRouter>

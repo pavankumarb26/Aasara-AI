@@ -9,6 +9,8 @@ __pycache__/
 .env
 .env.*
 !.env.example
+!matsya-aasara-frontend/.env.development
+!matsya-aasara-frontend/.env.production
 
 # Database and user data
 *.db
@@ -31,3 +33,4 @@ build/
 .idea/
 .DS_Store
 Thumbs.db
+**/*.db-* 

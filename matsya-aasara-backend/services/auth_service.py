@@ -1,4 +1,5 @@
 import hashlib
+import re
 import secrets
 from datetime import datetime, timedelta, timezone
 from functools import wraps
@@ -18,6 +19,22 @@ def verify_password(password_hash: str, password: str) -> bool:
     if not password_hash or not password:
         return False
     return check_password_hash(password_hash, password)
+
+
+def normalize_phone_number(value: str | None) -> str | None:
+    """Return Indian phone numbers in one E.164 form for storage and lookup."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    digits = re.sub(r"\D", "", value)
+    if digits.startswith("0091") and len(digits) == 14:
+        digits = digits[4:]
+    elif digits.startswith("91") and len(digits) == 12:
+        digits = digits[2:]
+    elif digits.startswith("0") and len(digits) == 11:
+        digits = digits[1:]
+    if len(digits) != 10:
+        return None
+    return f"+91{digits}"
 
 
 def generate_token() -> str:
