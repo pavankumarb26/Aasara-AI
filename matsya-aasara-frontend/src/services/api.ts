@@ -793,6 +793,7 @@ export const api = {
     message: string;
     conversation_id?: number | null;
     category?: string | null;
+    language?: string | null;
     include_audio?: boolean;
   }): Promise<import('../types/api').AssistantTurnResponse> {
     return request('/api/voice/text', {
@@ -805,12 +806,14 @@ export const api = {
   sendVoiceTurn(
     audioBlob: Blob,
     conversationId: number,
-    category?: string | null
+    category?: string | null,
+    language?: string | null
   ): Promise<import('../types/api').AssistantTurnResponse> {
     const formData = new FormData();
     formData.append('audio', audioBlob, 'recording.wav');
     formData.append('conversation_id', String(conversationId));
     if (category) formData.append('category', category);
+    if (language) formData.append('language', language);
     return request('/api/voice/chat', {
       method: 'POST',
       body: formData,
@@ -820,13 +823,99 @@ export const api = {
 
   synthesizeTts(
     text: string,
-    signal?: AbortSignal
+    signal?: AbortSignal,
+    language?: string | null
   ): Promise<{ success: boolean; audio: string; audio_format: string; chunk_count?: number }> {
     return request('/api/voice/tts', {
       method: 'POST',
-      body: JSON.stringify({ text }),
+      body: JSON.stringify(language ? { text, language } : { text }),
       timeoutMs: 90000,
       signal,
+    });
+  },
+
+  matchSchemes(
+    profile: Record<string, unknown>,
+    language?: string
+  ): Promise<import('../types/api').SchemeMatchResponse> {
+    return request('/api/schemes/match', {
+      method: 'POST',
+      body: JSON.stringify({ profile, language }),
+      timeoutMs: 30000,
+    });
+  },
+
+  getSchemeChecklist(
+    schemeId: string,
+    language: string,
+    sessionId: string
+  ): Promise<{
+    success: boolean;
+    scheme_id: string;
+    scheme_name: string;
+    scheme_name_te?: string | null;
+    checklist: Array<{
+      id: string;
+      name: string;
+      mandatory: boolean;
+      why_required: string;
+      status: 'not_uploaded' | 'verified' | 'issue' | 'manual_review' | string;
+      filename?: string | null;
+      upload_id?: string | null;
+      detected_document_type?: string | null;
+      extracted_fields?: Record<string, unknown>;
+      message?: string | null;
+      message_en?: string | null;
+      message_te?: string | null;
+    }>;
+    summary: {
+      total: number;
+      uploaded: number;
+      verified: number;
+      issues: number;
+      manual_review: number;
+      missing: number;
+      completion_pct: number;
+    };
+    disclaimer: string;
+  }> {
+    const qs = new URLSearchParams({ language, session_id: sessionId });
+    return request(`/api/schemes/${encodeURIComponent(schemeId)}/checklist?${qs.toString()}`);
+  },
+
+  uploadSchemeDocument(
+    schemeId: string,
+    payload: {
+      file: File;
+      docId: string;
+      docName: string;
+      language: string;
+      sessionId: string;
+      profile?: Record<string, unknown>;
+    }
+  ): Promise<{ success: boolean; item: Record<string, unknown> }> {
+    const formData = new FormData();
+    formData.append('file', payload.file);
+    formData.append('doc_id', payload.docId);
+    formData.append('doc_name', payload.docName);
+    formData.append('language', payload.language);
+    formData.append('session_id', payload.sessionId);
+    if (payload.profile) formData.append('profile', JSON.stringify(payload.profile));
+    return request(`/api/schemes/${encodeURIComponent(schemeId)}/documents`, {
+      method: 'POST',
+      body: formData,
+      timeoutMs: 60000,
+    });
+  },
+
+  deleteSchemeDocument(
+    schemeId: string,
+    docId: string,
+    sessionId: string
+  ): Promise<{ success: boolean; deleted: boolean }> {
+    const qs = new URLSearchParams({ session_id: sessionId });
+    return request(`/api/schemes/${encodeURIComponent(schemeId)}/documents/${encodeURIComponent(docId)}?${qs.toString()}`, {
+      method: 'DELETE',
     });
   },
 

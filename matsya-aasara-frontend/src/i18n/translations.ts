@@ -322,7 +322,7 @@ export interface TranslationStrings {
 
 export const translations: Record<PreferredLanguage, TranslationStrings> = {
   English: {
-    brandName: 'Matsya Aasara AI',
+    brandName: 'Aasara - AI',
     brandTagline: 'Voice-first coastal assistance for Andhra Pradesh fishermen & families',
     nav: {
       home: 'Home',
@@ -352,7 +352,7 @@ export const translations: Record<PreferredLanguage, TranslationStrings> = {
       viewDetails: 'View details',
       clear: 'Clear',
       allRightsNote:
-        'Matsya Aasara AI · Andhra Pradesh Fisheries Support Prototype. Verify all benefits, eligibility, and procedures with the local Fisheries Department.',
+        'Aasara - AI · Andhra Pradesh Fisheries Support Prototype. Verify all benefits, eligibility, and procedures with the local Fisheries Department.',
     },
     incidentTypes: {
       missing_fisherman: 'Missing fisherman',
@@ -433,7 +433,7 @@ export const translations: Record<PreferredLanguage, TranslationStrings> = {
       stopAndSend: 'Stop & send',
       uploadAudio: 'Or upload audio file',
       youSaid: 'Recognized speech',
-      assistantReply: 'Matsya Aasara AI',
+      assistantReply: 'Aasara - AI',
       playAudio: 'Play response',
       pauseAudio: 'Pause',
       replayAudio: 'Replay',
@@ -680,7 +680,7 @@ export const translations: Record<PreferredLanguage, TranslationStrings> = {
     },
   },
   Telugu: {
-    brandName: 'మత్స్య ఆసరా AI',
+    brandName: 'ఆసరా - AI',
     brandTagline: 'ఆంధ్రప్రదేశ్ మత్స్యకారులు మరియు వారి కుటుంబాల కోసం వాయిస్ ఆధారిత సహాయ వేదిక',
     nav: {
       home: 'హోమ్',
@@ -710,7 +710,7 @@ export const translations: Record<PreferredLanguage, TranslationStrings> = {
       viewDetails: 'వివరాలు చూడండి',
       clear: 'క్లియర్',
       allRightsNote:
-        'మత్స్య ఆసరా AI · ఆంధ్రప్రదేశ్ మత్స్య సహాయ ప్రోటోటైప్. అన్ని ప్రయోజనాలు, అర్హతలు మరియు విధానాలను స్థానిక మత్స్య శాఖ వద్ద నిర్ధారించుకోండి.',
+        'ఆసరా - AI · ఆంధ్రప్రదేశ్ మత్స్య సహాయ ప్రోటోటైప్. అన్ని ప్రయోజనాలు, అర్హతలు మరియు విధానాలను స్థానిక మత్స్య శాఖ వద్ద నిర్ధారించుకోండి.',
     },
     incidentTypes: {
       missing_fisherman: 'తప్పిపోయిన మత్స్యకారుడు',
@@ -791,7 +791,7 @@ export const translations: Record<PreferredLanguage, TranslationStrings> = {
       stopAndSend: 'ఆపి పంపండి',
       uploadAudio: 'లేదా ఆడియో ఫైల్ అప్‌లోడ్ చేయండి',
       youSaid: 'గుర్తించిన మాట',
-      assistantReply: 'మత్స్య ఆసరా AI',
+      assistantReply: 'ఆసరా - AI',
       playAudio: 'వినండి',
       pauseAudio: 'ఆపండి',
       replayAudio: 'మళ్లీ వినండి',

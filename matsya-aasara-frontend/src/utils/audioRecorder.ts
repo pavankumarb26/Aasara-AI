@@ -1,6 +1,7 @@
 /**
  * Pure Web Audio API microphone recorder that outputs a 16kHz mono PCM16 WAV blob.
- * Matches the backend test format (audio/wav) reliably across modern browsers.
+ * Uses AudioWorkletNode to avoid the deprecated ScriptProcessorNode warning, with
+ * an automatic fallback only for browsers without AudioWorklet support.
  */
 
 export interface WavRecorderHandle {
@@ -8,6 +9,20 @@ export interface WavRecorderHandle {
   cancel: () => void;
   getAnalyser: () => AnalyserNode | null;
 }
+
+const WORKLET_PROCESSOR_CODE = `
+class PcmCaptureProcessor extends AudioWorkletProcessor {
+  process(inputs) {
+    const input = inputs[0];
+    if (input && input[0] && input[0].length > 0) {
+      const channelCopy = new Float32Array(input[0]);
+      this.port.postMessage(channelCopy, [channelCopy.buffer]);
+    }
+    return true;
+  }
+}
+registerProcessor('pcm-capture-processor', PcmCaptureProcessor);
+`;
 
 function encodeWav(samples: Float32Array, sourceSampleRate: number, targetSampleRate = 16000): Blob {
   const ratio = sourceSampleRate / targetSampleRate;
@@ -72,7 +87,9 @@ export async function startWavRecording(): Promise<WavRecorderHandle> {
     },
   });
 
-  const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+  const AudioCtx =
+    window.AudioContext ||
+    (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
   const audioContext = new AudioCtx();
   if (audioContext.state === 'suspended') {
     await audioContext.resume();
@@ -82,26 +99,55 @@ export async function startWavRecording(): Promise<WavRecorderHandle> {
   const analyser = audioContext.createAnalyser();
   analyser.fftSize = 256;
 
-  const processor = audioContext.createScriptProcessor(4096, 1, 1);
   const chunks: Float32Array[] = [];
+  let closed = false;
+  let captureNode: AudioNode;
+  let workletUrl: string | null = null;
+  // Mute node prevents mic feedback while keeping the AudioWorklet graph active.
+  const muteGain = audioContext.createGain();
+  muteGain.gain.value = 0;
 
-  processor.onaudioprocess = (event) => {
-    const channelData = event.inputBuffer.getChannelData(0);
-    chunks.push(new Float32Array(channelData));
-  };
+  if (typeof AudioWorkletNode !== 'undefined' && audioContext.audioWorklet) {
+    const blob = new Blob([WORKLET_PROCESSOR_CODE], { type: 'application/javascript' });
+    workletUrl = URL.createObjectURL(blob);
+    await audioContext.audioWorklet.addModule(workletUrl);
+    const workletNode = new AudioWorkletNode(audioContext, 'pcm-capture-processor');
+    workletNode.port.onmessage = (event: MessageEvent<Float32Array>) => {
+      if (!closed && event.data && event.data.length > 0) {
+        chunks.push(event.data);
+      }
+    };
+    captureNode = workletNode;
+  } else {
+    const processor = audioContext.createScriptProcessor(4096, 1, 1);
+    processor.onaudioprocess = (event) => {
+      if (closed) return;
+      const channelData = event.inputBuffer.getChannelData(0);
+      chunks.push(new Float32Array(channelData));
+    };
+    captureNode = processor;
+  }
 
   source.connect(analyser);
-  analyser.connect(processor);
-  processor.connect(audioContext.destination);
-
-  let closed = false;
+  analyser.connect(captureNode);
+  captureNode.connect(muteGain);
+  muteGain.connect(audioContext.destination);
 
   const cleanup = () => {
     if (closed) return;
     closed = true;
-    processor.disconnect();
-    analyser.disconnect();
-    source.disconnect();
+    try {
+      captureNode.disconnect();
+      muteGain.disconnect();
+      analyser.disconnect();
+      source.disconnect();
+    } catch {
+      // Ignore disconnect errors during teardown
+    }
+    if (workletUrl) {
+      URL.revokeObjectURL(workletUrl);
+      workletUrl = null;
+    }
     stream.getTracks().forEach((track) => track.stop());
     void audioContext.close().catch(() => {});
   };

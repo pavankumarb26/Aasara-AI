@@ -153,6 +153,7 @@
       "description_te": "AICTE ఆమోదిత B.Tech లేదా డిప్లొమా మొదటి సంవత్సరంలో చేరిన బాలికలకు ప్రత్యేక కేంద్ర ప్రభుత్వ స్కాలర్‌షిప్.",
       "eligibility": {
         "gender": "Female",
+        "max_annual_income": 800000,
         "course_levels": ["B.Tech", "Diploma"],
         "rules": [
           "Girl student admitted to 1st year (or 2nd year via lateral entry) of an AICTE-approved technical degree/diploma institution.",
@@ -287,6 +288,7 @@
       "eligibility": {
         "state": "Andhra Pradesh",
         "min_age": 60,
+        "special_min_age_fisherman": 50,
         "rules": [
           "Citizen aged 60 years or above (50+ for certain special categories such as traditional fishermen/weavers/ST as per AP norms — verify locally).",
           "Must belong to an eligible BPL / Rice Card household in Andhra Pradesh."
@@ -737,6 +739,7 @@
       "eligibility": {
         "state": "Andhra Pradesh",
         "occupation": "active_fisherman",
+        "registration_required": "fisherman_nfdp",
         "rules": [
           "Fisherman must meet the policy's coverage and enrollment conditions.",
           "A missing-person incident alone does not automatically establish an insurance claim."
@@ -779,6 +782,9 @@
       "eligibility": {
         "state": "Andhra Pradesh",
         "occupation": "marine_fisherman",
+        "min_age": 21,
+        "max_age": 60,
+        "registration_required": "fisherman_nfdp",
         "rules": [
           "Active marine fisherman aged 21–60 (or as per current AP GO) registered with the Fisheries Department / NFDP.",
           "Verify active beneficiary list at your Village/Ward Secretariat or District Fisheries Office."

@@ -41,12 +41,22 @@ interface ChatTurn {
 
 const CATEGORY_LABELS: Record<string, { en: string; te: string }> = {
   education: { en: 'Education', te: 'విద్య & స్కాలర్‌షిప్‌లు' },
+  healthcare: { en: 'Healthcare', te: 'ఆరోగ్యం & వైద్య సేవలు' },
+  fisheries: { en: 'Fisheries', te: 'మత్స్యశాఖ' },
+  welfare: { en: 'Welfare', te: 'సంక్షేమ పథకాలు' },
   pensions: { en: 'Pensions', te: 'పెన్షన్లు' },
   assistance: { en: 'Assistance', te: 'కుటుంబ & ప్రమాద సహాయం' },
   certificates: { en: 'Certificates & Services', te: 'సర్టిఫికెట్లు & సేవలు' },
   policies: { en: 'Policies & Schemes', te: 'ప్రభుత్వ పథకాలు' },
-  fisheries: { en: 'Fisheries', te: 'మత్స్యశాఖ' },
 };
+
+const DOMAIN_OPTIONS = [
+  { id: '', en: 'All', te: 'అన్నీ' },
+  { id: 'education', en: 'Education', te: 'విద్య' },
+  { id: 'healthcare', en: 'Healthcare', te: 'ఆరోగ్యం' },
+  { id: 'fisheries', en: 'Fisheries', te: 'మత్స్యశాఖ' },
+  { id: 'welfare', en: 'Welfare', te: 'సంక్షేమం' },
+];
 
 export function AssistantPage() {
   const { language: appLang } = useApp();
@@ -186,7 +196,7 @@ export function AssistantPage() {
     setLoadingTtsTurnId(turnId);
 
     try {
-      const res = await api.synthesizeTts(text, controller.signal);
+      const res = await api.synthesizeTts(text, controller.signal, appLang);
       if (playbackSessionRef.current !== session) return;
       if (!res.audio) {
         throw new Error('Empty audio returned.');
@@ -336,6 +346,7 @@ export function AssistantPage() {
         message: msg,
         conversation_id: conversationId,
         category: category || null,
+        language: appLang,
         include_audio: false,
       });
       if (!overrideMessage) setTextInput('');
@@ -374,7 +385,7 @@ export function AssistantPage() {
       }
       setProcessing(true);
       const convId = await ensureConversation();
-      const res = await api.sendVoiceTurn(wavBlob, convId, category || null);
+      const res = await api.sendVoiceTurn(wavBlob, convId, category || null, appLang);
       applyTurnResponse(res);
     } catch (err) {
       setError(
@@ -466,10 +477,157 @@ export function AssistantPage() {
     }
   };
 
+  const voiceState: 'listening' | 'processing' | 'speaking' | 'idle' = recording
+    ? 'listening'
+    : processing
+    ? 'processing'
+    : playingTurnId
+    ? 'speaking'
+    : 'idle';
+
+  const voiceStatusLabel =
+    voiceState === 'listening'
+      ? isTe
+        ? `వింటోంది... ${recordSeconds}సె`
+        : `Listening... ${recordSeconds}s`
+      : voiceState === 'processing'
+      ? isTe
+        ? 'సమాధానం సిద్ధం అవుతోంది...'
+        : 'Thinking...'
+      : voiceState === 'speaking'
+      ? isTe
+        ? 'మాట్లాడుతోంది...'
+        : 'Speaking...'
+      : isTe
+      ? 'మాట్లాడటానికి మైక్ నొక్కండి'
+      : 'Tap microphone to speak';
+
   return (
     <div className="grid gap-6 lg:grid-cols-12">
-      {/* Main Conversation Column */}
-      <div className="flex flex-col rounded-3xl border border-sand-200 bg-white shadow-xs lg:col-span-8">
+      {/* Large ChatGPT-style Voice Stage */}
+      <div className="flex flex-col items-center justify-between rounded-3xl border border-sand-200 bg-white p-6 shadow-xs lg:col-span-5">
+        {/* Domain Selector */}
+        <div className="w-full">
+          <p className="mb-2 text-center text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            {isTe ? 'సహాయక విభాగం' : 'Assistant Domain'}
+          </p>
+          <div className="flex flex-wrap justify-center gap-1.5">
+            {DOMAIN_OPTIONS.map((d) => {
+              const active = category === d.id;
+              return (
+                <button
+                  key={d.id || 'all'}
+                  type="button"
+                  onClick={() => {
+                    if (category !== d.id) {
+                      setCategory(d.id);
+                      setCrossCategory(null);
+                    }
+                  }}
+                  className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+                    active
+                      ? 'bg-forest-900 text-white'
+                      : 'border border-sand-200 bg-sand-50 text-slate-600 hover:bg-sand-100 hover:text-forest-900'
+                  }`}
+                >
+                  {isTe ? d.te : d.en}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Animated Circular Voice Orb */}
+        <div className="my-8 flex flex-col items-center">
+          <div className="relative flex h-52 w-52 items-center justify-center sm:h-60 sm:w-60">
+            {voiceState === 'listening' && (
+              <span
+                className="animate-pulse-ring absolute inset-0 rounded-full bg-emerald-400/35"
+                aria-hidden="true"
+              />
+            )}
+            {voiceState === 'speaking' && (
+              <span
+                className="animate-pulse-ring absolute inset-0 rounded-full bg-teal-400/40"
+                aria-hidden="true"
+              />
+            )}
+            {voiceState === 'processing' && (
+              <span
+                className="absolute inset-0 animate-spin rounded-full border-4 border-teal-100 border-t-teal-600"
+                aria-hidden="true"
+              />
+            )}
+            <div
+              className={`flex h-44 w-44 items-center justify-center rounded-full shadow-lg transition-transform duration-300 sm:h-52 sm:w-52 ${
+                voiceState === 'listening'
+                  ? 'scale-105 bg-gradient-to-br from-emerald-500 via-teal-600 to-forest-900'
+                  : voiceState === 'processing'
+                  ? 'scale-95 bg-gradient-to-br from-teal-600 via-forest-800 to-forest-950'
+                  : voiceState === 'speaking'
+                  ? 'scale-105 bg-gradient-to-br from-teal-400 via-teal-600 to-forest-900'
+                  : 'bg-gradient-to-br from-forest-800 via-teal-700 to-forest-950'
+              }`}
+            >
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                {[0, 1, 2, 3, 4].map((bar) => (
+                  <span
+                    key={bar}
+                    className={`w-1.5 rounded-full bg-white/90 transition-all ${
+                      voiceState === 'listening' || voiceState === 'speaking'
+                        ? 'animate-wave-bar h-12'
+                        : voiceState === 'processing'
+                        ? 'h-4 opacity-70 animate-pulse'
+                        : 'h-3 opacity-50'
+                    }`}
+                    style={
+                      voiceState === 'listening' || voiceState === 'speaking'
+                        ? { animationDelay: `${bar * 120}ms` }
+                        : undefined
+                    }
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <p className="mt-5 text-sm font-bold text-forest-950">{voiceStatusLabel}</p>
+          <p className="mt-1 text-xs text-slate-500">{detectedLanguage}</p>
+        </div>
+
+        {/* Large Center Microphone Button */}
+        <div className="flex flex-col items-center gap-3">
+          <button
+            type="button"
+            onClick={() => (recording ? void stopRecordingAndSubmit() : void startRecording())}
+            disabled={processing}
+            aria-label={recording ? 'Stop recording' : 'Start voice recording'}
+            className={`relative flex h-20 w-20 items-center justify-center rounded-full text-white shadow-lg transition-all duration-200 focus:outline-none focus:ring-4 ${
+              recording
+                ? 'bg-red-600 hover:bg-red-700 focus:ring-red-200'
+                : 'bg-teal-600 hover:scale-105 hover:bg-teal-700 focus:ring-teal-200 disabled:opacity-50'
+            }`}
+          >
+            {recording ? (
+              <Square className="h-8 w-8" aria-hidden="true" />
+            ) : (
+              <Mic className="h-9 w-9" aria-hidden="true" />
+            )}
+          </button>
+          <p className="text-[11px] text-slate-500">
+            {recording
+              ? isTe
+                ? 'ఆపడానికి మైక్ నొక్కండి'
+                : 'Tap to stop & send'
+              : isTe
+              ? 'మైక్ నొక్కితే AI మాట ఆగుతుంది'
+              : 'Tap mic to interrupt or speak'}
+          </p>
+        </div>
+      </div>
+
+      {/* Transcript & Conversation Column */}
+      <div className="flex flex-col rounded-3xl border border-sand-200 bg-white shadow-xs lg:col-span-7">
         {/* Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sand-200 px-5 py-4">
           <div>

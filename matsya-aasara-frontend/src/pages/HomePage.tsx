@@ -1,19 +1,12 @@
 import {
-  Anchor,
   ArrowRight,
   BookOpen,
-  Briefcase,
-  FolderCheck,
   GraduationCap,
   HeartHandshake,
   HelpCircle,
-  Landmark,
-  MapPin,
   Mic,
   Send,
-  ShieldAlert,
   Sparkles,
-  Wallet,
 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
@@ -35,135 +28,98 @@ export function HomePage() {
     navigate(`/assistant?q=${encodeURIComponent(q)}`);
   };
 
-  const categories = [
+  const assistants = [
+    {
+      id: 'schemes',
+      title: isTe ? 'ప్రభుత్వ పథకాలు & అర్హత' : 'Government Schemes',
+      subtitle: isTe
+        ? 'మీ వయస్సు, వృత్తి మరియు ఆదాయం ఆధారంగా అర్హమైన పథకాలు మరియు పత్రాల తనిఖీ.'
+        : 'Voice-based scheme discovery, eligibility filtering, and scheme-specific document checklists.',
+      cta: isTe ? 'పథకాలు చూడండి' : 'Open Schemes',
+      to: '/schemes',
+      Icon: BookOpen,
+      accent: 'bg-green-50 text-green-800 border-green-200',
+    },
     {
       id: 'education',
-      title: isTe ? 'విద్య & స్కాలర్‌షిప్‌లు' : 'Education',
+      title: isTe ? 'విద్య సహాయకుడు' : 'Education Assistant',
       subtitle: isTe
         ? 'B.Tech, డిగ్రీ స్కాలర్‌షిప్‌లు, ఫీజు రీయింబర్స్‌మెంట్ మరియు విద్యా రుణాలు.'
-        : 'B.Tech & higher-education scholarships, fee reimbursement, SC/ST/BC/EWS support & loans.',
+        : 'Scholarships, fee reimbursement, admissions, exams, and student benefits guidance.',
       cta: isTe ? 'సంభాషణ ప్రారంభించండి' : 'Start Conversation',
       to: '/assistant?category=education',
       Icon: GraduationCap,
       accent: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     },
     {
-      id: 'pensions',
-      title: isTe ? 'పెన్షన్లు (NTR భరోసా)' : 'Pensions',
-      subtitle: isTe
-        ? 'వితంతు, వృద్ధాప్య, దివ్యాంగుల (SADAREM) మరియు మత్స్యకార పెన్షన్ల అర్హత సహాయం.'
-        : 'Widow, old-age, disability (SADAREM), and fisherman pension eligibility & application help.',
-      cta: isTe ? 'సంభాషణ ప్రారంభించండి' : 'Start Conversation',
-      to: '/assistant?category=pensions',
-      Icon: Wallet,
-      accent: 'bg-teal-50 text-teal-700 border-teal-200',
-    },
-    {
-      id: 'assistance',
-      title: isTe ? 'కుటుంబ & ప్రమాద సహాయం' : 'Assistance',
-      subtitle: isTe
-        ? 'ప్రమాద మరణం, బీమా క్లెయిమ్‌లు (MACT, PMSBY, BOCW, ESIC), ఆసుపత్రి సహాయం & తప్పిపోయిన వారు.'
-        : 'Death & bereavement, road/workplace/construction accident claims, insurance & missing persons.',
-      cta: isTe ? 'సంభాషణ ప్రారంభించండి' : 'Start Conversation',
-      to: '/assistant?category=assistance',
-      Icon: HeartHandshake,
-      accent: 'bg-amber-50 text-amber-800 border-amber-200',
-    },
-    {
       id: 'healthcare',
-      title: isTe ? 'ఆరోగ్య సంరక్షణ' : 'Healthcare',
+      title: isTe ? 'ఆరోగ్య సంరక్షణ సహాయకుడు' : 'Healthcare Assistant',
       subtitle: isTe
-        ? 'వృద్ధులు మరియు దివ్యాంగుల కోసం కుటుంబ సంరక్షణ, చెక్-ఇన్‌లు, సహాయ అభ్యర్థనలు.'
-        : 'Coordinate wellbeing check-ins, family follow-up and assistance for elderly and disabled dependents.',
-      cta: isTe ? 'సంరక్షణ డ్యాష్‌బోర్డ్' : 'Open care dashboard',
+        ? 'ప్రభుత్వ ఆరోగ్య పథకాలు, ఆసుపత్రులు మరియు కుటుంబ సంరక్షణ చెక్-ఇన్‌లు.'
+        : 'Health schemes, medical assistance, hospitals, and family care dashboard.',
+      cta: isTe ? 'ఆరోగ్య సేవలు తెరువు' : 'Open Healthcare',
       to: '/healthcare',
       Icon: HeartHandshake,
       accent: 'bg-rose-50 text-rose-800 border-rose-200',
-    },
-    {
-      id: 'policies',
-      title: isTe ? 'ప్రభుత్వ పథకాలు' : 'Policies & Schemes',
-      subtitle: isTe
-        ? 'ఆంధ్రప్రదేశ్ మరియు కేంద్ర ప్రభుత్వ పథకాలను విభాగం వారీగా శోధించి వివరాలను చూడండి.'
-        : 'Search & filter verified Andhra Pradesh and Central schemes by department & eligibility.',
-      cta: isTe ? 'పథకాలు చూడండి' : 'Browse Schemes',
-      to: '/schemes',
-      Icon: BookOpen,
-      accent: 'bg-green-50 text-green-800 border-green-200',
-    },
-    {
-      id: 'fisheries',
-      title: isTe ? 'మత్స్యశాఖ సహాయం' : 'Fisheries',
-      subtitle: isTe
-        ? 'మత్స్యకారుల సంక్షేమ పథకాలు, తప్పిపోయిన మత్స్యకారుల రక్షణ, సముద్ర వాతావరణం & బీమా.'
-        : 'Fisherman welfare, missing-at-sea rescue first, fishing accidents, insurance & sea safety.',
-      cta: isTe ? 'సంభాషణ ప్రారంభించండి' : 'Start Conversation',
-      to: '/assistant?category=fisheries',
-      Icon: Anchor,
-      accent: 'bg-sky-50 text-sky-800 border-sky-200',
     },
   ];
 
   const examplePrompts = [
     {
       label: isTe
-        ? 'మా ఫ్రెండ్ వైజాగ్ ఆర్కే బీచ్ దగ్గర తప్పిపోయాడు. ఏం చేయాలి?'
-        : 'My friend is missing near RK Beach in Vizag. What should I do?',
-      q: 'మా ఫ్రెండ్ వైజాగ్ ఆర్కే బీచ్ దగ్గర తప్పిపోయాడు. ఏం చేయాలి?',
+        ? 'నాకు 52 ఏళ్లు. నేను ఆంధ్రప్రదేశ్ మత్స్యకారుడిని.'
+        : 'I am 52 years old, a fisherman from Andhra Pradesh.',
+      q: isTe
+        ? 'నాకు 52 సంవత్సరాలు. నేను ఆంధ్రప్రదేశ్‌లో మత్స్యకారుడిని. నా వార్షిక ఆదాయం లక్ష రూపాయలు.'
+        : 'I am 52 years old. I am a fisherman from Andhra Pradesh. My annual income is 1 lakh.',
     },
     {
       label: isTe
-        ? 'My husband died in a road accident. I have two children. What help is available?'
-        : 'My husband died in a road accident. I have two children. What help is available?',
-      q: 'My husband died in a road accident. I have two children. What help is available?',
-    },
-    {
-      label: isTe
-        ? 'నా కొడుకు B.Tech చదువుతున్నాడు. Scholarship కావాలి.'
-        : 'నా కొడుకు B.Tech చదువుతున్నాడు. Scholarship కావాలి.',
-      q: 'నా కొడుకు B.Tech చదువుతున్నాడు. Scholarship కావాలి.',
+        ? 'నా కొడుకు B.Tech చదువుతున్నాడు. స్కాలర్‌షిప్ కావాలి.'
+        : 'My son is studying B.Tech and needs a scholarship.',
+      q: isTe
+        ? 'నా కొడుకు B.Tech చదువుతున్నాడు. స్కాలర్‌షిప్ కావాలి.'
+        : 'My son is studying B.Tech and needs a scholarship.',
     },
   ];
 
   return (
     <div className="space-y-8">
-      {/* Hero / Problem-first Conversation Starter */}
+      {/* Hero */}
       <section className="aasara-hero-bg overflow-hidden rounded-3xl p-6 text-white shadow-lg sm:p-10">
         <div className="mx-auto max-w-4xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-teal-300/30 bg-white/10 px-3.5 py-1 text-xs font-semibold text-teal-100 backdrop-blur-xs">
             <Sparkles className="h-3.5 w-3.5 text-teal-300" />
             <span>
               {isTe
-                ? 'ఆసరా AI · ఆంధ్రప్రదేశ్ పౌర సహాయ వేదిక (తెలుగు · Tenglish · English)'
-                : 'Aasara AI · Andhra Pradesh Citizen Assistance Platform (Telugu · Tenglish · English)'}
+                ? 'ఆసరా - AI · ఆంధ్రప్రదేశ్ పౌర సహాయ వేదిక'
+                : 'Aasara - AI · Andhra Pradesh Citizen Assistance Platform'}
             </span>
           </div>
 
           <h1 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-4xl">
             {isTe
-              ? 'ఏమి జరిగిందో మాకు చెప్పండి. తదుపరి ఏమి చేయాలో మేము అర్థం చేసుకోవడానికి సహాయం చేస్తాము.'
-              : 'Tell us what happened. We will help you understand what to do next.'}
+              ? 'మీకు సరిపోయే ప్రభుత్వ పథకాలు మరియు సహాయాన్ని సులభంగా తెలుసుకోండి.'
+              : 'Discover government schemes and citizen assistance built for you.'}
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-emerald-100/90 sm:text-base">
             {isTe
-              ? 'తెలుగు, Tenglish లేదా English లో మాట్లాడండి లేదా టైప్ చేయండి. ప్రభుత్వ పథకాలు, పెన్షన్లు, స్కాలర్‌షిప్‌లు, సర్టిఫికెట్లు మరియు అత్యవసర సహాయ మార్గాలను సరళంగా తెలుసుకోండి.'
-              : 'Speak naturally or type in Telugu, Tenglish, or English. Get clear guidance on schemes, pensions, scholarships, certificates, documents, and government offices.'}
+              ? 'తెలుగు లేదా ఇంగ్లీష్‌లో మాట్లాడండి లేదా టైప్ చేయండి. ప్రభుత్వ పథకాలు, విద్య, ఆరోగ్యం మరియు సంక్షేమ సహాయం పొందండి.'
+              : 'Speak naturally or type in Telugu or English for clear guidance on government schemes, education, healthcare, and welfare.'}
           </p>
 
           <form onSubmit={handleProblemSubmit} className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <div className="relative flex-1">
-              <input
-                type="text"
-                value={problemInput}
-                onChange={(e) => setProblemInput(e.target.value)}
-                placeholder={
-                  isTe
-                    ? 'ఉదా: మా నాన్న రోడ్డు ప్రమాదంలో చనిపోయారు... లేదా B.Tech స్కాలర్‌షిప్ కావాలి...'
-                    : 'e.g., My daughter wants to study B.Tech... or Maa nanna road accident lo chanipoyaru...'
-                }
-                className="w-full rounded-2xl border border-white/20 bg-white px-4 py-3.5 pr-12 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm focus:border-teal-400 focus:outline-none focus:ring-2 focus:ring-teal-400/40"
-              />
-            </div>
+            <input
+              type="text"
+              value={problemInput}
+              onChange={(e) => setProblemInput(e.target.value)}
+              placeholder={
+                isTe
+                  ? 'ఉదా: B.Tech స్కాలర్‌షిప్ కావాలి... లేదా నాకు సరిపోయే పథకాలు ఏవి?'
+                  : 'e.g., What government schemes am I eligible for?'
+              }
+              className="flex-1 rounded-2xl border border-white/20 bg-white px-4 py-3.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm focus:border-teal-400 focus:outline-none focus:ring-2 focus:ring-teal-400/40"
+            />
             <button
               type="submit"
               className="inline-flex items-center justify-center gap-2 rounded-2xl bg-teal-500 px-5 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-teal-400"
@@ -177,12 +133,6 @@ export function HomePage() {
             >
               <Mic className="h-4 w-4 text-teal-200" />
               <span>{isTe ? 'వాయిస్‌తో మాట్లాడండి' : 'Speak Now'}</span>
-            </NavLink>
-            <NavLink
-              to="/visual-guide"
-              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-emerald-300/40 bg-emerald-500/20 px-5 py-3.5 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-emerald-500/30"
-            >
-              <span>{isTe ? 'విజువల్ గైడ్' : 'Visual Guide'}</span>
             </NavLink>
           </form>
 
@@ -204,23 +154,21 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Six Assistance Categories */}
+      {/* Remaining Core Modules */}
       <section>
-        <div className="mb-4 flex items-end justify-between">
-          <div>
-            <h2 className="text-xl font-extrabold text-forest-950 sm:text-2xl">
-              {isTe ? 'ఆరు ప్రధాన సహాయ విభాగాలు' : 'Six Assistance Categories'}
-            </h2>
-            <p className="mt-1 text-sm text-slate-600">
-              {isTe
-                ? 'మీ అవసరానికి తగిన విభాగాన్ని ఎంచుకోండి — సంభాషణ మధ్యలో ఇతర విభాగాల సహాయం కూడా పొందవచ్చు.'
-                : 'Choose a category to start with context. You can seamlessly cross into other categories anytime.'}
-            </p>
-          </div>
+        <div className="mb-4">
+          <h2 className="text-xl font-extrabold text-forest-950 sm:text-2xl">
+            {isTe ? 'ప్రధాన సహాయ విభాగాలు' : 'Core Assistants & Services'}
+          </h2>
+          <p className="mt-1 text-sm text-slate-600">
+            {isTe
+              ? 'మీ అవసరానికి తగిన సహాయకుడిని ఎంచుకోండి.'
+              : 'Choose an assistant or open Government Schemes for voice-based eligibility matching and document verification.'}
+          </p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map(({ id, title, subtitle, cta, to, Icon, accent }) => (
+          {assistants.map(({ id, title, subtitle, cta, to, Icon, accent }) => (
             <NavLink
               key={id}
               to={to}
@@ -244,104 +192,20 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Citizen Tools Strip */}
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <NavLink
-          to="/cases"
-          className="flex items-center gap-3.5 rounded-2xl border border-sand-200 bg-white p-4 shadow-xs transition hover:border-teal-500"
-        >
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest-50 text-forest-800">
-            <Briefcase className="h-5 w-5" />
-          </div>
-          <div>
-            <p className="text-sm font-bold text-forest-950">{isTe ? 'నా కేసులు' : 'My Cases'}</p>
-            <p className="text-xs text-slate-500">
-              {isTe ? 'గత సంభాషణలు & కార్యాచరణ ప్రణాళిక' : 'Saved cases, action plans & follow-ups'}
-            </p>
-          </div>
-        </NavLink>
-
-        <NavLink
-          to="/documents"
-          className="flex items-center gap-3.5 rounded-2xl border border-sand-200 bg-white p-4 shadow-xs transition hover:border-teal-500"
-        >
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
-            <FolderCheck className="h-5 w-5" />
-          </div>
-          <div>
-            <p className="text-sm font-bold text-forest-950">{isTe ? 'పత్రాలు (Documents)' : 'Documents & OCR'}</p>
-            <p className="text-xs text-slate-500">
-              {isTe ? 'అప్‌లోడ్, OCR పరిశీలన & స్థితి' : 'Upload PDF/images, confirm OCR details'}
-            </p>
-          </div>
-        </NavLink>
-
-        <NavLink
-          to="/offices"
-          className="flex items-center gap-3.5 rounded-2xl border border-sand-200 bg-white p-4 shadow-xs transition hover:border-teal-500"
-        >
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-            <Landmark className="h-5 w-5" />
-          </div>
-          <div>
-            <p className="text-sm font-bold text-forest-950">{isTe ? 'ప్రభుత్వ కార్యాలయాలు' : 'Government Offices'}</p>
-            <p className="text-xs text-slate-500">
-              {isTe ? 'మీసేవ, సచివాలయం, MRO, పోలీస్' : 'MeeSeva, Secretariats, MRO, Police, Hospitals'}
-            </p>
-          </div>
-        </NavLink>
-
-        <NavLink
-          to="/emergency"
-          className="flex items-center gap-3.5 rounded-2xl border border-red-200 bg-red-50/70 p-4 shadow-xs transition hover:border-red-400"
-        >
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white">
-            <ShieldAlert className="h-5 w-5" />
-          </div>
-          <div>
-            <p className="text-sm font-bold text-red-900">{isTe ? 'అత్యవసర సహాయం (112)' : 'Emergency Helplines'}</p>
-            <p className="text-xs text-red-700">112 · 108 · 1554 (Coast Guard) · 1093</p>
-          </div>
-        </NavLink>
-      </section>
-
-      {/* Fisheries Quick Access + Help */}
+      {/* Help Strip */}
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sand-200 bg-white p-5">
-        <div className="flex items-center gap-3">
-          <MapPin className="h-5 w-5 text-teal-700" />
-          <p className="text-sm text-slate-700">
-            {isTe
-              ? 'తీరప్రాంత మత్స్యకారుల కోసం ప్రత్యేక సేవలు: లైవ్ ట్రాకింగ్, సముద్ర వాతావరణం మరియు మార్కెట్ ధరలు.'
-              : 'Coastal Fisheries Services: Live GPS Safety Tracking, Sea Weather & Market Prices.'}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <NavLink
-            to="/safety-tracking"
-            className="rounded-xl border border-sand-200 bg-sand-50 px-3 py-1.5 text-xs font-semibold text-forest-900 hover:border-teal-500"
-          >
-            {isTe ? 'సేఫ్టీ ట్రాకింగ్' : 'Safety Tracking'}
-          </NavLink>
-          <NavLink
-            to="/weather"
-            className="rounded-xl border border-sand-200 bg-sand-50 px-3 py-1.5 text-xs font-semibold text-forest-900 hover:border-teal-500"
-          >
-            {isTe ? 'సముద్ర వాతావరణం' : 'Sea Weather'}
-          </NavLink>
-          <NavLink
-            to="/market-prices"
-            className="rounded-xl border border-sand-200 bg-sand-50 px-3 py-1.5 text-xs font-semibold text-forest-900 hover:border-teal-500"
-          >
-            {isTe ? 'మార్కెట్ ధరలు' : 'Market Prices'}
-          </NavLink>
-          <NavLink
-            to="/help"
-            className="inline-flex items-center gap-1 rounded-xl border border-teal-200 bg-teal-50 px-3 py-1.5 text-xs font-semibold text-teal-800 hover:bg-teal-100"
-          >
-            <HelpCircle className="h-3.5 w-3.5" />
-            <span>{isTe ? 'సహాయం & మార్గదర్శకం' : 'Help & Guide'}</span>
-          </NavLink>
-        </div>
+        <p className="text-sm text-slate-700">
+          {isTe
+            ? 'ఆసరా - AI ఉపయోగించే విధానం గురించి సందేహాలు ఉన్నాయా?'
+            : 'Need guidance on using the voice assistant, scheme eligibility filters, or document checks?'}
+        </p>
+        <NavLink
+          to="/help"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50 px-3.5 py-2 text-xs font-semibold text-teal-800 hover:bg-teal-100"
+        >
+          <HelpCircle className="h-4 w-4" />
+          <span>{isTe ? 'సహాయం & మార్గదర్శనం' : 'Help & Guide'}</span>
+        </NavLink>
       </section>
     </div>
   );

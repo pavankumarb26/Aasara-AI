@@ -216,6 +216,13 @@ export interface ConversationMessage {
 export interface ConversationDetailsResponse {
   success: boolean;
   conversation_id: number;
+  meta?: {
+    id?: number;
+    language?: string;
+    category?: string;
+    title?: string;
+    facts?: Record<string, unknown>;
+  };
   messages: ConversationMessage[];
 }
 
@@ -785,8 +792,50 @@ export interface AssistantTurnResponse {
   related_categories: string[];
   provider_used: string;
   provider_unavailable: boolean;
+  next_question?: string | null;
+  scheme_match?: SchemeMatchResponse | null;
   audio?: string | null;
   audio_format?: string | null;
+}
+
+export interface SchemeEligibilityCheck {
+  criterion: string;
+  criterion_te?: string;
+  met: boolean;
+  note: string;
+  note_te?: string;
+}
+
+export interface SchemeMatchEntry {
+  scheme: SchemeRecord;
+  assessment: {
+    found: boolean;
+    scheme_id: string;
+    scheme_name: string;
+    status: 'likely_eligible' | 'potentially_eligible' | 'not_eligible' | string;
+    preliminary_status: string;
+    checks: SchemeEligibilityCheck[];
+    missing_information: string[];
+    missing_information_te?: string[];
+    document_readiness: Array<{ document: string; status: string }>;
+    official_website?: string;
+    verification_disclaimer?: string;
+  };
+  relevance_score: number;
+}
+
+export interface SchemeMatchResponse {
+  success: boolean;
+  disclaimer: string;
+  last_verified?: string;
+  likely_eligible: SchemeMatchEntry[];
+  potentially_eligible: SchemeMatchEntry[];
+  not_eligible: SchemeMatchEntry[];
+  counts: {
+    likely_eligible: number;
+    potentially_eligible: number;
+    not_eligible: number;
+  };
 }
 
 export interface SchemeRecord {

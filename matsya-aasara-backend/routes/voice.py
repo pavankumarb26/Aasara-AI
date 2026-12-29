@@ -24,13 +24,15 @@ from services.tts_service import text_to_speech, text_to_speech_with_metadata
 voice_bp = Blueprint("voice", __name__)
 
 
-def _tts_language_code(text: str) -> str:
+def _tts_language_code(text: str, preferred_language: str | None = None) -> str:
+    if (preferred_language or "").strip().lower() in ("telugu", "te", "te-in"):
+        return "te-IN"
     return "te-IN" if any("\u0c00" <= ch <= "\u0c7f" for ch in (text or "")) else "en-IN"
 
 
-def _synthesize_safe(text: str) -> str | None:
+def _synthesize_safe(text: str, preferred_language: str | None = None) -> str | None:
     try:
-        speech = text_to_speech(text, _tts_language_code(text))
+        speech = text_to_speech(text, _tts_language_code(text, preferred_language))
         return base64.b64encode(speech).decode("utf-8")
     except Exception as exc:
         print("TTS optional synthesis failed:", str(exc))
@@ -67,8 +69,9 @@ def transcribe():
     if not audio.filename:
         return jsonify({"error": "No audio selected"}), 400
     try:
-        text = transcribe_audio(audio)
-        return jsonify({"success": True, "transcript": text})
+        lang = request.form.get("language") or None
+        text = transcribe_audio(audio, language_code=lang)
+        return jsonify({"success": True, "transcript": text, "language": lang})
     except Exception as e:
         print("STT error:", str(e))
         return jsonify({"success": False, "error": "Speech recognition failed"}), 502
@@ -78,15 +81,18 @@ def transcribe():
 def synthesize_tts():
     data = request.get_json(silent=True) or {}
     text = (data.get("text") or "").strip()
+    preferred_language = (data.get("language") or "").strip() or None
     if not text:
         return jsonify({"success": False, "error": "Text is required"}), 400
     try:
-        res = text_to_speech_with_metadata(text, _tts_language_code(text))
+        lang_code = _tts_language_code(text, preferred_language)
+        res = text_to_speech_with_metadata(text, lang_code)
         audio_b64 = base64.b64encode(res["audio_bytes"]).decode("utf-8")
         return jsonify({
             "success": True,
             "audio": audio_b64,
             "audio_format": "wav",
+            "language_code": lang_code,
             "cleaned_text": res["cleaned_text"],
             "chunk_count": res["chunk_count"],
         })
@@ -115,20 +121,22 @@ def voice_chat():
         return jsonify({"error": "Conversation not found"}), 404
 
     try:
-        question = transcribe_audio(audio)
-        if not question or not question.strip():
-            return jsonify({"success": False, "error": "Could not understand the audio"}), 422
-
         meta, history = get_conversation_for_turn(conversation_id)
         if meta is None:
             return jsonify({"success": False, "error": "Conversation not found"}), 404
         primary_cat = meta.get("category") or category_override
+        preferred_lang = (request.form.get("language") or meta.get("language") or "").strip() or None
+
+        question = transcribe_audio(audio, language_code=preferred_lang)
+        if not question or not question.strip():
+            return jsonify({"success": False, "error": "Could not understand the audio"}), 422
 
         result = process_turn(
             user_message=question,
             history=history,
             primary_category=primary_cat,
             existing_facts=meta.get("facts") or {},
+            preferred_language=preferred_lang,
         )
 
         save_turn_atomic(
@@ -143,7 +151,7 @@ def voice_chat():
             action_plan=result["action_plan"],
         )
 
-        audio_base64 = _synthesize_safe(result["response"])
+        audio_base64 = _synthesize_safe(result["response"], result["language"])
 
         return jsonify({
             "success": True,
@@ -163,12 +171,19 @@ def voice_chat():
             "related_categories": result["related_categories"],
             "provider_used": result["provider_used"],
             "provider_unavailable": result["provider_unavailable"],
+            "next_question": result.get("next_question"),
+            "scheme_match": result.get("scheme_match"),
             "audio": audio_base64,
             "audio_format": "wav" if audio_base64 else None,
         })
     except Exception as e:
+        import traceback
+        traceback.print_exc()
         print("Voice chat error:", str(e))
-        return jsonify({"success": False, "error": "Voice processing failed"}), 502
+        return jsonify({
+            "success": False,
+            "error": f"Voice processing failed: {str(e)[:200]}",
+        }), 502
 
 
 @voice_bp.route("/text", methods=["POST"])
@@ -198,12 +213,14 @@ def text_chat():
     if meta is None:
         return jsonify({"success": False, "error": "Conversation not found"}), 404
     primary_cat = meta.get("category") or category_override
+    preferred_lang = (data.get("language") or meta.get("language") or "").strip() or None
 
     result = process_turn(
         user_message=message,
         history=history,
         primary_category=primary_cat,
         existing_facts=meta.get("facts") or {},
+        preferred_language=preferred_lang,
     )
 
     save_turn_atomic(
@@ -219,7 +236,7 @@ def text_chat():
     )
 
     # Return text immediately without blocking on TTS; frontend fetches TTS async if autoPlay is enabled
-    audio_base64 = _synthesize_safe(result["response"]) if include_audio else None
+    audio_base64 = _synthesize_safe(result["response"], result["language"]) if include_audio else None
 
     return jsonify({
         "success": True,
@@ -239,6 +256,8 @@ def text_chat():
         "related_categories": result["related_categories"],
         "provider_used": result["provider_used"],
         "provider_unavailable": result["provider_unavailable"],
+        "next_question": result.get("next_question"),
+        "scheme_match": result.get("scheme_match"),
         "audio": audio_base64,
         "audio_format": "wav" if audio_base64 else None,
     })
