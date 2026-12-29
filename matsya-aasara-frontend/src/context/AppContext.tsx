@@ -1,5 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
-import { api } from '../services/api';
+import {
+  api,
+  getStoredAuthToken,
+  setStoredAuthToken,
+} from '../services/api';
 import { translations, type TranslationStrings } from '../i18n/translations';
 import type { PreferredLanguage, UserProfile } from '../types/api';
 
@@ -11,6 +15,10 @@ interface AppContextValue {
   t: TranslationStrings;
   user: UserProfile | null;
   setUser: (user: UserProfile | null) => void;
+  authToken: string | null;
+  isAuthenticated: boolean;
+  setAuthSession: (token: string, user: UserProfile) => void;
+  logout: () => Promise<void>;
   userLoading: boolean;
   backendHealth: BackendHealth;
   recheckHealth: () => Promise<void>;
@@ -32,6 +40,7 @@ function getInitialLanguage(): PreferredLanguage {
 export function AppProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<PreferredLanguage>(getInitialLanguage);
   const [user, setUserState] = useState<UserProfile | null>(null);
+  const [authToken, setAuthTokenState] = useState<string | null>(() => getStoredAuthToken());
   const [userLoading, setUserLoading] = useState<boolean>(false);
   const [backendHealth, setBackendHealth] = useState<BackendHealth>('checking');
 
@@ -49,6 +58,32 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const setAuthSession = useCallback((token: string, nextUser: UserProfile) => {
+    setStoredAuthToken(token);
+    setAuthTokenState(token);
+    setUserState(nextUser);
+    window.localStorage.setItem(STORAGE_USER_ID_KEY, String(nextUser.id));
+    if (nextUser.preferred_language === 'Telugu' || nextUser.preferred_language === 'English') {
+      setLanguageState(nextUser.preferred_language);
+      window.localStorage.setItem(STORAGE_LANG_KEY, nextUser.preferred_language);
+    }
+  }, []);
+
+  const logout = useCallback(async () => {
+    const token = getStoredAuthToken();
+    if (token) {
+      try {
+        await api.logout();
+      } catch {
+        // Clear local session even if server already expired token
+      }
+    }
+    setStoredAuthToken(null);
+    setAuthTokenState(null);
+    setUserState(null);
+    window.localStorage.removeItem(STORAGE_USER_ID_KEY);
+  }, []);
+
   const recheckHealth = useCallback(async () => {
     setBackendHealth('checking');
     try {
@@ -64,6 +99,38 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [recheckHealth]);
 
   useEffect(() => {
+    let cancelled = false;
+    const token = getStoredAuthToken();
+
+    if (token) {
+      setUserLoading(true);
+      api
+        .getMe()
+        .then((res) => {
+          if (!cancelled && res.user) {
+            setUserState(res.user);
+            setAuthTokenState(token);
+          }
+        })
+        .catch((err: { status?: number }) => {
+          if (!cancelled && err?.status === 401) {
+            setStoredAuthToken(null);
+            setAuthTokenState(null);
+            setUserState(null);
+            window.localStorage.removeItem(STORAGE_USER_ID_KEY);
+          }
+        })
+        .finally(() => {
+          if (!cancelled) {
+            setUserLoading(false);
+          }
+        });
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    // Legacy user ID fallback for non-authenticated prototype profiles
     const savedId = window.localStorage.getItem(STORAGE_USER_ID_KEY);
     if (!savedId) return;
     const numericId = Number(savedId);
@@ -72,7 +139,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    let cancelled = false;
     setUserLoading(true);
     api
       .getUser(numericId)
@@ -109,6 +175,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         t: translations[language],
         user,
         setUser,
+        authToken,
+        isAuthenticated: Boolean(authToken && user),
+        setAuthSession,
+        logout,
         userLoading,
         backendHealth,
         recheckHealth,

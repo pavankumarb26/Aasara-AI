@@ -21,9 +21,10 @@ import { useSearchParams } from 'react-router-dom';
 import { AlertBanner } from '../components/AlertBanner';
 import { CaseCard } from '../components/CaseCard';
 import { LoadingSpinner } from '../components/LoadingSpinner';
+import { LocationMap } from '../components/LocationMap';
 import { IncidentBadge, StatusBadge } from '../components/StatusBadge';
 import { useApp } from '../context/AppContext';
-import { api, ApiError } from '../services/api';
+import { api, API_BASE_URL, ApiError } from '../services/api';
 import {
   ALLOWED_CASE_STATUSES,
   type CaseDetail,
@@ -383,6 +384,67 @@ export function TrackCasePage() {
                 {selectedCase.description}
               </p>
             </div>
+
+            {(selectedCase.has_photo ||
+              selectedCase.boat_name ||
+              selectedCase.boat_registration ||
+              selectedCase.fishing_area ||
+              selectedCase.departure_time ||
+              (selectedCase.last_known_lat != null && selectedCase.last_known_lng != null)) && (
+              <div className="mt-5 grid grid-cols-1 gap-4 border-t border-sand-100 pt-5 lg:grid-cols-12">
+                {selectedCase.has_photo && selectedCase.photo_url && (
+                  <div className="lg:col-span-3">
+                    <img
+                      src={`${API_BASE_URL}${selectedCase.photo_url}`}
+                      alt={selectedCase.fisherman_name}
+                      className="h-44 w-full rounded-xl border border-sand-200 object-cover"
+                    />
+                  </div>
+                )}
+                <div className={selectedCase.has_photo ? 'space-y-3 lg:col-span-9' : 'space-y-3 lg:col-span-12'}>
+                  <div className="grid grid-cols-1 gap-2.5 text-xs sm:grid-cols-2">
+                    {selectedCase.boat_name && (
+                      <div className="rounded-lg bg-sand-50 p-2.5 border border-sand-100">
+                        <span className="text-slate-500">Boat:</span>{' '}
+                        <strong className="text-ocean-900">
+                          {selectedCase.boat_name}
+                          {selectedCase.boat_registration ? ` (${selectedCase.boat_registration})` : ''}
+                        </strong>
+                      </div>
+                    )}
+                    {selectedCase.fishing_area && (
+                      <div className="rounded-lg bg-sand-50 p-2.5 border border-sand-100">
+                        <span className="text-slate-500">Fishing Area:</span>{' '}
+                        <strong className="text-ocean-900">{selectedCase.fishing_area}</strong>
+                      </div>
+                    )}
+                    {selectedCase.departure_time && (
+                      <div className="rounded-lg bg-sand-50 p-2.5 border border-sand-100">
+                        <span className="text-slate-500">Departure:</span>{' '}
+                        <strong className="text-ocean-900">{selectedCase.departure_time}</strong>
+                      </div>
+                    )}
+                  </div>
+                  {selectedCase.last_known_lat != null && selectedCase.last_known_lng != null && (
+                    <LocationMap
+                      heightClassName="h-[220px]"
+                      markers={[
+                        {
+                          id: selectedCase.case_reference,
+                          lat: selectedCase.last_known_lat,
+                          lng: selectedCase.last_known_lng,
+                          title: selectedCase.fisherman_name,
+                          subtitle: selectedCase.last_known_location_time
+                            ? formatDate(selectedCase.last_known_location_time, language)
+                            : 'Last known location',
+                          color: 'red',
+                        },
+                      ]}
+                    />
+                  )}
+                </div>
+              </div>
+            )}
           </section>
 
           {/* Follow-ups + Documents Grid */}

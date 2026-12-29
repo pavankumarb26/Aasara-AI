@@ -1,18 +1,26 @@
 @import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
 
 @theme {
-  --color-ocean-950: #07192f;
-  --color-ocean-900: #0b2545;
-  --color-ocean-800: #133c55;
-  --color-ocean-700: #1c5170;
+  --color-forest-950: #062819;
+  --color-forest-900: #0f5132;
+  --color-forest-800: #14532d;
+  --color-forest-700: #166534;
+  --color-forest-600: #15803d;
+  --color-forest-100: #dcfce7;
+  --color-forest-50: #f0fdf4;
+  --color-ocean-950: #062819;
+  --color-ocean-900: #0f5132;
+  --color-ocean-800: #14532d;
+  --color-ocean-700: #166534;
   --color-teal-700: #0b6665;
-  --color-teal-600: #0e7c7b;
-  --color-teal-500: #14919b;
-  --color-teal-100: #d9f2f2;
-  --color-teal-50: #eefafa;
-  --color-sand-50: #f4f7fa;
-  --color-sand-100: #e8eef4;
-  --color-sand-200: #d6e0ea;
+  --color-teal-600: #0d9488;
+  --color-teal-500: #14b8a6;
+  --color-teal-100: #ccfbf1;
+  --color-teal-50: #f0fdfa;
+  --color-sand-50: #f7faf8;
+  --color-sand-100: #ecf3ef;
+  --color-sand-200: #d5e3db;
   --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, -apple-system, sans-serif;
 }
 
@@ -22,8 +30,8 @@
 
 body {
   font-family: var(--font-sans);
-  background-color: #f4f7fa;
-  color: #102a43;
+  background-color: #f7faf8;
+  color: #102a22;
 }
 
 @layer base {
@@ -33,10 +41,16 @@ body {
   }
 }
 
+.aasara-hero-bg {
+  background: radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.25), transparent 48%),
+    radial-gradient(circle at 12% 90%, rgba(21, 128, 61, 0.35), transparent 52%),
+    linear-gradient(135deg, #062819 0%, #0f5132 52%, #0b6665 100%);
+}
+
 .coastal-hero-bg {
-  background: radial-gradient(circle at 85% 20%, rgba(20, 145, 155, 0.28), transparent 46%),
-    radial-gradient(circle at 12% 90%, rgba(28, 81, 112, 0.45), transparent 50%),
-    linear-gradient(135deg, #07192f 0%, #0b2545 52%, #133c55 100%);
+  background: radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.25), transparent 48%),
+    radial-gradient(circle at 12% 90%, rgba(21, 128, 61, 0.35), transparent 52%),
+    linear-gradient(135deg, #062819 0%, #0f5132 52%, #0b6665 100%);
 }
 
 @keyframes pulse-ring {

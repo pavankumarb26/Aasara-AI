@@ -1,0 +1,146 @@
+{
+  "state": "Andhra Pradesh",
+  "note": "Coordinates are coastal/offshore points so marine wave and sea-surface variables return ocean data. Any valid latitude/longitude can also be passed directly.",
+  "locations": [
+    {
+      "id": "visakhapatnam",
+      "name": "Visakhapatnam Coast",
+      "name_te": "విశాఖపట్నం తీరం",
+      "district": "Visakhapatnam",
+      "lat": 17.68,
+      "lng": 83.35,
+      "keywords": ["visakhapatnam", "vizag", "విశాఖపట్నం", "విశాఖ"]
+    },
+    {
+      "id": "srikakulam",
+      "name": "Srikakulam (Kalingapatnam Coast)",
+      "name_te": "శ్రీకాకుళం (కళింగపట్నం తీరం)",
+      "district": "Srikakulam",
+      "lat": 18.33,
+      "lng": 84.18,
+      "keywords": ["srikakulam", "kalingapatnam", "శ్రీకాకుళం", "కళింగపట్నం"]
+    },
+    {
+      "id": "vizianagaram",
+      "name": "Vizianagaram (Bhogapuram Coast)",
+      "name_te": "విజయనగరం (భోగాపురం తీరం)",
+      "district": "Vizianagaram",
+      "lat": 18.01,
+      "lng": 83.62,
+      "keywords": ["vizianagaram", "bhogapuram", "విజయనగరం"]
+    },
+    {
+      "id": "anakapalli",
+      "name": "Anakapalli (Pudimadaka Coast)",
+      "name_te": "అనకాపల్లి (పుడిమడక తీరం)",
+      "district": "Anakapalli",
+      "lat": 17.48,
+      "lng": 83.05,
+      "keywords": ["anakapalli", "pudimadaka", "అనకాపల్లి"]
+    },
+    {
+      "id": "kakinada",
+      "name": "Kakinada Coast",
+      "name_te": "కాకినాడ తీరం",
+      "district": "Kakinada",
+      "lat": 16.95,
+      "lng": 82.38,
+      "keywords": ["kakinada", "కాకినాడ"]
+    },
+    {
+      "id": "konaseema",
+      "name": "Konaseema (Yanam / Antarvedi Coast)",
+      "name_te": "కోనసీమ (అంతర్వేది తీరం)",
+      "district": "Dr. B.R. Ambedkar Konaseema",
+      "lat": 16.32,
+      "lng": 81.82,
+      "keywords": ["konaseema", "antarvedi", "amalapuram", "కోనసీమ", "అంతర్వేది"]
+    },
+    {
+      "id": "west_godavari",
+      "name": "West Godavari (Narasapuram Coast)",
+      "name_te": "పశ్చిమ గోదావరి (నరసాపురం తీరం)",
+      "district": "West Godavari",
+      "lat": 16.30,
+      "lng": 81.75,
+      "keywords": ["west godavari", "narasapuram", "bhimavaram", "నరసాపురం", "పశ్చిమ గోదావరి"]
+    },
+    {
+      "id": "krishna",
+      "name": "Krishna (Machilipatnam Coast)",
+      "name_te": "కృష్ణా (మచిలీపట్నం తీరం)",
+      "district": "Krishna",
+      "lat": 16.15,
+      "lng": 81.25,
+      "keywords": ["krishna", "machilipatnam", "gilakaladindi", "మచిలీపట్నం", "కృష్ణా"]
+    },
+    {
+      "id": "bapatla",
+      "name": "Bapatla (Nizampatnam / Suryalanka Coast)",
+      "name_te": "బాపట్ల (నిజాంపట్నం / సూర్యలంక తీరం)",
+      "district": "Bapatla",
+      "lat": 15.80,
+      "lng": 80.58,
+      "keywords": ["bapatla", "nizampatnam", "suryalanka", "బాపట్ల", "నిజాంపట్నం"]
+    },
+    {
+      "id": "prakasam",
+      "name": "Prakasam (Kothapatnam / Ongole Coast)",
+      "name_te": "ప్రకాశం (కొత్తపట్నం / ఒంగోలు తీరం)",
+      "district": "Prakasam",
+      "lat": 15.44,
+      "lng": 80.28,
+      "keywords": ["prakasam", "ongole", "kothapatnam", "ప్రకాశం", "ఒంగోలు"]
+    },
+    {
+      "id": "nellore",
+      "name": "SPSR Nellore (Krishnapatnam Coast)",
+      "name_te": "నెల్లూరు (కృష్ణపట్నం తీరం)",
+      "district": "Sri Potti Sriramulu Nellore",
+      "lat": 14.25,
+      "lng": 80.22,
+      "keywords": ["nellore", "krishnapatnam", "నెల్లూరు", "కృష్ణపట్నం"]
+    },
+    {
+      "id": "tirupati",
+      "name": "Tirupati (Dugarajapatnam / Pulicat Coast)",
+      "name_te": "తిరుపతి (దుగరాజపట్నం / పులికాట్ తీరం)",
+      "district": "Tirupati",
+      "lat": 13.95,
+      "lng": 80.25,
+      "keywords": ["tirupati", "dugarajapatnam", "pulicat", "తిరుపతి"]
+    }
+  ],
+  "official_warning_sources": [
+    {
+      "id": "imd_vizag",
+      "name": "IMD Cyclone Warning Centre, Visakhapatnam",
+      "url": "https://mausam.imd.gov.in/visakhapatnam/",
+      "description": "Official district-wise weather warnings, fisherman warnings, cyclone bulletins, and radar for Andhra Pradesh."
+    },
+    {
+      "id": "imd_main",
+      "name": "India Meteorological Department (IMD)",
+      "url": "https://mausam.imd.gov.in/",
+      "description": "National weather warnings, coastal bulletins, and cyclone alerts."
+    },
+    {
+      "id": "incois_osf",
+      "name": "INCOIS Ocean State Forecast (Andhra Pradesh)",
+      "url": "https://incois.gov.in/portal/osf/osf.jsp",
+      "description": "Official Indian ocean state forecasts including wave height, currents, and swell surge alerts."
+    },
+    {
+      "id": "incois_main",
+      "name": "INCOIS Marine Advisory Services",
+      "url": "https://incois.gov.in/",
+      "description": "High wave alerts, Potential Fishing Zones (PFZ), and tsunami warnings."
+    },
+    {
+      "id": "apsdma",
+      "name": "AP State Disaster Management Authority (APSDMA)",
+      "url": "https://apsdma.ap.gov.in",
+      "description": "State disaster advisories (24×7 helpline: 1070 / 1800-425-0101)."
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "data_gov_resource_id": "9ef84268-d588-465a-a308-a864a43d0070",
+  "note": "This file contains ONLY species glossaries, approximate coastal market reference locations, and official data portal links. It intentionally contains ZERO fabricated market prices.",
+  "species": [
+    {
+      "key": "prawns",
+      "name": "Prawns / Shrimp",
+      "name_te": "రొయ్యలు",
+      "category": "crustacean",
+      "keywords": ["prawn", "prawns", "shrimp", "tiger prawn", "vannamei", "రొయ్య", "రొయ్యలు"]
+    },
+    {
+      "key": "catla",
+      "name": "Catla (Katla)",
+      "name_te": "బొచ్చె (కట్ల)",
+      "category": "fish",
+      "keywords": ["catla", "katla", "బొచ్చె", "కట్ల"]
+    },
+    {
+      "key": "rohu",
+      "name": "Rohu",
+      "name_te": "రాగండి (రోహు)",
+      "category": "fish",
+      "keywords": ["rohu", "రాగండి", "రోహు"]
+    },
+    {
+      "key": "tuna",
+      "name": "Tuna",
+      "name_te": "సూర / టూనా",
+      "category": "fish",
+      "keywords": ["tuna", "సూర", "టూనా"]
+    },
+    {
+      "key": "pomfret",
+      "name": "Pomfret",
+      "name_te": "చందువా",
+      "category": "fish",
+      "keywords": ["pomfret", "చందువా"]
+    },
+    {
+      "key": "seer",
+      "name": "Seer Fish (King Fish)",
+      "name_te": "వంజరం",
+      "category": "fish",
+      "keywords": ["seer", "king fish", "vanjaram", "వంజరం"]
+    },
+    {
+      "key": "mackerel",
+      "name": "Indian Mackerel",
+      "name_te": "కనగర్తలు",
+      "category": "fish",
+      "keywords": ["mackerel", "bangda", "కనగర్తలు"]
+    },
+    {
+      "key": "sardine",
+      "name": "Sardine",
+      "name_te": "కవ్వలు",
+      "category": "fish",
+      "keywords": ["sardine", "కవ్వలు"]
+    },
+    {
+      "key": "crab",
+      "name": "Crab",
+      "name_te": "పీత",
+      "category": "crustacean",
+      "keywords": ["crab", "పీత", "పీతలు"]
+    },
+    {
+      "key": "squid",
+      "name": "Squid / Cuttlefish",
+      "name_te": "కోమటిసంచి / స్క్విడ్",
+      "category": "shellfish",
+      "keywords": ["squid", "cuttlefish", "స్క్విడ్", "కోమటిసంచి"]
+    },
+    {
+      "key": "anchovy",
+      "name": "Anchovy",
+      "name_te": "నెత్తళ్ళు",
+      "category": "fish",
+      "keywords": ["anchovy", "nethallu", "నెత్తళ్ళు"]
+    },
+    {
+      "key": "fish",
+      "name": "Fish (General)",
+      "name_te": "చేపలు (సాధారణ)",
+      "category": "fish",
+      "keywords": ["fish", "fishes", "చేప", "చేపలు"]
+    }
+  ],
+  "reference_markets": [
+    { "name": "Visakhapatnam Fishing Harbour", "district": "Visakhapatnam", "lat": 17.6976, "lng": 83.3022 },
+    { "name": "Bheemunipatnam (Bheemili) Market", "district": "Visakhapatnam", "lat": 17.8886, "lng": 83.4526 },
+    { "name": "Kakinada Fishing Harbour", "district": "Kakinada", "lat": 16.9560, "lng": 82.2448 },
+    { "name": "Mummidivaram APMC", "district": "Dr. B.R. Ambedkar Konaseema", "lat": 16.6497, "lng": 82.1173 },
+    { "name": "Amalapuram Fish Market", "district": "Dr. B.R. Ambedkar Konaseema", "lat": 16.5775, "lng": 82.0031 },
+    { "name": "Machilipatnam (Gilakaladindi) Harbour", "district": "Krishna", "lat": 16.1566, "lng": 81.1636 },
+    { "name": "Nizampatnam Fishing Harbour", "district": "Bapatla", "lat": 15.9061, "lng": 80.6694 },
+    { "name": "Krishnapatnam Coast", "district": "Sri Potti Sriramulu Nellore", "lat": 14.2500, "lng": 80.1200 }
+  ],
+  "official_sources": [
+    {
+      "id": "data_gov_agmarknet",
+      "name": "data.gov.in — AGMARKNET Daily Mandi Prices",
+      "url": "https://data.gov.in",
+      "description": "Official Open Government Data API (resource 9ef84268-d588-465a-a308-a864a43d0070). Requires free DATA_GOV_IN_API_KEY. Coverage of marine fish varies because AGMARKNET focuses mainly on registered agricultural mandis."
+    },
+    {
+      "id": "nfdb_fmpis",
+      "name": "NFDB — Fish Market Price Information System (FMPIS)",
+      "url": "https://fmpisnfdb.in",
+      "description": "Dedicated National Fisheries Development Board portal tracking retail and wholesale fish prices across Indian states including Andhra Pradesh markets."
+    },
+    {
+      "id": "mpeda_netfish",
+      "name": "MPEDA / NETFISH Harbour Data",
+      "url": "https://mpeda.gov.in",
+      "description": "Marine Products Export Development Authority portal for marine landings and harbour export information."
+    },
+    {
+      "id": "cmfri",
+      "name": "ICAR-CMFRI Research Repository",
+      "url": "https://eprints.cmfri.org.in",
+      "description": "Periodic empirical fish market price-behavior studies and research publications."
+    }
+  ]
+}

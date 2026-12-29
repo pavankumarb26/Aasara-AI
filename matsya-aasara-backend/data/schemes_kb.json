@@ -1,0 +1,811 @@
+{
+  "last_verified": "2026-12-29",
+  "state": "Andhra Pradesh",
+  "disclaimer": "All scheme summaries are based on official Government of Andhra Pradesh and Government of India portals. Eligibility, benefit amounts, and application windows are subject to current government orders (GOs). Always confirm exact criteria on the official portal or at your Village/Ward Secretariat / MeeSeva centre before applying.",
+  "categories": [
+    {
+      "id": "education",
+      "name": "Education",
+      "name_te": "విద్య & స్కాలర్‌షిప్‌లు",
+      "description": "B.Tech & higher-education scholarships, fee reimbursement, SC/ST/BC/EWS/Minority support, and education loans.",
+      "description_te": "B.Tech మరియు ఉన్నత విద్యా స్కాలర్‌షిప్‌లు, ఫీజు రీయింబర్స్‌మెంట్ మరియు విద్యా రుణ మార్గదర్శనం."
+    },
+    {
+      "id": "pensions",
+      "name": "Pensions",
+      "name_te": "పెన్షన్లు",
+      "description": "Widow, old-age, disability, and fisherman pensions under Andhra Pradesh NTR Bharosa.",
+      "description_te": "వితంతు, వృద్ధాప్య, దివ్యాంగుల మరియు మత్స్యకార పెన్షన్ల అర్హత & దరఖాస్తు సహాయం."
+    },
+    {
+      "id": "assistance",
+      "name": "Assistance",
+      "name_te": "కుటుంబ & ప్రమాద సహాయం",
+      "description": "Death & bereavement support, road/workplace/construction accident compensation, insurance claims, and missing person guidance.",
+      "description_te": "ప్రమాద మరణం, ఆసుపత్రి సహాయం, బీమా క్లెయిమ్‌లు మరియు తప్పిపోయిన వారి అత్యవసర సహాయం."
+    },
+    {
+      "id": "certificates",
+      "name": "Certificates & Government Services",
+      "name_te": "సర్టిఫికెట్లు & ప్రభుత్వ సేవలు",
+      "description": "Caste, Income, Residence, and Death certificates via MeeSeva, Village/Ward Secretariats, and Tahsildar/MRO.",
+      "description_te": "కులం, ఆదాయం, నివాస మరియు మరణ ధృవీకరణ పత్రాల కోసం మీసేవ మరియు సచివాలయ సేవలు."
+    },
+    {
+      "id": "policies",
+      "name": "Policies & Schemes",
+      "name_te": "ప్రభుత్వ పథకాలు",
+      "description": "Browse and filter verified Andhra Pradesh and Central Government welfare schemes by department.",
+      "description_te": "ఆంధ్రప్రదేశ్ మరియు కేంద్ర ప్రభుత్వ పథకాలను విభాగం వారీగా శోధించండి."
+    },
+    {
+      "id": "fisheries",
+      "name": "Fisheries",
+      "name_te": "మత్స్యశాఖ సహాయం",
+      "description": "Fishermen welfare schemes, missing fisherman rescue-first guidance, sea accidents, and marine insurance.",
+      "description_te": "మత్స్యకారుల సంక్షేమ పథకాలు, సముద్ర ప్రమాదాలు, తప్పిపోయిన వారి రక్షణ మరియు బీమా."
+    }
+  ],
+  "schemes": [
+    {
+      "id": "ap_post_matric_scholarship_jvd",
+      "name": "AP Post-Matric Scholarship / Fee Reimbursement (Jnanabhumi)",
+      "name_te": "ఆంధ్రప్రదేశ్ పోస్ట్-మెట్రిక్ స్కాలర్‌షిప్ / ఫీజు రీయింబర్స్‌మెంట్ (జ్ఞానభూమి)",
+      "category": "education",
+      "subcategory": "higher_education_scholarship",
+      "government_level": "Andhra Pradesh",
+      "department": "Social Welfare / BC / Tribal / Minority / EBC Welfare Departments, AP",
+      "department_te": "సాంఘిక / బీసీ / గిరిజన / మైనారిటీ / EBC సంక్షేమ శాఖలు, ఆంధ్రప్రదేశ్",
+      "description": "Tuition fee reimbursement and maintenance support for eligible Andhra Pradesh students pursuing B.Tech, Degree, Polytechnic, ITI, PG, and professional courses.",
+      "description_te": "B.Tech, డిగ్రీ, పాలిటెక్నిక్, ITI మరియు PG చదివే అర్హులైన AP విద్యార్థులకు ఫీజు రీయింబర్స్‌మెంట్ మరియు వసతి సహాయం.",
+      "eligibility": {
+        "state": "Andhra Pradesh",
+        "categories_covered": ["SC", "ST", "BC", "EBC", "Kapu", "Minority", "Differently Abled"],
+        "course_levels": ["B.Tech", "Degree", "Polytechnic", "ITI", "PG", "Professional"],
+        "rules": [
+          "Student must be a resident of Andhra Pradesh admitted into an eligible post-matric course (including B.Tech via EAPCET/convener quota).",
+          "Family annual income and landholding/asset criteria apply as per current AP Government Orders (verify exact current income ceiling on Jnanabhumi).",
+          "Minimum attendance requirement (typically 75%) as specified by the portal."
+        ]
+      },
+      "benefits": "Full or partial tuition fee reimbursement and hostel/mess maintenance allowance credited as per applicable AP Government norms (exact amount depends on course and category; verify on Jnanabhumi).",
+      "benefits_te": "కోర్సు మరియు కేటగిరీ ఆధారంగా ట్యూషన్ ఫీజు రీయింబర్స్‌మెంట్ మరియు వసతి ఖర్చుల సహాయం (ఖచ్చితమైన మొత్తం జ్ఞానభూమి పోర్టల్‌లో నిర్ధారించుకోండి).",
+      "required_documents": [
+        "Aadhaar Card of student and mother/guardian",
+        "AP Income Certificate (valid, obtained via MeeSeva / Village-Ward Secretariat)",
+        "Caste Certificate (for SC/ST/BC/Kapu/Minority)",
+        "SSC / Intermediate Marks Memo & EAPCET / Allotment Order",
+        "College Bonafide / Admission Receipt",
+        "Bank Account Passbook (Aadhaar-seeded)",
+        "Ration / Rice Card (if applicable)"
+      ],
+      "application_process": [
+        "Check eligibility and active notification on the Jnanabhumi portal (jnanabhumi.ap.gov.in).",
+        "Obtain valid Income Certificate and Caste Certificate from MeeSeva / Village-Ward Secretariat if not already held.",
+        "Complete biometric/e-KYC authentication at the college or Village/Ward Secretariat as instructed.",
+        "Submit the scholarship application through the college login / Jnanabhumi portal and retain the acknowledgment number."
+      ],
+      "issuing_authority": "Respective AP Welfare Department (Social / BC / Tribal / Minority / EWS)",
+      "submission_authority": "College Principal / Jnanabhumi Portal & Village/Ward Secretariat (for biometric/e-KYC)",
+      "official_website": "https://jnanabhumi.ap.gov.in",
+      "source_references": [
+        { "title": "AP Jnanabhumi Official Portal", "url": "https://jnanabhumi.ap.gov.in" }
+      ],
+      "verification_status": "verified_official_portal",
+      "last_verified": "2026-12-29",
+      "unverified_notes": "Exact current annual family income ceiling and installment dates must be verified on jnanabhumi.ap.gov.in for the active academic year."
+    },
+    {
+      "id": "nsp_central_sector_scholarship",
+      "name": "Central Sector Scheme of Scholarship for College & University Students (PM-USP CSSS)",
+      "name_te": "కేంద్ర ప్రభుత్వ కాలేజీ & యూనివర్సిటీ విద్యార్థుల స్కాలర్‌షిప్ (NSP / PM-USP)",
+      "category": "education",
+      "subcategory": "central_merit_scholarship",
+      "government_level": "Central",
+      "department": "Department of Higher Education, Ministry of Education, Govt. of India",
+      "department_te": "ఉన్నత విద్యా శాఖ, కేంద్ర విద్యా మంత్రిత్వ శాఖ",
+      "description": "Merit-cum-means Central scholarship on the National Scholarship Portal (NSP) for students who scored above the 80th percentile in Class 12 (Intermediate) and are pursuing regular undergraduate/B.Tech courses.",
+      "description_te": "ఇంటర్మీడియట్‌లో 80వ పర్సంటైల్ పైన మార్కులు సాధించి B.Tech లేదా డిగ్రీ చదువుతున్న విద్యార్థులకు కేంద్ర ప్రభుత్వ స్కాలర్‌షిప్.",
+      "eligibility": {
+        "state": "All India (including Andhra Pradesh)",
+        "categories_covered": ["General", "EWS", "OBC", "SC", "ST", "Minority"],
+        "course_levels": ["B.Tech", "Degree", "Integrated PG"],
+        "rules": [
+          "Must be above 80th percentile of successful candidates in the relevant Class 12 / AP Intermediate board stream.",
+          "Pursuing regular degree/engineering course (not distance/correspondence).",
+          "Gross parental/family annual income within the Central scheme limit (verify current threshold on scholarships.gov.in)."
+        ]
+      },
+      "benefits": "Annual scholarship credited via DBT through NSP (exact current yearly rate for UG/PG years should be confirmed on scholarships.gov.in).",
+      "benefits_te": "NSP ద్వారా DBT పద్ధతిలో వార్షిక స్కాలర్‌షిప్ (ప్రస్తుత రేటును scholarships.gov.in లో నిర్ధారించుకోండి).",
+      "required_documents": [
+        "Aadhaar Card & NSP One-Time Registration (OTR)",
+        "Class 10 & Class 12 / Intermediate Marks Memo",
+        "Family Income Certificate",
+        "College Admission / Bonafide Certificate",
+        "Aadhaar-linked Bank Account"
+      ],
+      "application_process": [
+        "Complete One-Time Registration (OTR) on scholarships.gov.in.",
+        "Fill the PM-USP Central Sector Scholarship form before the NSP deadline.",
+        "Upload required documents and get the application verified by your college nodal officer."
+      ],
+      "issuing_authority": "Ministry of Education, Government of India",
+      "submission_authority": "National Scholarship Portal (scholarships.gov.in) & Institution Nodal Officer",
+      "official_website": "https://scholarships.gov.in",
+      "source_references": [
+        { "title": "National Scholarship Portal", "url": "https://scholarships.gov.in" }
+      ],
+      "verification_status": "verified_official_portal",
+      "last_verified": "2026-12-29",
+      "unverified_notes": "Annual application opening/closing dates and current income cap must be checked on scholarships.gov.in."
+    },
+    {
+      "id": "aicte_pragati_saksham",
+      "name": "AICTE Pragati Scholarship for Girl Students (Technical / B.Tech)",
+      "name_te": "AICTE ప్రగతి స్కాలర్‌షిప్ (బాలికల B.Tech / డిప్లొమా విద్య కోసం)",
+      "category": "education",
+      "subcategory": "girl_student_technical_scholarship",
+      "government_level": "Central",
+      "department": "All India Council for Technical Education (AICTE)",
+      "department_te": "అఖిల భారత సాంకేతిక విద్యా మండలి (AICTE)",
+      "description": "Dedicated Central scholarship for girl students admitted to first year of AICTE-approved Degree (B.Tech/B.E.) or Diploma programmes.",
+      "description_te": "AICTE ఆమోదిత B.Tech లేదా డిప్లొమా మొదటి సంవత్సరంలో చేరిన బాలికలకు ప్రత్యేక కేంద్ర ప్రభుత్వ స్కాలర్‌షిప్.",
+      "eligibility": {
+        "gender": "Female",
+        "course_levels": ["B.Tech", "Diploma"],
+        "rules": [
+          "Girl student admitted to 1st year (or 2nd year via lateral entry) of an AICTE-approved technical degree/diploma institution.",
+          "Maximum two girl children per family.",
+          "Family annual income from all sources should not exceed Rs. 8,00,000 (verify active cycle terms on NSP/AICTE)."
+        ]
+      },
+      "benefits": "Annual financial assistance towards tuition/incidental academic expenses (confirm current cycle amount on scholarships.gov.in / aicte-india.org).",
+      "benefits_te": "ట్యూషన్ మరియు విద్యా ఖర్చుల కోసం వార్షిక ఆర్థిక సహాయం (ప్రస్తుత మొత్తాన్ని NSP పోర్టల్‌లో నిర్ధారించుకోండి).",
+      "required_documents": [
+        "10th & 12th/Diploma Marksheets",
+        "Family Income Certificate issued by competent authority",
+        "Admission Letter / Fee Receipt from AICTE-approved college",
+        "Aadhaar Card & Bank Passbook",
+        "Parent Declaration (up to 2 girl children)"
+      ],
+      "application_process": [
+        "Register on National Scholarship Portal (scholarships.gov.in) using OTR.",
+        "Select AICTE Pragati Scholarship Scheme for Girl Students.",
+        "Submit documents and request verification by the college Principal / Nodal Officer."
+      ],
+      "issuing_authority": "AICTE, Ministry of Education, Govt. of India",
+      "submission_authority": "National Scholarship Portal (scholarships.gov.in)",
+      "official_website": "https://scholarships.gov.in",
+      "source_references": [
+        { "title": "AICTE Scholarships", "url": "https://www.aicte-india.org/schemes/students-development-schemes" },
+        { "title": "National Scholarship Portal", "url": "https://scholarships.gov.in" }
+      ],
+      "verification_status": "verified_official_portal",
+      "last_verified": "2026-12-29",
+      "unverified_notes": "Confirm active academic year cut-off dates and exact disbursement amount on scholarships.gov.in."
+    },
+    {
+      "id": "pm_vidyalaxmi_education_loan",
+      "name": "PM-Vidyalaxmi / Vidya Lakshmi Education Loan & Interest Subsidy Portal",
+      "name_te": "పీఎం-విద్యాలక్ష్మి విద్యా రుణం & వడ్డీ రాయితీ పోర్టల్",
+      "category": "education",
+      "subcategory": "education_loan",
+      "government_level": "Central",
+      "department": "Department of Higher Education & Public Sector Banks",
+      "department_te": "కేంద్ర ఉన్నత విద్యా శాఖ & ప్రభుత్వ రంగ బ్యాంకులు",
+      "description": "Single-window portal for students seeking bank education loans and Central Sector Interest Subsidy (CSIS) for B.Tech and higher education.",
+      "description_te": "B.Tech మరియు ఉన్నత చదువుల కోసం బ్యాంకు విద్యా రుణాలు మరియు వడ్డీ రాయితీ (CSIS) కోసం ఏకీకృత పోర్టల్.",
+      "eligibility": {
+        "course_levels": ["B.Tech", "Degree", "PG", "Professional"],
+        "rules": [
+          "Admission secured in a recognized higher education institution (QHEI/approved college).",
+          "Interest subsidy (CSIS / PM-Vidyalaxmi) depends on family annual income and institution eligibility—verify on pmvidyalaxmi.co.in / vidyalakshmi.co.in."
+        ]
+      },
+      "benefits": "Collateral-free / standard education loan access across participating banks, plus potential interest subsidy during moratorium for eligible low-income families.",
+      "benefits_te": "బ్యాంకు విద్యా రుణ సౌకర్యం మరియు అర్హులైన తక్కువ ఆదాయ కుటుంబాలకు మారటోరియం కాలంలో వడ్డీ రాయితీ అవకాశం.",
+      "required_documents": [
+        "Admission / Seat Allotment Letter & Fee Structure from College",
+        "Student & Co-applicant (Parent) Aadhaar & PAN",
+        "Income Certificate (for interest subsidy)",
+        "10th & Intermediate Marksheets",
+        "Bank Statements / Residence Proof"
+      ],
+      "application_process": [
+        "Register on the PM-Vidyalaxmi / Vidya Lakshmi portal.",
+        "Fill the Common Education Loan Application Form (CELAF) and select preferred bank branches.",
+        "Visit the selected bank branch with original academic and income documents for sanction."
+      ],
+      "issuing_authority": "Participating Scheduled Commercial Banks",
+      "submission_authority": "PM-Vidyalaxmi Portal & Local Bank Branch",
+      "official_website": "https://pmvidyalaxmi.co.in",
+      "source_references": [
+        { "title": "PM-Vidyalaxmi Portal", "url": "https://pmvidyalaxmi.co.in" }
+      ],
+      "verification_status": "verified_official_portal",
+      "last_verified": "2026-12-29",
+      "unverified_notes": "Loan sanction and interest rate depend on bank appraisal and current scheme guidelines."
+    },
+    {
+      "id": "ap_ntr_bharosa_widow_pension",
+      "name": "NTR Bharosa Widow Pension (Andhra Pradesh)",
+      "name_te": "ఎన్టీఆర్ భరోసా వితంతు పెన్షన్ (ఆంధ్రప్రదేశ్)",
+      "category": "pensions",
+      "subcategory": "widow_pension",
+      "government_level": "Andhra Pradesh",
+      "department": "Society for Elimination of Rural Poverty (SERP) / MEPMA, Govt. of AP",
+      "department_te": "SERP / MEPMA, ఆంధ్రప్రదేశ్ ప్రభుత్వం",
+      "description": "Monthly social security pension for eligible widows in Andhra Pradesh to support household livelihood after the loss of a spouse.",
+      "description_te": "భర్తను కోల్పోయిన అర్హులైన మహిళలకు ఆంధ్రప్రదేశ్ ప్రభుత్వం అందించే నెలవారీ సామాజిక భద్రత పెన్షన్.",
+      "eligibility": {
+        "state": "Andhra Pradesh",
+        "min_age": 18,
+        "marital_status": "widow",
+        "rules": [
+          "Applicant must be a widow aged 18 years or above and a resident of Andhra Pradesh.",
+          "Must belong to a BPL / eligible Rice Card household and meet AP social security pension norms (no government employee / income-tax payer in family, etc.).",
+          "Official Death Certificate of the deceased husband is required."
+        ]
+      },
+      "benefits": "Monthly pension paid directly via Village/Ward Secretariat / DBT (verify current monthly amount and release cycle at your Village/Ward Secretariat or sspensions.ap.gov.in).",
+      "benefits_te": "గ్రామ/వార్డు సచివాలయం లేదా DBT ద్వారా నెలవారీ పెన్షన్ (ప్రస్తుత మొత్తాన్ని సచివాలయం లేదా sspensions.ap.gov.in లో నిర్ధారించుకోండి).",
+      "required_documents": [
+        "Husband's Official Death Certificate",
+        "Applicant's Aadhaar Card",
+        "AP Rice Card / Ration Card",
+        "Bank Account Passbook (linked with Aadhaar)",
+        "Passport-size Photograph"
+      ],
+      "application_process": [
+        "First obtain the husband's official Death Certificate from the Gram Panchayat / Municipal Registrar.",
+        "Visit your nearest Village Secretariat (Grama Sachivalayam) or Ward Secretariat with original documents.",
+        "Submit the NTR Bharosa Widow Pension application through the Welfare & Education Assistant / Digital Assistant and collect the acknowledgment receipt.",
+        "MPDO (rural) or Municipal Commissioner (urban) verifies and sanctions eligible applications."
+      ],
+      "issuing_authority": "MPDO (Rural) / Municipal Commissioner (Urban), Govt. of AP",
+      "submission_authority": "Village Secretariat (Grama Sachivalayam) / Ward Secretariat",
+      "official_website": "https://sspensions.ap.gov.in",
+      "source_references": [
+        { "title": "AP Social Security Pensions Portal", "url": "https://sspensions.ap.gov.in" }
+      ],
+      "verification_status": "verified_official_portal",
+      "last_verified": "2026-12-29",
+      "unverified_notes": "Exact monthly pension amount and current household asset exclusions must be confirmed at the Village/Ward Secretariat or sspensions.ap.gov.in."
+    },
+    {
+      "id": "ap_ntr_bharosa_old_age_pension",
+      "name": "NTR Bharosa Old Age Pension (Andhra Pradesh)",
+      "name_te": "ఎన్టీఆర్ భరోసా వృద్ధాప్య పెన్షన్ (ఆంధ్రప్రదేశ్)",
+      "category": "pensions",
+      "subcategory": "old_age_pension",
+      "government_level": "Andhra Pradesh",
+      "department": "SERP / MEPMA, Govt. of Andhra Pradesh",
+      "department_te": "SERP / MEPMA, ఆంధ్రప్రదేశ్ ప్రభుత్వం",
+      "description": "Monthly old-age social security pension for senior citizens in Andhra Pradesh.",
+      "description_te": "ఆంధ్రప్రదేశ్‌లోని అర్హులైన వృద్ధులకు నెలవారీ సామాజిక భద్రత పెన్షన్.",
+      "eligibility": {
+        "state": "Andhra Pradesh",
+        "min_age": 60,
+        "rules": [
+          "Citizen aged 60 years or above (50+ for certain special categories such as traditional fishermen/weavers/ST as per AP norms — verify locally).",
+          "Must belong to an eligible BPL / Rice Card household in Andhra Pradesh."
+        ]
+      },
+      "benefits": "Monthly pension disbursed through Village/Ward Secretariat / DBT (verify current monthly rate at sspensions.ap.gov.in).",
+      "benefits_te": "గ్రామ/వార్డు సచివాలయం ద్వారా నెలవారీ వృద్ధాప్య పెన్షన్.",
+      "required_documents": [
+        "Aadhaar Card (with Date of Birth)",
+        "Age Proof (if Aadhaar lacks exact DOB)",
+        "AP Rice Card / Ration Card",
+        "Bank Passbook"
+      ],
+      "application_process": [
+        "Visit your Village/Ward Secretariat with Aadhaar and Rice Card.",
+        "Apply via the Welfare Assistant and obtain an application acknowledgment ID.",
+        "Verification is done by MPDO / Municipal Commissioner."
+      ],
+      "issuing_authority": "MPDO (Rural) / Municipal Commissioner (Urban)",
+      "submission_authority": "Village Secretariat / Ward Secretariat",
+      "official_website": "https://sspensions.ap.gov.in",
+      "source_references": [
+        { "title": "AP Social Security Pensions Portal", "url": "https://sspensions.ap.gov.in" }
+      ],
+      "verification_status": "verified_official_portal",
+      "last_verified": "2026-12-29",
+      "unverified_notes": "Verify current age relaxations and monthly rate at sspensions.ap.gov.in."
+    },
+    {
+      "id": "ap_ntr_bharosa_disability_pension",
+      "name": "NTR Bharosa Disability Pension (SADAREM)",
+      "name_te": "ఎన్టీఆర్ భరోసా దివ్యాంగుల పెన్షన్ (SADAREM)",
+      "category": "pensions",
+      "subcategory": "disability_pension",
+      "government_level": "Andhra Pradesh",
+      "department": "SERP / Department for Welfare of Differently Abled, Govt. of AP",
+      "department_te": "SERP / దివ్యాంగుల సంక్షేమ శాఖ, ఆంధ్రప్రదేశ్",
+      "description": "Monthly pension for persons with benchmark disabilities (40% or more) certified via SADAREM / UDID in Andhra Pradesh.",
+      "description_te": "40% లేదా అంతకంటే ఎక్కువ వైకల్యం ఉన్నవారికి SADAREM సర్టిఫికెట్ ఆధారంగా అందించే నెలవారీ పెన్షన్.",
+      "eligibility": {
+        "state": "Andhra Pradesh",
+        "min_disability_pct": 40,
+        "rules": [
+          "Minimum 40% disability certified by a Medical Board via SADAREM / UDID.",
+          "Resident of Andhra Pradesh belonging to an eligible household."
+        ]
+      },
+      "benefits": "Monthly disability pension (higher tier for severe/multi-disability as per AP GO; verify current rates at sspensions.ap.gov.in).",
+      "benefits_te": "వైకల్య శాతం ఆధారంగా నెలవారీ పెన్షన్ (ప్రస్తుత మొత్తాన్ని sspensions.ap.gov.in లో చూడండి).",
+      "required_documents": [
+        "SADAREM Certificate / UDID Card (40%+ disability)",
+        "Aadhaar Card",
+        "AP Rice Card",
+        "Bank Passbook"
+      ],
+      "application_process": [
+        "If you do not have a SADAREM certificate, book a SADAREM Medical Board slot at MeeSeva or Village/Ward Secretariat.",
+        "Once SADAREM certificate is issued, submit the pension application at your Village/Ward Secretariat."
+      ],
+      "issuing_authority": "MPDO / Municipal Commissioner (based on SADAREM Medical Board)",
+      "submission_authority": "Village Secretariat / Ward Secretariat (and MeeSeva for SADAREM slot)",
+      "official_website": "https://sspensions.ap.gov.in",
+      "source_references": [
+        { "title": "AP Social Security Pensions Portal", "url": "https://sspensions.ap.gov.in" }
+      ],
+      "verification_status": "verified_official_portal",
+      "last_verified": "2026-12-29",
+      "unverified_notes": "Confirm current monthly disability pension tiers at Village/Ward Secretariat."
+    },
+    {
+      "id": "mact_motor_accident_claim",
+      "name": "Motor Accident Claims Tribunal (MACT) & Hit-and-Run Compensation",
+      "name_te": "రోడ్డు ప్రమాద బీమా క్లెయిమ్ (MACT) & హిట్-అండ్-రన్ పరిహారం",
+      "category": "assistance",
+      "subcategory": "road_accident_death_injury",
+      "government_level": "Central",
+      "department": "Ministry of Road Transport & Highways / District Legal Services Authority / MACT",
+      "department_te": "రోడ్డు రవాణా శాఖ / జిల్లా న్యాయ సేవాధికార సంస్థ / MACT",
+      "description": "Legal compensation pathway for families of victims killed or injured in road accidents involving motor vehicles (third-party insurance via MACT, or Solatium Scheme for unidentified hit-and-run vehicles).",
+      "description_te": "రోడ్డు ప్రమాదంలో మరణించిన లేదా గాయపడిన వారి కుటుంబాలకు MACT ద్వారా లేదా హిట్-అండ్-రన్ సోలాటియం పథకం ద్వారా చట్టపరమైన పరిహారం.",
+      "eligibility": {
+        "incident_types": ["road_accident_death", "road_accident_injury", "hit_and_run"],
+        "rules": [
+          "Police FIR and Post-Mortem / Medico-Legal Certificate (MLC) are essential.",
+          "If the offending vehicle is identified and insured: claim is filed before the Motor Accident Claims Tribunal (MACT) against the vehicle owner/insurer.",
+          "If the vehicle is unidentified (Hit-and-Run): family can apply to the District Collector / Claims Enquiry Officer (RDO/SDM) under the Compensation to Victims of Hit and Run Motor Accidents Scheme."
+        ]
+      },
+      "benefits": "MACT awards compensation based on age, income, and dependency. Under the Hit-and-Run scheme, fixed statutory solatium applies for death and grievous injury (confirm current statutory amount with District Collectorate / DLSA).",
+      "benefits_te": "వాహనం గుర్తించబడితే MACT ద్వారా ఆదాయం మరియు వయస్సు ఆధారంగా పరిహారం; గుర్తించబడని హిట్-అండ్-రన్ కేసుల్లో కలెక్టర్ కార్యాలయం ద్వారా పరిహారం.",
+      "required_documents": [
+        "Police FIR & Charge Sheet / Final Report",
+        "Post-Mortem Report (for death) or Wound/Discharge Summary (for injury)",
+        "Official Death Certificate (for fatal cases)",
+        "Inquest Report / Panchanama",
+        "Victim & Claimant Aadhaar / Family Member Certificate",
+        "Income Proof (if available)"
+      ],
+      "application_process": [
+        "Ensure Police FIR and hospital medico-legal / post-mortem formalities are completed immediately.",
+        "For free legal aid to file a MACT claim, contact the District Legal Services Authority (DLSA) at your District Court.",
+        "For Hit-and-Run cases, submit the claim application to the Claims Enquiry Officer (RDO / Tahsildar / District Collector office)."
+      ],
+      "issuing_authority": "Motor Accident Claims Tribunal (MACT) / District Collector (Hit-and-Run)",
+      "submission_authority": "District Court (MACT / DLSA) or RDO / Collectorate (Hit-and-Run)",
+      "official_website": "https://nalsa.gov.in",
+      "source_references": [
+        { "title": "NALSA Free Legal Aid", "url": "https://nalsa.gov.in" },
+        { "title": "MoRTH Hit and Run Scheme", "url": "https://morth.nic.in" }
+      ],
+      "verification_status": "verified_official_portal",
+      "last_verified": "2026-12-29",
+      "unverified_notes": "Compensation is decided by the Tribunal or Claims Enquiry Officer; never assume or guarantee approval."
+    },
+    {
+      "id": "pmsby_pmjjby_insurance",
+      "name": "PMSBY (Accident Insurance) & PMJJBY (Life Insurance) Bank Account Schemes",
+      "name_te": "PMSBY (ప్రమాద బీమా) & PMJJBY (జీవిత బీమా) బ్యాంకు పథకాలు",
+      "category": "assistance",
+      "subcategory": "death_accident_insurance",
+      "government_level": "Central",
+      "department": "Department of Financial Services, Ministry of Finance & Participating Banks",
+      "department_te": "కేంద్ర ఆర్థిక శాఖ & బ్యాంకులు",
+      "description": "Bank-linked micro-insurance schemes. If the deceased or injured person had an active PMSBY (accident) or PMJJBY (life) enrollment in their bank account, the nominee can claim benefits.",
+      "description_te": "మరణించిన వ్యక్తి బ్యాంకు ఖాతాలో PMSBY లేదా PMJJBY పాలసీ యాక్టివ్‌గా ఉంటే, నామినీ బీమా క్లెయిమ్ చేసుకోవచ్చు.",
+      "eligibility": {
+        "rules": [
+          "Deceased/insured person must have been enrolled in PMSBY (age 18–70) or PMJJBY (age 18–50) with premium auto-debited from their bank account for the active policy year (June 1 – May 31).",
+          "Check bank passbook / statement for annual premium debit to confirm enrollment."
+        ]
+      },
+      "benefits": "Coverage as per policy terms (up to Rs. 2,00,000 for accidental death/total disability under PMSBY and Rs. 2,00,000 for death under PMJJBY, subject to active enrollment and policy verification).",
+      "benefits_te": "పాలసీ యాక్టివ్‌గా ఉన్నట్లయితే నిబంధనల ప్రకారం రూ. 2 లక్షల వరకు బీమా క్లెయిమ్ అవకాశం (బ్యాంకులో నిర్ధారించుకోవాలి).",
+      "required_documents": [
+        "Bank Passbook / Statement showing PMSBY/PMJJBY premium debit",
+        "Official Death Certificate",
+        "Police FIR & Post-Mortem Report (mandatory for PMSBY accident claim)",
+        "Claim Form & Nominee Aadhaar + Bank Details"
+      ],
+      "application_process": [
+        "Visit the deceased person's bank branch immediately and ask the manager to check PMSBY / PMJJBY enrollment.",
+        "Collect the bank's insurance claim form and submit it with Death Certificate, FIR/PM report (if accident), and nominee KYC."
+      ],
+      "issuing_authority": "Partner Insurance Company via Bank Branch",
+      "submission_authority": "Home Bank Branch of the Insured Person",
+      "official_website": "https://jansuraksha.gov.in",
+      "source_references": [
+        { "title": "Jan Suraksha Portal", "url": "https://jansuraksha.gov.in" }
+      ],
+      "verification_status": "verified_official_portal",
+      "last_verified": "2026-12-29",
+      "unverified_notes": "Claim eligibility depends strictly on whether premium was debited for the active June–May policy cycle."
+    },
+    {
+      "id": "ap_bocw_worker_assistance",
+      "name": "AP Building & Other Construction Workers (BOCW) Welfare Board Death & Accident Assistance",
+      "name_te": "AP భవన మరియు ఇతర నిర్మాణ కార్మిక సంక్షేమ బోర్డు (BOCW) సహాయం",
+      "category": "assistance",
+      "subcategory": "construction_workplace_accident",
+      "government_level": "Andhra Pradesh",
+      "department": "Department of Labour / AP BOCWWB",
+      "department_te": "కార్మిక శాఖ / AP BOCW సంక్షేమ బోర్డు",
+      "description": "Financial assistance for registered construction workers and their families in Andhra Pradesh in case of accidental death, natural death, or permanent disability.",
+      "description_te": "నమోదిత భవన నిర్మాణ కార్మికులు ప్రమాదంలో మరణించినా, సహజ మరణం పొందినా లేదా అంగవైకల్యం సంభవించినా కుటుంబానికి ఆర్థిక సహాయం.",
+      "eligibility": {
+        "worker_type": "construction_worker",
+        "rules": [
+          "Worker must be a registered live member of the AP Building & Other Construction Workers Welfare Board (BOCWWB).",
+          "Verify active registration / renewal status with the District Labour Office or Village/Ward Secretariat."
+        ]
+      },
+      "benefits": "Ex-gratia / death and funeral assistance as per active AP BOCWWB scheme norms (confirm exact current benefit amounts at the District Labour Office).",
+      "benefits_te": "AP BOCWWB నిబంధనల ప్రకారం మరణ మరియు అంత్యక్రియల ఆర్థిక సహాయం (ఖచ్చితమైన మొత్తాన్ని జిల్లా కార్మిక కార్యాలయంలో నిర్ధారించుకోండి).",
+      "required_documents": [
+        "BOCW Worker Registration ID / Card",
+        "Official Death Certificate",
+        "Police FIR & Post-Mortem Report (for accidental death)",
+        "Nominee / Family Member Aadhaar & Bank Passbook",
+        "Family Member Certificate"
+      ],
+      "application_process": [
+        "Confirm active BOCW registration at the local Labour Office / Village-Ward Secretariat.",
+        "Submit the claim application with death/accident records to the Assistant Commissioner of Labour / District Labour Office."
+      ],
+      "issuing_authority": "AP Building & Other Construction Workers Welfare Board",
+      "submission_authority": "District Labour Office / Assistant Labour Officer",
+      "official_website": "https://labour.ap.gov.in",
+      "source_references": [
+        { "title": "AP Labour Department", "url": "https://labour.ap.gov.in" }
+      ],
+      "verification_status": "verified_official_portal",
+      "last_verified": "2026-12-29",
+      "unverified_notes": "Exact current benefit amounts and renewal grace rules must be confirmed with the District Labour Office."
+    },
+    {
+      "id": "esic_dependants_medical_benefit",
+      "name": "ESIC Dependants' Benefit & Employment Injury Assistance",
+      "name_te": "ESIC ఆధారితుల పెన్షన్ & పని ప్రదేశ ప్రమాద సహాయం",
+      "category": "assistance",
+      "subcategory": "workplace_accident",
+      "government_level": "Central",
+      "department": "Employees' State Insurance Corporation (ESIC)",
+      "department_te": "ఉద్యోగుల రాష్ట్ర బీమా సంస్థ (ESIC)",
+      "description": "Monthly pension (Dependants' Benefit) and medical/disablement benefits for families of ESI-insured employees who suffer employment injury or workplace death.",
+      "description_te": "ESI కవరేజ్ ఉన్న ఉద్యోగి పని ప్రదేశంలో ప్రమాదానికి గురైనా లేదా మరణించినా కుటుంబానికి నెలవారీ పెన్షన్ మరియు వైద్య సహాయం.",
+      "eligibility": {
+        "worker_type": "esic_insured",
+        "rules": [
+          "Deceased/injured worker must have been covered under ESIC (IP Number) at the time of the workplace accident.",
+          "Accident must be reported by the employer / family as an employment injury."
+        ]
+      },
+      "benefits": "Monthly Dependants' Benefit (pension to spouse/children) and funeral expenses as per ESIC rules.",
+      "benefits_te": "ESIC నిబంధనల ప్రకారం జీవిత భాగస్వామి/పిల్లలకు నెలవారీ పెన్షన్ మరియు అంత్యక్రియల ఖర్చులు.",
+      "required_documents": [
+        "ESIC Insurance Number (IP Card / e-Pehchan)",
+        "Employer Accident Report (Form 12)",
+        "Police FIR & Post-Mortem / Hospital Report",
+        "Death Certificate & Dependants' Aadhaar/Bank details"
+      ],
+      "application_process": [
+        "Notify the employer and nearest ESIC Branch Office immediately after the workplace accident.",
+        "Submit Form 12 (Accident Report) and Dependants' Benefit claim at the ESIC Branch Office."
+      ],
+      "issuing_authority": "Employees' State Insurance Corporation (ESIC)",
+      "submission_authority": "Nearest ESIC Branch Office",
+      "official_website": "https://www.esic.gov.in",
+      "source_references": [
+        { "title": "ESIC Official Portal", "url": "https://www.esic.gov.in" }
+      ],
+      "verification_status": "verified_official_portal",
+      "last_verified": "2026-12-29",
+      "unverified_notes": "Confirm IP coverage and contribution status with the ESIC Branch Office."
+    },
+    {
+      "id": "ap_ntr_vaidya_seva",
+      "name": "NTR Vaidya Seva / Dr. YSR Aarogyasri Health Coverage (Hospitalization)",
+      "name_te": "ఎన్టీఆర్ వైద్య సేవ / ఆరోగ్యశ్రీ (ఆసుపత్రి చికిత్స సహాయం)",
+      "category": "assistance",
+      "subcategory": "hospitalization_injury",
+      "government_level": "Andhra Pradesh",
+      "department": "Dr. NTR Vaidya Seva Trust, Govt. of Andhra Pradesh",
+      "department_te": "డా. ఎన్టీఆర్ వైద్య సేవా ట్రస్ట్, ఆంధ్రప్రదేశ్ ప్రభుత్వం",
+      "description": "Cashless secondary and tertiary hospitalization coverage for eligible families in Andhra Pradesh at empanelled network hospitals.",
+      "description_te": "ఆంధ్రప్రదేశ్‌లోని అర్హులైన కుటుంబాలకు నెట్‌వర్క్ ఆసుపత్రులలో నగదు రహిత వైద్య చికిత్స సహాయం.",
+      "eligibility": {
+        "state": "Andhra Pradesh",
+        "rules": [
+          "Eligible Rice Card / Aarogyasri Health Card / ABHA-linked families in Andhra Pradesh (verify family card eligibility at hospital Aarogya Mitra desk)."
+        ]
+      },
+      "benefits": "Cashless treatment for covered surgical and medical procedures at empanelled hospitals.",
+      "benefits_te": "అనుసంధానిత ఆసుపత్రులలో కవర్ చేయబడిన చికిత్సలకు నగదు రహిత వైద్య సహాయం.",
+      "required_documents": [
+        "Aarogyasri / NTR Vaidya Seva Health Card or AP Rice Card",
+        "Aadhaar Card of patient",
+        "Hospital referral / emergency admission slip"
+      ],
+      "application_process": [
+        "Go to an empanelled network hospital (or call 108 in emergency).",
+        "Meet the Aarogya Mitra helpdesk inside the hospital with your Aadhaar and Rice/Health Card for cashless pre-authorization."
+      ],
+      "issuing_authority": "Dr. NTR Vaidya Seva Trust, Govt. of AP",
+      "submission_authority": "Aarogya Mitra Helpdesk at Empanelled Network Hospitals",
+      "official_website": "https://www.ysraarogyasri.ap.gov.in",
+      "source_references": [
+        { "title": "AP Vaidya Seva / Aarogyasri", "url": "https://www.ysraarogyasri.ap.gov.in" }
+      ],
+      "verification_status": "verified_official_portal",
+      "last_verified": "2026-12-29",
+      "unverified_notes": "Confirm hospital empanelment and procedure coverage with the hospital's Aarogya Mitra desk."
+    },
+    {
+      "id": "ap_caste_certificate",
+      "name": "Caste / Community Certificate (Andhra Pradesh)",
+      "name_te": "కులం / కమ్యూనిటీ ధృవీకరణ పత్రం (ఆంధ్రప్రదేశ్)",
+      "category": "certificates",
+      "subcategory": "caste_certificate",
+      "government_level": "Andhra Pradesh",
+      "department": "Revenue Department, Govt. of Andhra Pradesh",
+      "department_te": "రెవెన్యూ శాఖ, ఆంధ్రప్రదేశ్ ప్రభుత్వం",
+      "description": "Official Integrated Caste / Community, Nativity & Date of Birth Certificate required for scholarships, admissions, and welfare schemes.",
+      "description_te": "స్కాలర్‌షిప్‌లు, కాలేజీ ప్రవేశాలు మరియు ప్రభుత్వ పథకాల కోసం అవసరమైన అధికారిక కుల ధృవీకరణ పత్రం.",
+      "eligibility": {
+        "state": "Andhra Pradesh",
+        "rules": [
+          "Permanent resident of Andhra Pradesh belonging to SC, ST, BC, or applicable community."
+        ]
+      },
+      "benefits": "Official digitally signed certificate accepted for AP/Central scholarships, admissions, and reservations.",
+      "benefits_te": "స్కాలర్‌షిప్‌లు మరియు ప్రవేశాలకు చెల్లుబాటు అయ్యే డిజిటల్ సంతకం చేసిన అధికారిక సర్టిఫికెట్.",
+      "required_documents": [
+        "Application Form (filled at MeeSeva / Village-Ward Secretariat)",
+        "Aadhaar Card",
+        "Ration / Rice Card",
+        "SSC Marks Memo / School Study Certificate (showing caste/DOB)",
+        "Father's / Sibling's existing Caste Certificate (if available)"
+      ],
+      "application_process": [
+        "Visit your nearest MeeSeva centre or Village/Ward Secretariat.",
+        "Submit the Integrated Certificate application with supporting documents and pay the nominal official user fee.",
+        "The VRO/Revenue Inspector conducts field verification, and the Tahsildar/MRO approves the certificate.",
+        "Download or collect the digitally signed certificate using the MeeSeva transaction ID. If delayed beyond SLA or rejected, file an appeal before the RDO (Revenue Divisional Officer) or Grievance Cell."
+      ],
+      "issuing_authority": "Tahsildar / Mandal Revenue Officer (MRO)",
+      "submission_authority": "MeeSeva Centre or Village / Ward Secretariat",
+      "official_website": "https://ap.meeseva.gov.in",
+      "source_references": [
+        { "title": "AP MeeSeva Portal", "url": "https://ap.meeseva.gov.in" }
+      ],
+      "verification_status": "verified_official_portal",
+      "last_verified": "2026-12-29",
+      "unverified_notes": "If delayed or rejected, check status on ap.meeseva.gov.in and approach the Tahsildar or RDO with your application number."
+    },
+    {
+      "id": "ap_income_certificate",
+      "name": "Income Certificate (Andhra Pradesh)",
+      "name_te": "ఆదాయ ధృవీకరణ పత్రం (ఆంధ్రప్రదేశ్)",
+      "category": "certificates",
+      "subcategory": "income_certificate",
+      "government_level": "Andhra Pradesh",
+      "department": "Revenue Department, Govt. of Andhra Pradesh",
+      "department_te": "రెవెన్యూ శాఖ, ఆంధ్రప్రదేశ్ ప్రభుత్వం",
+      "description": "Official certificate stating annual family income, required for B.Tech/college scholarships, EWS, fee reimbursement, and welfare schemes.",
+      "description_te": "స్కాలర్‌షిప్‌లు, ఫీజు రీయింబర్స్‌మెంట్ మరియు ప్రభుత్వ పథకాల కోసం కుటుంబ వార్షిక ఆదాయాన్ని నిర్ధారించే పత్రం.",
+      "eligibility": {
+        "state": "Andhra Pradesh",
+        "rules": [
+          "Any resident of Andhra Pradesh requiring official income verification for education or welfare."
+        ]
+      },
+      "benefits": "Digitally signed Income Certificate valid for the notified period (typically 1 year or 4 years for certain AP purposes—confirm validity printed on certificate).",
+      "benefits_te": "విద్యా మరియు సంక్షేమ పథకాలకు చెల్లుబాటు అయ్యే డిజిటల్ ఆదాయ ధృవీకరణ పత్రం.",
+      "required_documents": [
+        "Aadhaar Card of applicant and parents",
+        "AP Rice Card / Ration Card",
+        "Self-declaration of family income (and salary slip/ITR if employed)",
+        "Recent Passport-size Photo"
+      ],
+      "application_process": [
+        "Apply at your nearest MeeSeva centre or Village/Ward Secretariat.",
+        "Collect the acknowledgment slip with transaction ID.",
+        "VRO verifies household income and forwards to the Tahsildar/MRO for digital signature.",
+        "If delayed or rejected, check MeeSeva status and contact the Tahsildar/MRO or file a grievance on Spandana / PGRS."
+      ],
+      "issuing_authority": "Tahsildar / Mandal Revenue Officer (MRO)",
+      "submission_authority": "MeeSeva Centre or Village / Ward Secretariat",
+      "official_website": "https://ap.meeseva.gov.in",
+      "source_references": [
+        { "title": "AP MeeSeva Portal", "url": "https://ap.meeseva.gov.in" }
+      ],
+      "verification_status": "verified_official_portal",
+      "last_verified": "2026-12-29",
+      "unverified_notes": "Check the validity period printed on the issued Income Certificate before submitting to Jnanabhumi or NSP."
+    },
+    {
+      "id": "ap_residence_certificate",
+      "name": "Residence / Nativity Certificate (Andhra Pradesh)",
+      "name_te": "నివాస ధృవీకరణ పత్రం (ఆంధ్రప్రదేశ్)",
+      "category": "certificates",
+      "subcategory": "residence_certificate",
+      "government_level": "Andhra Pradesh",
+      "department": "Revenue Department, Govt. of Andhra Pradesh",
+      "department_te": "రెవెన్యూ శాఖ, ఆంధ్రప్రదేశ్ ప్రభుత్వం",
+      "description": "Official proof of local residence/nativity in Andhra Pradesh required for admissions, employment, and state benefits.",
+      "description_te": "విద్యా ప్రవేశాలు, ఉద్యోగాలు మరియు రాష్ట్ర ప్రభుత్వ ప్రయోజనాల కోసం స్థానిక నివాస ధృవీకరణ పత్రం.",
+      "eligibility": {
+        "state": "Andhra Pradesh",
+        "rules": [
+          "Resident living in the jurisdiction of the Mandal/Municipality in Andhra Pradesh."
+        ]
+      },
+      "benefits": "Digitally signed Residence/Nativity Certificate issued by Revenue authorities.",
+      "benefits_te": "రెవెన్యూ అధికారులచే జారీ చేయబడిన డిజిటల్ నివాస ధృవీకరణ పత్రం.",
+      "required_documents": [
+        "Aadhaar Card",
+        "Ration / Rice Card / Electricity Bill / House Tax Receipt",
+        "School Study Certificates (if applying for local status)"
+      ],
+      "application_process": [
+        "Submit application at MeeSeva or Village/Ward Secretariat with address proof.",
+        "VRO conducts verification and Tahsildar/MRO issues the digitally signed certificate.",
+        "If delayed or rejected, track via MeeSeva ID and approach the Tahsildar or RDO."
+      ],
+      "issuing_authority": "Tahsildar / Mandal Revenue Officer (MRO)",
+      "submission_authority": "MeeSeva Centre or Village / Ward Secretariat",
+      "official_website": "https://ap.meeseva.gov.in",
+      "source_references": [
+        { "title": "AP MeeSeva Portal", "url": "https://ap.meeseva.gov.in" }
+      ],
+      "verification_status": "verified_official_portal",
+      "last_verified": "2026-12-29",
+      "unverified_notes": "Study certificates for 4–7 consecutive years may be required when applying specifically for educational local-candidate status."
+    },
+    {
+      "id": "ap_death_certificate",
+      "name": "Official Death Certificate (Andhra Pradesh)",
+      "name_te": "అధికారిక మరణ ధృవీకరణ పత్రం (ఆంధ్రప్రదేశ్)",
+      "category": "certificates",
+      "subcategory": "death_certificate",
+      "government_level": "Andhra Pradesh",
+      "department": "Gram Panchayat (Rural) / Municipal Administration (Urban) & Revenue (Delayed)",
+      "department_te": "గ్రామ పంచాయతీ / మున్సిపల్ పరిపాలన శాఖ",
+      "description": "Essential legal document required before applying for widow pension, bank/insurance claims, MACT compensation, and legal heirship.",
+      "description_te": "వితంతు పెన్షన్, బీమా క్లెయిమ్‌లు, MACT పరిహారం మరియు వారసత్వ పనులకు తప్పనిసరిగా అవసరమైన అధికారిక మరణ ధృవీకరణ పత్రం.",
+      "eligibility": {
+        "state": "Andhra Pradesh",
+        "rules": [
+          "Death occurring in Andhra Pradesh must be registered within 21 days at the local Registrar (Gram Panchayat / Municipality / Hospital).",
+          "Delayed registration beyond 1 year requires an order from the Revenue Divisional Officer (RDO) / Tahsildar."
+        ]
+      },
+      "benefits": "Official Death Certificate with registration number required for all family welfare, pension, and insurance claims.",
+      "benefits_te": "పెన్షన్ మరియు బీమా క్లెయిమ్‌లకు అవసరమైన అధికారిక మరణ ధృవీకరణ పత్రం.",
+      "required_documents": [
+        "Hospital Death Summary / Medical Certificate of Cause of Death (Form 4 / 4A)",
+        "Police FIR & Post-Mortem Report (if accidental/unnatural death)",
+        "Deceased Person's Aadhaar Card",
+        "Informant / Family Member Aadhaar Card"
+      ],
+      "application_process": [
+        "If death occurred in a hospital, the hospital usually initiates registration; collect the Medical Cause of Death form.",
+        "Submit registration details at the Village/Ward Secretariat, Gram Panchayat, or Municipal Office (or via MeeSeva).",
+        "If delayed beyond 21 days/1 year, apply for delayed registration through MeeSeva / RDO."
+      ],
+      "issuing_authority": "Registrar of Births & Deaths (Panchayat Secretary / Municipal Health Officer)",
+      "submission_authority": "Village/Ward Secretariat, Municipal Office, or MeeSeva",
+      "official_website": "https://ubd.ap.gov.in",
+      "source_references": [
+        { "title": "AP Unified Birth & Death Portal", "url": "https://ubd.ap.gov.in" },
+        { "title": "AP MeeSeva Portal", "url": "https://ap.meeseva.gov.in" }
+      ],
+      "verification_status": "verified_official_portal",
+      "last_verified": "2026-12-29",
+      "unverified_notes": "For accidental deaths, ensure police inquest and post-mortem records are completed before final registration."
+    },
+    {
+      "id": "pmmsy_gais_fishermen",
+      "name": "Group Accident Insurance Scheme (GAIS) under PMMSY",
+      "name_te": "మత్స్యకారుల గ్రూప్ ప్రమాద బీమా పథకం (GAIS - PMMSY)",
+      "category": "fisheries",
+      "subcategory": "fishermen_insurance",
+      "government_level": "Joint (Central + AP)",
+      "department": "Department of Fisheries, Govt. of India & AP Fisheries Department",
+      "department_te": "కేంద్ర మరియు ఆంధ్రప్రదేశ్ మత్స్యశాఖ",
+      "description": "Accident insurance coverage for active fishers in Andhra Pradesh (reported for policy period 2026-06-01 to 2027-05-31).",
+      "description_te": "ఆంధ్రప్రదేశ్‌లోని నమోదిత మత్స్యకారులకు ప్రమాద మరణం, అంగవైకల్యం మరియు ఆసుపత్రి చికిత్స బీమా పథకం.",
+      "eligibility": {
+        "state": "Andhra Pradesh",
+        "occupation": "active_fisherman",
+        "rules": [
+          "Fisherman must meet the policy's coverage and enrollment conditions.",
+          "A missing-person incident alone does not automatically establish an insurance claim."
+        ]
+      },
+      "benefits": "Reported policy coverage: Rs. 5,00,000 for accidental death or permanent total disability; Rs. 2,50,000 for permanent partial disability; Rs. 25,000 for accidental hospitalization (subject to policy terms).",
+      "benefits_te": "ప్రమాద మరణం/పూర్తి అంగవైకల్యం: రూ. 5,00,000; పాక్షిక అంగవైకల్యం: రూ. 2,50,000; ఆసుపత్రి చికిత్స: రూ. 25,000 (పాలసీ నిబంధనలకు లోబడి).",
+      "required_documents": [
+        "Fisherman ID / NFDP Registration",
+        "Police FIR & Post-Mortem / Hospital Report",
+        "Official Death Certificate (for death claims)",
+        "Claimant Aadhaar & Bank Passbook"
+      ],
+      "application_process": [
+        "Report the accident immediately to Police and local Fisheries Officer.",
+        "Note reported claim timelines: accident intimation within 120 days and complete claim submission within 180 days.",
+        "Submit verified documents through the District Fisheries Office."
+      ],
+      "issuing_authority": "Department of Fisheries / Insurance Partner",
+      "submission_authority": "District Fisheries Office, Andhra Pradesh",
+      "official_website": "https://fisheries.ap.gov.in",
+      "source_references": [
+        { "title": "PIB - Fishermen Insurance Claims in AP under GAIS", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2291002&lang=2&reg=48" }
+      ],
+      "verification_status": "verified_official_portal",
+      "last_verified": "2026-12-27",
+      "unverified_notes": "Individual enrollment status and claim approval must be confirmed with the District Fisheries Office."
+    },
+    {
+      "id": "ap_matsyakara_bharosa",
+      "name": "AP Matsyakara Bharosa / Fishing Ban Period Relief",
+      "name_te": "మత్స్యకార భరోసా / వేట నిషేధ కాలపు ఆర్థిక సహాయం",
+      "category": "fisheries",
+      "subcategory": "fisherman_welfare",
+      "government_level": "Andhra Pradesh",
+      "department": "Department of Fisheries, Govt. of Andhra Pradesh",
+      "department_te": "మత్స్యశాఖ, ఆంధ్రప్రదేశ్ ప్రభుత్వం",
+      "description": "Annual livelihood relief provided to eligible marine fishermen families during the annual marine fishing ban period (April–June) in Andhra Pradesh.",
+      "description_te": "సముద్ర వేట నిషేధ సమయంలో అర్హులైన మత్స్యకార కుటుంబాలకు అందించే వార్షిక జీవనోపాధి ఆర్థిక సహాయం.",
+      "eligibility": {
+        "state": "Andhra Pradesh",
+        "occupation": "marine_fisherman",
+        "rules": [
+          "Active marine fisherman aged 21–60 (or as per current AP GO) registered with the Fisheries Department / NFDP.",
+          "Verify active beneficiary list at your Village/Ward Secretariat or District Fisheries Office."
+        ]
+      },
+      "benefits": "Annual financial relief during the marine fishing ban period (confirm current amount and release schedule with AP Fisheries Department).",
+      "benefits_te": "వేట నిషేధ కాలంలో ఆర్థిక సహాయం (ప్రస్తుత మొత్తాన్ని మత్స్యశాఖ లేదా సచివాలయంలో నిర్ధారించుకోండి).",
+      "required_documents": [
+        "Fisherman ID / NFDP Registration",
+        "Aadhaar Card",
+        "AP Rice Card",
+        "Boat Registration / Crew Verification",
+        "Aadhaar-seeded Bank Passbook"
+      ],
+      "application_process": [
+        "Ensure registration on the National Fisheries Digital Platform (NFDP) and with the local Fisheries Assistant.",
+        "Complete e-KYC at the Village/Ward Secretariat during the annual verification window."
+      ],
+      "issuing_authority": "Department of Fisheries, Govt. of AP",
+      "submission_authority": "Village/Ward Secretariat (Fisheries Assistant) / District Fisheries Office",
+      "official_website": "https://fisheries.ap.gov.in",
+      "source_references": [
+        { "title": "AP Fisheries Department", "url": "https://fisheries.ap.gov.in" }
+      ],
+      "verification_status": "verified_official_portal",
+      "last_verified": "2026-12-29",
+      "unverified_notes": "Exact current annual relief amount and eligibility cut-off dates must be confirmed with the District Fisheries Office."
+    }
+  ]
+}

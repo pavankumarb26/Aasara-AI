@@ -193,6 +193,97 @@ export interface TranslationStrings {
     importantNoteBody: string;
     noSchemes: string;
   };
+  weather: {
+    navLabel: string;
+    title: string;
+    subtitle: string;
+    useGps: string;
+    refresh: string;
+    locationLabel: string;
+    customGpsNote: string;
+    gpsDenied: string;
+    gpsUnsupported: string;
+    lastUpdated: string;
+    cachedBadge: string;
+    liveBadge: string;
+    currentConditions: string;
+    marineConditions: string;
+    temperature: string;
+    humidity: string;
+    windSpeed: string;
+    windGusts: string;
+    windDirection: string;
+    rainfall: string;
+    waveHeight: string;
+    wavePeriod: string;
+    waveDirection: string;
+    seaSurfaceTemp: string;
+    unavailable: string;
+    safetyTitle: string;
+    safetySafe: string;
+    safetyCaution: string;
+    safetyDangerous: string;
+    safetyUnknown: string;
+    safetyReasons: string;
+    hourlyTitle: string;
+    dailyTitle: string;
+    alertsTitle: string;
+    noForecastAlerts: string;
+    forecastAdvisoryTag: string;
+    officialSourcesTitle: string;
+    officialLimitationTitle: string;
+    openPortal: string;
+    errorLoad: string;
+    partialWarning: string;
+    recommendedAction: string;
+    validUntil: string;
+  };
+  market: {
+    navLabel: string;
+    title: string;
+    subtitle: string;
+    tabPrices: string;
+    tabCompare: string;
+    tabEstimate: string;
+    tabSources: string;
+    searchPlaceholder: string;
+    allSpecies: string;
+    allDistricts: string;
+    allTypes: string;
+    refresh: string;
+    unavailableTitle: string;
+    unavailableBody: string;
+    apiKeyMissingNote: string;
+    freshnessCurrent: string;
+    freshnessRecent: string;
+    freshnessHistorical: string;
+    minPrice: string;
+    maxPrice: string;
+    modalPrice: string;
+    priceDate: string;
+    source: string;
+    compareTitle: string;
+    compareHint: string;
+    compareButton: string;
+    highestPrice: string;
+    lowestPrice: string;
+    difference: string;
+    noComparable: string;
+    estimateTitle: string;
+    estimateSpecies: string;
+    estimateQuantity: string;
+    estimateUnit: string;
+    estimateButton: string;
+    useGpsDistance: string;
+    estimatedGrossValue: string;
+    estimateOnlyBadge: string;
+    noEstimateData: string;
+    officialSourcesTitle: string;
+    openSource: string;
+    referenceMarketsTitle: string;
+    historyTitle: string;
+    historyInsufficient: string;
+  };
   profile: {
     title: string;
     subtitle: string;
@@ -496,6 +587,97 @@ export const translations: Record<PreferredLanguage, TranslationStrings> = {
       invalidUserIdError: 'Please enter a valid numeric User ID.',
       localOnlyHint: 'Your active User ID is saved in this browser so you can easily view linked cases on return.',
     },
+    weather: {
+      navLabel: 'Weather',
+      title: 'Marine Weather & Sea Condition Alerts',
+      subtitle: 'Live forecast data from Open-Meteo Forecast & Marine APIs paired with official IMD and INCOIS warning portals.',
+      useGps: 'Use My GPS',
+      refresh: 'Refresh',
+      locationLabel: 'Coastal Location / Fishing Area',
+      customGpsNote: 'Using your GPS coordinates',
+      gpsDenied: 'Location permission denied. Please choose a coastal location manually.',
+      gpsUnsupported: 'GPS geolocation is not supported on this device.',
+      lastUpdated: 'Last updated',
+      cachedBadge: 'Cached (≤15 min)',
+      liveBadge: 'Live fetch',
+      currentConditions: 'Current Weather Conditions',
+      marineConditions: 'Marine & Sea Conditions',
+      temperature: 'Air Temperature',
+      humidity: 'Humidity',
+      windSpeed: 'Wind Speed',
+      windGusts: 'Wind Gusts',
+      windDirection: 'Wind Direction',
+      rainfall: 'Rainfall',
+      waveHeight: 'Wave Height',
+      wavePeriod: 'Wave Period',
+      waveDirection: 'Wave Direction',
+      seaSurfaceTemp: 'Sea Surface Temp',
+      unavailable: 'Unavailable',
+      safetyTitle: 'Forecast-Based Sea Safety Indicator',
+      safetySafe: 'Lower Forecast Risk — Check Official Warnings',
+      safetyCaution: 'Caution — Moderate Sea/Weather Risk',
+      safetyDangerous: 'Dangerous — Avoid Going to Sea',
+      safetyUnknown: 'Forecast Data Unavailable',
+      safetyReasons: 'Assessment Reasons',
+      hourlyTitle: 'Next 24 Hours Forecast',
+      dailyTitle: 'Next 7 Days Forecast',
+      alertsTitle: 'Forecast-Derived Advisories & Warnings',
+      noForecastAlerts: 'No forecast threshold advisories triggered in the next 24 hours. Still check official IMD & INCOIS warnings.',
+      forecastAdvisoryTag: 'Model Forecast Advisory (Not an official govt warning)',
+      officialSourcesTitle: 'Official Government Warning Portals (IMD / INCOIS / APSDMA)',
+      officialLimitationTitle: 'Official Warning Feed Limitation',
+      openPortal: 'Open Official Portal',
+      errorLoad: 'Unable to fetch live weather data right now. Please try again or check official IMD/INCOIS portals directly.',
+      partialWarning: 'Some forecast sources did not respond:',
+      recommendedAction: 'Recommended action',
+      validUntil: 'Valid until',
+    },
+    market: {
+      navLabel: 'Market Prices',
+      title: 'Fish Market Prices & Selling Assistance',
+      subtitle: 'Dated, verified fish market prices (never fabricated), cross-market comparison, and gross selling value estimates.',
+      tabPrices: 'Market Prices',
+      tabCompare: 'Compare Markets',
+      tabEstimate: 'Selling Calculator',
+      tabSources: 'Sources & Portals',
+      searchPlaceholder: 'Search fish (e.g. prawns, catla, tuna)...',
+      allSpecies: 'All Species',
+      allDistricts: 'All Districts',
+      allTypes: 'All Price Types',
+      refresh: 'Sync / Refresh',
+      unavailableTitle: 'Price data currently unavailable',
+      unavailableBody: 'No verified market price records match your filters right now. Matsya Aasara never displays fake or estimated sample prices as real market data.',
+      apiKeyMissingNote: 'Live AGMARKNET sync requires DATA_GOV_IN_API_KEY in the backend environment. Meanwhile, use the official NFDB FMPIS or MPEDA portals below.',
+      freshnessCurrent: 'Current (≤2 days)',
+      freshnessRecent: 'Recent (3–7 days)',
+      freshnessHistorical: 'Historical (>7 days)',
+      minPrice: 'Min',
+      maxPrice: 'Max',
+      modalPrice: 'Modal / Reported',
+      priceDate: 'Price date',
+      source: 'Source',
+      compareTitle: 'Compare Prices Across Markets',
+      compareHint: 'Compares only compatible INR/kg records within a 7-day window. Transport cost, freshness, demand, and auction conditions affect final returns.',
+      compareButton: 'Compare',
+      highestPrice: 'Highest Reported',
+      lowestPrice: 'Lowest Reported',
+      difference: 'Price Difference',
+      noComparable: 'No comparable verified records available for this species yet.',
+      estimateTitle: 'Selling Assistance — Gross Value Estimator',
+      estimateSpecies: 'Fish Species',
+      estimateQuantity: 'Quantity Caught',
+      estimateUnit: 'Unit',
+      estimateButton: 'Calculate Estimate',
+      useGpsDistance: 'Include GPS Distance',
+      estimatedGrossValue: 'Estimated Gross Value',
+      estimateOnlyBadge: 'ESTIMATE ONLY — Not guaranteed',
+      noEstimateData: 'No verified INR/kg price records are available for this fish species to calculate an estimate.',
+      officialSourcesTitle: 'Official Fish Market Price Sources',
+      openSource: 'Open Portal',
+      referenceMarketsTitle: 'Major Coastal Reference Markets (Opening hours not verified here)',
+      historyTitle: 'Price History Trend',
+      historyInsufficient: 'At least 2 dated price records are required to display a trend chart.',
+    },
   },
   Telugu: {
     brandName: 'మత్స్య ఆసరా AI',
@@ -762,6 +944,97 @@ export const translations: Record<PreferredLanguage, TranslationStrings> = {
       nameRequiredError: 'ప్రొఫైల్ సృష్టించడానికి దయచేసి మీ పేరు నమోదు చేయండి.',
       invalidUserIdError: 'దయచేసి సరైన User ID సంఖ్యను నమోదు చేయండి.',
       localOnlyHint: 'తిరిగి వచ్చినప్పుడు మీ కేసులను సులభంగా చూడటానికి User ID ఈ బ్రౌజర్‌లో భద్రపరచబడుతుంది.',
+    },
+    weather: {
+      navLabel: 'వాతావరణం',
+      title: 'సముద్ర వాతావరణం & హెచ్చరికలు',
+      subtitle: 'Open-Meteo వాతావరణ మరియు మెరైన్ APIల నుండి ప్రత్యక్ష అంచనా డేటా మరియు అధికారిక IMD / INCOIS హెచ్చరిక పోర్టల్‌లు.',
+      useGps: 'నా GPS స్థానం',
+      refresh: 'రిఫ్రెష్',
+      locationLabel: 'తీరప్రాంతం / చేపల వేట ప్రాంతం',
+      customGpsNote: 'మీ GPS స్థానం ఆధారంగా',
+      gpsDenied: 'లొకేషన్ అనుమతి నిరాకరించబడింది. దయచేసి తీరప్రాంతాన్ని స్వయంగా ఎంచుకోండి.',
+      gpsUnsupported: 'ఈ పరికరంలో GPS అందుబాటులో లేదు.',
+      lastUpdated: 'చివరిగా నవీకరించబడింది',
+      cachedBadge: 'క్యాష్ (≤15 నిమి)',
+      liveBadge: 'ప్రత్యక్ష డేటా',
+      currentConditions: 'ప్రస్తుత వాతావరణ పరిస్థితులు',
+      marineConditions: 'సముద్ర పరిస్థితులు',
+      temperature: 'గాలి ఉష్ణోగ్రత',
+      humidity: 'తేమ',
+      windSpeed: 'గాలి వేగం',
+      windGusts: 'గాలి తీవ్రత (Gusts)',
+      windDirection: 'గాలి దిశ',
+      rainfall: 'వర్షపాతం',
+      waveHeight: 'అలల ఎత్తు',
+      wavePeriod: 'అలల సమయం (Period)',
+      waveDirection: 'అలల దిశ',
+      seaSurfaceTemp: 'సముద్ర ఉపరితల ఉష్ణోగ్రత',
+      unavailable: 'అందుబాటులో లేదు',
+      safetyTitle: 'అంచనా ఆధారిత సముద్ర భద్రతా సూచిక',
+      safetySafe: 'తక్కువ ప్రమాద అంచనా — అధికారిక హెచ్చరికలు చూడండి',
+      safetyCaution: 'జాగ్రత్త — మధ్యస్థ సముద్ర/వాతావరణ ప్రమాదం',
+      safetyDangerous: 'ప్రమాదకరం — సముద్రంలోకి వెళ్లవద్దు',
+      safetyUnknown: 'వాతావరణ డేటా అందుబాటులో లేదు',
+      safetyReasons: 'ఈ స్థితికి కారణాలు',
+      hourlyTitle: 'వచ్చే 24 గంటల అంచనా',
+      dailyTitle: 'వచ్చే 7 రోజుల అంచనా',
+      alertsTitle: 'అంచనా ఆధారిత సలహాలు & హెచ్చరికలు',
+      noForecastAlerts: 'వచ్చే 24 గంటల్లో అధిక అలలు లేదా గాలి హెచ్చరికలు లేవు. అయినా IMD & INCOIS అధికారిక హెచ్చరికలను తనిఖీ చేయండి.',
+      forecastAdvisoryTag: 'మోడల్ అంచనా సలహా (అధికారిక ప్రభుత్వ హెచ్చరిక కాదు)',
+      officialSourcesTitle: 'అధికారిక ప్రభుత్వ హెచ్చరిక పోర్టల్‌లు (IMD / INCOIS / APSDMA)',
+      officialLimitationTitle: 'అధికారిక హెచ్చరిక ఫీడ్ పరిమితి',
+      openPortal: 'అధికారిక పోర్టల్ తెరవండి',
+      errorLoad: 'ప్రస్తుతం ప్రత్యక్ష వాతావరణ డేటాను పొందలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి లేదా IMD/INCOIS చూడండి.',
+      partialWarning: 'కొన్ని వాతావరణ వనరులు స్పందించలేదు:',
+      recommendedAction: 'సూచించిన భద్రతా చర్య',
+      validUntil: 'చెల్లుబాటు వరకు',
+    },
+    market: {
+      navLabel: 'మార్కెట్ ధరలు',
+      title: 'చేపల మార్కెట్ ధరలు & అమ్మక సహాయం',
+      subtitle: 'తేదీతో కూడిన ధృవీకరించిన మార్కెట్ ధరలు (నకిలీ ధరలు లేవు), మార్కెట్ పోలిక, మరియు అంచనా అమ్మక విలువ లెక్కింపు.',
+      tabPrices: 'మార్కెట్ ధరలు',
+      tabCompare: 'ధరల పోలిక',
+      tabEstimate: 'అమ్మక విలువ లెక్కింపు',
+      tabSources: 'అధికారిక వనరులు',
+      searchPlaceholder: 'చేప పేరు వెతకండి (రొయ్యలు, బొచ్చె, సూర)...',
+      allSpecies: 'అన్ని రకాలు',
+      allDistricts: 'అన్ని జిల్లాలు',
+      allTypes: 'అన్ని ధరల రకాలు',
+      refresh: 'రిఫ్రెష్ / సింక్',
+      unavailableTitle: 'ప్రస్తుతం ధరల డేటా అందుబాటులో లేదు',
+      unavailableBody: 'మీ ఫిల్టర్లకు సరిపోయే ధృవీకరించిన మార్కెట్ ధరల రికార్డులు ప్రస్తుతం లేవు. మత్స్య ఆసరా ఎప్పుడూ నకిలీ లేదా ఊహాజనిత ధరలను చూపించదు.',
+      apiKeyMissingNote: 'లైవ్ AGMARKNET సింక్ కోసం బ్యాకెండ్‌లో DATA_GOV_IN_API_KEY అవసరం. ఈ లోపు క్రింది అధికారిక NFDB FMPIS పోర్టల్ చూడండి.',
+      freshnessCurrent: 'తాజా (≤2 రోజులు)',
+      freshnessRecent: 'ఇటీవలి (3–7 రోజులు)',
+      freshnessHistorical: 'పాత డేటా (>7 రోజులు)',
+      minPrice: 'కనిష్టం',
+      maxPrice: 'గరిష్టం',
+      modalPrice: 'మోడల్ / నివేదించిన ధర',
+      priceDate: 'ధర తేదీ',
+      source: 'మూలం',
+      compareTitle: 'వివిధ మార్కెట్లలో ధరల పోలిక',
+      compareHint: '7 రోజుల లోపు ఉన్న సమాన INR/kg రికార్డులను మాత్రమే పోలుస్తాము. రవాణా ఖర్చు, తాజాదనం మరియు వేలం పరిస్థితులు తుది ధరను ప్రభావితం చేస్తాయి.',
+      compareButton: 'పోల్చండి',
+      highestPrice: 'అత్యధిక ధర',
+      lowestPrice: 'అత్యల్ప ధర',
+      difference: 'ధరల తేడా',
+      noComparable: 'ఈ రకానికి పోల్చడానికి ధృవీకరించిన రికార్డులు ఇంకా లేవు.',
+      estimateTitle: 'అమ్మక సహాయం — అంచనా విలువ లెక్కింపు',
+      estimateSpecies: 'చేప రకం',
+      estimateQuantity: 'పట్టిన పరిమాణం',
+      estimateUnit: 'కొలమానం (యూనిట్)',
+      estimateButton: 'అంచనా లెక్కించండి',
+      useGpsDistance: 'GPS దూరం చేర్చండి',
+      estimatedGrossValue: 'అంచనా స్థూల విలువ',
+      estimateOnlyBadge: 'అంచనా మాత్రమే — హామీ కాదు',
+      noEstimateData: 'ఈ చేప రకానికి అంచనా లెక్కించేందుకు ధృవీకరించిన INR/kg ధరలు అందుబాటులో లేవు.',
+      officialSourcesTitle: 'అధికారిక చేపల మార్కెట్ ధర వనరులు',
+      openSource: 'పోర్టల్ తెరవండి',
+      referenceMarketsTitle: 'ప్రధాన తీరప్రాంత మార్కెట్లు (సమయాలు స్థానికంగా నిర్ధారించుకోండి)',
+      historyTitle: 'ధరల చరిత్ర',
+      historyInsufficient: 'ట్రెండ్ చార్ట్ చూపించడానికి కనీసం 2 తేదీల ధర రికార్డులు అవసరం.',
     },
   },
 };

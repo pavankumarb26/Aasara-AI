@@ -1,0 +1,107 @@
+{
+  "last_verified": "2026-12-29",
+  "categories": [
+    {
+      "id": "missing_fisherman",
+      "title": "Missing Fisherman Incidents",
+      "title_te": "తప్పిపోయిన మత్స్యకారుల సంఘటనలు",
+      "steps": [
+        "Call Indian Coast Guard (1554), Marine Police / Coastal Security (1093), or Emergency 112 immediately.",
+        "Share name, photograph, boat name/registration number, departure time, fishing area, and last known GPS location.",
+        "Do NOT wait to collect welfare documents before reporting a missing fisherman.",
+        "Keep the fisherman's family phone lines free so rescue teams can reach you."
+      ],
+      "steps_te": [
+        "వెంటనే కోస్ట్ గార్డ్ (1554), మెరైన్ పోలీస్ (1093) లేదా 112 కు కాల్ చేయండి.",
+        "పేరు, ఫోటో, పడవ పేరు/రిజిస్ట్రేషన్ నంబర్, బయలుదేరిన సమయం, వేట ప్రాంతం మరియు చివరి GPS స్థానాన్ని తెలియజేయండి.",
+        "మిస్సింగ్ రిపోర్ట్ ఇవ్వడానికి పత్రాల కోసం వేచి ఉండకండి.",
+        "రక్షణ బృందాలు సంప్రదించడానికి కుటుంబ సభ్యుల ఫోన్‌లను అందుబాటులో ఉంచండి."
+      ]
+    },
+    {
+      "id": "boat_accident",
+      "title": "Boat Accidents & Engine Failure",
+      "title_te": "పడవ ప్రమాదాలు & ఇంజిన్ లోపం",
+      "steps": [
+        "Ensure everyone onboard puts on life jackets immediately.",
+        "Activate SOS in Matsya Aasara to alert registered family members with your last GPS location.",
+        "Call Coast Guard (1554) or Coastal Security (1093) directly if mobile signal is available.",
+        "Use flares, whistles, torches, or bright cloth to signal nearby vessels."
+      ],
+      "steps_te": [
+        "పడవలో ఉన్న ప్రతి ఒక్కరూ వెంటనే లైఫ్ జాకెట్లు ధరించండి.",
+        "కుటుంబ సభ్యులకు మీ GPS స్థానం పంపడానికి SOS బటన్‌ను నొక్కండి.",
+        "సిగ్నల్ ఉంటే వెంటనే కోస్ట్ గార్డ్ (1554) లేదా మెరైన్ పోలీస్ (1093) కు కాల్ చేయండి.",
+        "సమీప పడవలకు సంకేతం ఇవ్వడానికి లైట్, విజిల్ లేదా ప్రకాశవంతమైన వస్త్రాన్ని ఉపయోగించండి."
+      ]
+    },
+    {
+      "id": "medical_emergency",
+      "title": "Medical Emergencies",
+      "title_te": "వైద్య అత్యవసర పరిస్థితులు",
+      "steps": [
+        "Call 108 (Emergency Ambulance) or 112 immediately.",
+        "Keep the injured person warm, calm, and stabilized while returning to the nearest landing center.",
+        "Call ahead to family or harbour contacts so medical help meets the boat at shore.",
+        "Keep hospital admission records and bills if an insurance claim may be needed later."
+      ],
+      "steps_te": [
+        "వెంటనే 108 (అంబులెన్స్) లేదా 112 కు కాల్ చేయండి.",
+        "సమీప తీరానికి తిరిగి వస్తున్నప్పుడు గాయపడిన వ్యక్తిని శాంతంగా మరియు భద్రంగా ఉంచండి.",
+        "తీరంలో వైద్య సహాయం సిద్ధంగా ఉండటానికి కుటుంబానికి ముందుగా సమాచారం ఇవ్వండి.",
+        "తర్వాత బీమా క్లెయిమ్ కోసం ఆసుపత్రి రికార్డులు మరియు బిల్లులను భద్రంగా ఉంచుకోండి."
+      ]
+    },
+    {
+      "id": "severe_weather",
+      "title": "Cyclone & Severe Weather",
+      "title_te": "తుఫాను & తీవ్ర వాతావరణం",
+      "steps": [
+        "Follow official IMD, INCOIS, and APSDMA warnings — do not venture into sea during danger alerts.",
+        "If already at sea, return to the nearest safe harbour immediately.",
+        "Contact APSDMA State Disaster Helpline on 1070 or 1800-425-0101 for cyclone shelter/relief info.",
+        "Store phones in waterproof pouches and conserve battery."
+      ],
+      "steps_te": [
+        "అధికారిక IMD, INCOIS మరియు APSDMA హెచ్చరికలను పాటించండి — ప్రమాద సమయంలో సముద్రంలోకి వెళ్లకండి.",
+        "ఇప్పటికే సముద్రంలో ఉంటే వెంటనే దగ్గరలోని సురక్షిత హార్బర్‌కు తిరిగి రండి.",
+        "తుఫాను షెల్టర్ మరియు సహాయ సమాచారం కోసం APSDMA (1070 లేదా 1800-425-0101) కు కాల్ చేయండి.",
+        "ఫోన్‌లను వాటర్‌ప్రూఫ్ కవర్‌లో ఉంచి బ్యాటరీని పొదుపుగా వాడండి."
+      ]
+    },
+    {
+      "id": "sea_emergency",
+      "title": "Flooding, Stranded & Other Sea Emergencies",
+      "title_te": "పడవలో నీరు చేరడం / సముద్రంలో చిక్కుకోవడం",
+      "steps": [
+        "Bail water quickly and locate the leak while checking life jackets for every crew member.",
+        "Avoid unnecessary movement that may destabilize the boat.",
+        "Trigger SOS to share last known GPS with family and call 1554 (Coast Guard) / 1093 (Marine Police).",
+        "Stay together near the vessel if abandoned — boats are easier for search teams to spot."
+      ],
+      "steps_te": [
+        "లైఫ్ జాకెట్లు ధరించి, వెంటనే నీటిని బయటకు తీస్తూ లీకేజీని గుర్తించండి.",
+        "పడవ అస్థిరపడకుండా అనవసర కదలికలను నివారించండి.",
+        "SOS ద్వారా కుటుంబానికి GPS స్థానం పంపి, 1554 / 1093 కు కాల్ చేయండి.",
+        "అత్యవసరంగా పడవ వదిలితే అందరూ కలిసి ఉండండి — రక్షణ బృందాలు సులభంగా గుర్తించగలవు."
+      ]
+    },
+    {
+      "id": "financial_insurance",
+      "title": "Financial & Insurance Emergencies",
+      "title_te": "ఆర్థిక & బీమా అత్యవసర పరిస్థితులు",
+      "steps": [
+        "Report accidental death or injury to the Police and local District Fisheries Officer promptly.",
+        "Keep copies of FIR, hospital/post-mortem reports, fisher ID, and bank passbook.",
+        "Note reported AP GAIS claim timelines: accident intimation within 120 days and complete submission within 180 days (verify policy terms).",
+        "Visit the Documents & Offices section for the full checklist and District Fisheries contacts."
+      ],
+      "steps_te": [
+        "ప్రమాదం లేదా మరణం గురించి వెంటనే పోలీసులకు మరియు జిల్లా మత్స్యశాఖ అధికారికి సమాచారం ఇవ్వండి.",
+        "FIR, ఆసుపత్రి/పోస్ట్‌మార్టం నివేదిక, మత్స్యకారుని ID మరియు బ్యాంక్ పాస్‌బుక్ కాపీలను భద్రపరచండి.",
+        "AP GAIS గడువు: 120 రోజుల్లో సమాచారం, 180 రోజుల్లో పూర్తి క్లెయిమ్ (పాలసీ నిబంధనలు నిర్ధారించుకోండి).",
+        "పూర్తి చెక్‌లిస్ట్ కోసం 'పత్రాలు & కార్యాలయాలు' విభాగాన్ని చూడండి."
+      ]
+    }
+  ]
+}

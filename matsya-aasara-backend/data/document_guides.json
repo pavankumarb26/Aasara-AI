@@ -1,0 +1,756 @@
+{
+  "last_verified": "2026-12-28",
+  "state": "Andhra Pradesh",
+  "general_note": "Document checklists summarize official guidance from Government of India (DoF / PMMSY / ReALCraft / myScheme) and Andhra Pradesh Fisheries Department sources. Always confirm exact forms and copies with your local District Fisheries Office before visiting.",
+  "guides": [
+    {
+      "id": "missing_fisherman",
+      "title": "Missing Fisherman",
+      "title_te": "తప్పిపోయిన మత్స్యకారుడు",
+      "summary": "Immediate rescue reporting comes FIRST. Do not delay calling Coast Guard or Marine Police to collect documents.",
+      "summary_te": "తక్షణ రక్షణ సమాచారం ఇవ్వడం అత్యంత ముఖ్యం. పత్రాలు సేకరించడానికి కోస్ట్ గార్డ్ లేదా మెరైన్ పోలీసులకు కాల్ చేయడం ఆలస్యం చేయకండి.",
+      "urgent": true,
+      "emergency_first": [
+        "Call Indian Coast Guard Maritime SAR on 1554, Coastal Security/Marine Police on 1093, or Emergency 112 immediately.",
+        "Share the fisherman's name, boat name/registration, departure time, last known GPS/fishing area, and crew count.",
+        "Inform the local Harbour / Fisheries Department office and fishermens' cooperative society."
+      ],
+      "emergency_first_te": [
+        "వెంటనే భారత కోస్ట్ గార్డ్ (1554), తీరప్రాంత భద్రత/మెరైన్ పోలీస్ (1093) లేదా జాతీయ అత్యవసర నంబర్ (112) కు కాల్ చేయండి.",
+        "మత్స్యకారుని పేరు, పడవ పేరు/రిజిస్ట్రేషన్ నంబర్, బయలుదేరిన సమయం, చివరిగా తెలిసిన ప్రాంతం, మరియు సిబ్బంది సంఖ్యను తెలియజేయండి.",
+        "స్థానిక హార్బర్ / మత్స్యశాఖ కార్యాలయం మరియు మత్స్యకారుల సహకార సంఘానికి సమాచారం ఇవ్వండి."
+      ],
+      "department": "Marine Police / Indian Coast Guard (rescue) & Department of Fisheries, AP (follow-up)",
+      "department_te": "మెరైన్ పోలీస్ / భారత కోస్ట్ గార్డ్ (రక్షణ) మరియు ఆంధ్రప్రదేశ్ మత్స్యశాఖ (తదుపరి సహాయం)",
+      "recommended_office_types": ["marine_police", "coast_guard", "fisheries_district", "fisheries_state"],
+      "how_to_submit": "First file a missing-person report at the nearest Coastal/Marine Police Station (do not wait for full documents). Later submit copies to the District Fisheries Office for any welfare follow-up.",
+      "how_to_submit_te": "ముందుగా దగ్గరలోని కోస్టల్/మెరైన్ పోలీస్ స్టేషన్‌లో మిస్సింగ్ రిపోర్ట్ నమోదు చేయండి (అన్ని పత్రాల కోసం వేచి ఉండకండి). తర్వాత సహాయం కోసం జిల్లా మత్స్యశాఖ కార్యాలయంలో కాపీలు సమర్పించండి.",
+      "official_links": [
+        { "title": "Indian Coast Guard", "url": "https://indiancoastguard.gov.in" },
+        { "title": "AP Fisheries Department", "url": "https://fisheries.ap.gov.in/" }
+      ],
+      "verification_note": "A missing-person report alone does not automatically approve an accident insurance claim. Exact requirements for prolonged-missing cases must be confirmed with the District Fisheries Office and police.",
+      "verification_note_te": "తప్పిపోయిన ఫిర్యాదు మాత్రమే ప్రమాద బీమా క్లెయిమ్‌కు ఆటోమేటిక్‌గా అర్హత ఇవ్వదు. ఖచ్చితమైన నియమాలను జిల్లా మత్స్యశాఖ మరియు పోలీసుల వద్ద నిర్ధారించుకోండి.",
+      "documents": [
+        {
+          "id": "mf_photo",
+          "name": "Recent Photograph of Missing Fisherman",
+          "name_te": "తప్పిపోయిన మత్స్యకారుని తాజా ఫోటో",
+          "why": "Helps Coast Guard, Marine Police, and coastal alerts identify the person.",
+          "why_te": "కోస్ట్ గార్డ్ మరియు మెరైన్ పోలీసుల గుర్తింపు మరియు శోధన కోసం అవసరం.",
+          "required_status": "recommended",
+          "where_to_obtain": "Family records or mobile gallery",
+          "where_to_obtain_te": "కుటుంబ రికార్డులు లేదా మొబైల్ ఫోటోలు"
+        },
+        {
+          "id": "mf_id_proof",
+          "name": "Aadhaar Card / Fisherman ID Card (copy)",
+          "name_te": "ఆధార్ కార్డ్ / మత్స్యకారుని గుర్తింపు కార్డ్ (కాపీ)",
+          "why": "Verifies identity and active fisher status during police and department follow-up.",
+          "why_te": "గుర్తింపు మరియు మత్స్యకారుని వృత్తిని నిర్ధారించడానికి.",
+          "required_status": "recommended",
+          "where_to_obtain": "Family records / local Fisheries Office / NFDP",
+          "where_to_obtain_te": "కుటుంబ రికార్డులు / స్థానిక మత్స్యశాఖ కార్యాలయం"
+        },
+        {
+          "id": "mf_boat_rc",
+          "name": "Boat Registration Certificate (ReALCraft RC) & Details",
+          "name_te": "పడవ రిజిస్ట్రేషన్ సర్టిఫికెట్ (RC) & వివరాలు",
+          "why": "Gives rescue teams the vessel name, registration number, size, and color.",
+          "why_te": "రక్షణ బృందాలకు పడవ పేరు, రిజిస్ట్రేషన్ నంబర్ మరియు రంగు తెలియజేయడానికి.",
+          "required_status": "recommended",
+          "where_to_obtain": "Boat owner / ReALCraft portal",
+          "where_to_obtain_te": "పడవ యజమాని / ReALCraft పోర్టల్"
+        },
+        {
+          "id": "mf_fir",
+          "name": "Police Missing-Person Report / FIR Copy",
+          "name_te": "పోలీస్ మిస్సింగ్ రిపోర్ట్ / FIR కాపీ",
+          "why": "Official record needed for search coordination and any future government follow-up.",
+          "why_te": "అధికారిక శోధన మరియు తదుపరి ప్రభుత్వ సహాయం కోసం అవసరం.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Nearest Coastal / Marine / Local Police Station",
+          "where_to_obtain_te": "దగ్గరలోని కోస్టల్ / మెరైన్ / స్థానిక పోలీస్ స్టేషన్"
+        },
+        {
+          "id": "mf_trip_details",
+          "name": "Trip Log / Departure Time, Crew Names & Last Known Location",
+          "name_te": "బయలుదేరిన సమయం, సహచరుల పేర్లు & చివరి లొకేషన్ వివరాలు",
+          "why": "Narrows down the maritime search area for rescue teams.",
+          "why_te": "సముద్రంలో శోధన ప్రాంతాన్ని త్వరగా గుర్తించడానికి ఉపయోగపడుతుంది.",
+          "required_status": "recommended",
+          "where_to_obtain": "Harbour log, co-fishermen, or Matsya Aasara Tracking Session",
+          "where_to_obtain_te": "హార్బర్ వివరాలు, సహ మత్స్యకారులు లేదా మత్స్య ఆసరా ట్రాకింగ్"
+        }
+      ]
+    },
+    {
+      "id": "fisherman_death",
+      "title": "Fisherman Death / Compensation Claim",
+      "title_te": "మత్స్యకారుని మరణం / పరిహారం క్లెయిమ్",
+      "summary": "Checklist for accidental death claims under PMMSY Group Accident Insurance Scheme (GAIS) and state relief follow-up.",
+      "summary_te": "PMMSY గ్రూప్ యాక్సిడెంట్ ఇన్సూరెన్స్ పథకం (GAIS) మరియు ప్రభుత్వ సహాయం కోసం అవసరమైన పత్రాలు.",
+      "urgent": true,
+      "emergency_first": [
+        "Report the incident to Police and the local District Fisheries Officer promptly.",
+        "Note GAIS timelines reported for AP: accident intimation within 120 days and complete claim submission within 180 days (verify policy terms with DFO)."
+      ],
+      "emergency_first_te": [
+        "వెంటనే పోలీసులకు మరియు స్థానిక జిల్లా మత్స్యశాఖ అధికారికి సమాచారం ఇవ్వండి.",
+        "AP GAIS కోసం పేర్కొన్న గడువు: ప్రమాద సమాచారం 120 రోజుల్లో, పూర్తి క్లెయిమ్ 180 రోజుల్లో సమర్పించాలి (జిల్లా మత్స్యశాఖ వద్ద నిర్ధారించుకోండి)."
+      ],
+      "department": "Department of Fisheries, AP & Revenue (Tahsildar) / Insurance Provider",
+      "department_te": "ఆంధ్రప్రదేశ్ మత్స్యశాఖ, రెవెన్యూ (తహశీల్దార్) & బీమా సంస్థ",
+      "recommended_office_types": ["fisheries_district", "marine_police", "fisheries_state"],
+      "how_to_submit": "Submit the completed GAIS claim form with certified copies to your District Fisheries Officer (DFO) for endorsement and portal upload.",
+      "how_to_submit_te": "పూర్తి చేసిన GAIS క్లెయిమ్ ఫారం మరియు ధృవీకరించిన పత్రాలను జిల్లా మత్స్యశాఖ అధికారి (DFO) కార్యాలయంలో సమర్పించండి.",
+      "official_links": [
+        { "title": "PIB — AP GAIS Claims", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2291002&lang=2&reg=48" },
+        { "title": "myScheme (GAIS / PMMSY)", "url": "https://www.myscheme.gov.in" }
+      ],
+      "verification_note": "Claim approval depends on active policy coverage (ages 18–70) and official verification. Confirm exact current checklist with your DFO.",
+      "verification_note_te": "బీమా ఆమోదం పాలసీ నిబంధనలపై ఆధారపడి ఉంటుంది. తాజా పత్రాల జాబితాను జిల్లా మత్స్యశాఖ వద్ద నిర్ధారించుకోండి.",
+      "documents": [
+        {
+          "id": "fd_fir",
+          "name": "First Information Report (FIR)",
+          "name_te": "పోలీస్ FIR కాపీ",
+          "why": "Officially records the accidental incident details.",
+          "why_te": "ప్రమాద వివరాలను అధికారికంగా నమోదు చేస్తుంది.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Concerned Police Station",
+          "where_to_obtain_te": "సంబంధిత పోలీస్ స్టేషన్"
+        },
+        {
+          "id": "fd_inquest",
+          "name": "Inquest Panchnama",
+          "name_te": "ఇన్క్వెస్ట్ పంచనామా",
+          "why": "Police witness report documenting the circumstances of death.",
+          "why_te": "మరణానికి దారితీసిన పరిస్థితులపై పోలీసుల పంచనామా నివేదిక.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Investigating Police Station",
+          "where_to_obtain_te": "విచారణ పోలీస్ స్టేషన్"
+        },
+        {
+          "id": "fd_pm",
+          "name": "Post-Mortem (PM) Report",
+          "name_te": "పోస్ట్‌మార్టం నివేదిక",
+          "why": "Confirms accidental cause of death for insurance eligibility.",
+          "why_te": "బీమా అర్హత కోసం మరణ కారణాన్ని నిర్ధారిస్తుంది.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Government Hospital where PM was conducted",
+          "where_to_obtain_te": "పోస్ట్‌మార్టం నిర్వహించిన ప్రభుత్వ ఆసుపత్రి"
+        },
+        {
+          "id": "fd_death_cert",
+          "name": "Official Death Certificate",
+          "name_te": "అధికారిక మరణ ధృవీకరణ పత్రం",
+          "why": "Legal proof of death issued by the registrar.",
+          "why_te": "మరణాన్ని చట్టబద్ధంగా నిర్ధారించే పత్రం.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Gram/Ward Sachivalayam or Municipal Registrar",
+          "where_to_obtain_te": "గ్రామ/వార్డు సచివాలయం లేదా మున్సిపల్ రిజిస్ట్రార్"
+        },
+        {
+          "id": "fd_fisher_id",
+          "name": "Fisher Identity Proof / Cooperative Certificate",
+          "name_te": "మత్స్యకారుని గుర్తింపు కార్డ్ / సహకార సంఘ ధృవీకరణ",
+          "why": "Confirms the deceased was an active fisher covered under the scheme.",
+          "why_te": "మృతుడు క్రియాశీల మత్స్యకారుడని నిర్ధారిస్తుంది.",
+          "required_status": "mandatory",
+          "where_to_obtain": "District Fisheries Office / Cooperative Society",
+          "where_to_obtain_te": "జిల్లా మత్స్యశాఖ కార్యాలయం / సహకార సంఘం"
+        },
+        {
+          "id": "fd_legal_heir",
+          "name": "Legal Heir / Nominee Certificate",
+          "name_te": "వారసత్వ (లీగల్ హెయిర్) / నామినీ సర్టిఫికెట్",
+          "why": "Identifies the rightful claimant/family member to receive compensation.",
+          "why_te": "పరిహారం పొందేందుకు అర్హులైన కుటుంబ సభ్యులను నిర్ధారిస్తుంది.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Tahsildar / Revenue Office (via Sachivalayam / MeeSeva)",
+          "where_to_obtain_te": "తహశీల్దార్ కార్యాలయం / సచివాలయం / మీసేవ"
+        },
+        {
+          "id": "fd_bank",
+          "name": "Claimant Bank Passbook / Cancelled Cheque",
+          "name_te": "నామినీ బ్యాంక్ పాస్‌బుక్ / రద్దు చేసిన చెక్",
+          "why": "Used for Direct Benefit Transfer (DBT) of approved claim funds.",
+          "why_te": "ఆమోదించిన మొత్తాన్ని నేరుగా బ్యాంక్ ఖాతాలో జమ చేయడానికి.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Claimant's Bank Branch",
+          "where_to_obtain_te": "సంబంధిత బ్యాంక్ శాఖ"
+        },
+        {
+          "id": "fd_claim_form",
+          "name": "Signed GAIS Claim Form (DFO Endorsed)",
+          "name_te": "DFO సంతకం చేసిన GAIS క్లెయిమ్ ఫారం",
+          "why": "Primary official application forwarded to the insurance provider.",
+          "why_te": "బీమా సంస్థకు పంపే అధికారిక దరఖాస్తు ఫారం.",
+          "required_status": "mandatory",
+          "where_to_obtain": "District Fisheries Office",
+          "where_to_obtain_te": "జిల్లా మత్స్యశాఖ కార్యాలయం"
+        }
+      ]
+    },
+    {
+      "id": "fishing_accident",
+      "title": "Fishing Accident & Injury",
+      "title_te": "వేట ప్రమాదం & గాయాలు",
+      "summary": "Guidance for medical emergencies, disability, or hospitalization claims during fishing activities.",
+      "summary_te": "వేట సమయంలో గాయాలు, ఆసుపత్రి ఖర్చులు లేదా అంగవైకల్య సహాయం కోసం మార్గదర్శనం.",
+      "urgent": true,
+      "emergency_first": [
+        "For active injuries or life-threatening emergencies, call 108 (Ambulance) or 112 immediately.",
+        "For sea rescue, call Coast Guard (1554) or Coastal Security (1093).",
+        "Keep all hospital admission slips, bills, and discharge summaries safely."
+      ],
+      "emergency_first_te": [
+        "తీవ్ర గాయాలు ఉన్నప్పుడు వెంటనే 108 (అంబులెన్స్) లేదా 112 కు కాల్ చేయండి.",
+        "సముద్రంలో రక్షణ కోసం 1554 (కోస్ట్ గార్డ్) లేదా 1093 (మెరైన్ పోలీస్) కు కాల్ చేయండి.",
+        "ఆసుపత్రి అడ్మిషన్ పత్రాలు, బిల్లులు మరియు డిశ్చార్జ్ సమ్మరీలను భద్రంగా ఉంచుకోండి."
+      ],
+      "department": "Department of Fisheries, AP",
+      "department_te": "ఆంధ్రప్రదేశ్ మత్స్యశాఖ",
+      "recommended_office_types": ["fisheries_district", "marine_police"],
+      "how_to_submit": "Intimate the local District Fisheries Officer and submit hospital records, fisher ID, and claim form within the applicable policy timeline.",
+      "how_to_submit_te": "స్థానిక జిల్లా మత్స్యశాఖ అధికారికి సమాచారం ఇచ్చి, ఆసుపత్రి రికార్డులు మరియు క్లెయిమ్ ఫారం సమర్పించండి.",
+      "official_links": [
+        { "title": "AP Fisheries Department", "url": "https://fisheries.ap.gov.in/" }
+      ],
+      "verification_note": "Confirm exact medical bill and disability certificate formats required by the current insurer with your District Fisheries Office.",
+      "verification_note_te": "ప్రస్తుత బీమా సంస్థ కోరే ఖచ్చితమైన వైద్య బిల్లులు మరియు అంగవైకల్య పత్రాల వివరాలను DFO వద్ద నిర్ధారించుకోండి.",
+      "documents": [
+        {
+          "id": "fa_hospital",
+          "name": "Hospital Admission, Treatment & Discharge Summary",
+          "name_te": "ఆసుపత్రి అడ్మిషన్, చికిత్స & డిశ్చార్జ్ సమ్మరీ",
+          "why": "Documents accidental injury and hospitalization period.",
+          "why_te": "ప్రమాద గాయం మరియు చికిత్స కాలాన్ని నిర్ధారిస్తుంది.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Treating Government or Registered Hospital",
+          "where_to_obtain_te": "చికిత్స పొందిన ఆసుపత్రి"
+        },
+        {
+          "id": "fa_bills",
+          "name": "Original Medical Bills & Prescriptions",
+          "name_te": "అసలు వైద్య బిల్లులు & ప్రిస్క్రిప్షన్లు",
+          "why": "Required for accidental hospitalization reimbursement (up to policy limit).",
+          "why_te": "ఆసుపత్రి ఖర్చుల రీయింబర్స్‌మెంట్ కోసం అవసరం.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Hospital billing & pharmacy",
+          "where_to_obtain_te": "ఆసుపత్రి బిల్లింగ్ మరియు మందుల షాపు"
+        },
+        {
+          "id": "fa_disability",
+          "name": "Medical Disability Certificate (if applicable)",
+          "name_te": "వైద్య అంగవైకల్య ధృవీకరణ పత్రం (వర్తిస్తే)",
+          "why": "Determines permanent total or partial disability claim eligibility.",
+          "why_te": "శాశ్వత లేదా పాక్షిక అంగవైకల్య పరిహార అర్హత కోసం.",
+          "required_status": "optional",
+          "where_to_obtain": "Government Medical Board / District Hospital",
+          "where_to_obtain_te": "ప్రభుత్వ మెడికల్ బోర్డు / జిల్లా ఆసుపత్రి"
+        },
+        {
+          "id": "fa_fir",
+          "name": "Police Report / FIR or Harbour Incident Report",
+          "name_te": "పోలీస్ నివేదిక / FIR లేదా హార్బర్ సంఘటన నివేదిక",
+          "why": "Corroborates that the injury occurred accidentally.",
+          "why_te": "గాయం ప్రమాదవశాత్తు జరిగిందని నిర్ధారించడానికి.",
+          "required_status": "recommended",
+          "where_to_obtain": "Local / Coastal Police Station",
+          "where_to_obtain_te": "స్థానిక / కోస్టల్ పోలీస్ స్టేషన్"
+        },
+        {
+          "id": "fa_fisher_id",
+          "name": "Fisher ID Card, Aadhaar & Bank Passbook Copy",
+          "name_te": "మత్స్యకారుని ID, ఆధార్ & బ్యాంక్ పాస్‌బుక్ కాపీ",
+          "why": "Confirms beneficiary identity and bank account for payout.",
+          "why_te": "గుర్తింపు మరియు బ్యాంక్ ఖాతా ధృవీకరణ కోసం.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Family records / Local Fisheries Office",
+          "where_to_obtain_te": "కుటుంబ రికార్డులు / మత్స్యశాఖ కార్యాలయం"
+        }
+      ]
+    },
+    {
+      "id": "insurance_claim",
+      "title": "Fisherman Insurance Claim (GAIS)",
+      "title_te": "మత్స్యకారుల బీమా క్లెయిమ్ (GAIS)",
+      "summary": "General preparation checklist for PMMSY Group Accident Insurance Scheme claims in Andhra Pradesh.",
+      "summary_te": "ఆంధ్రప్రదేశ్‌లో PMMSY గ్రూప్ యాక్సిడెంట్ ఇన్సూరెన్స్ క్లెయిమ్‌ల కోసం పత్రాల జాబితా.",
+      "urgent": false,
+      "emergency_first": [],
+      "emergency_first_te": [],
+      "department": "Department of Fisheries, AP & designated insurance provider",
+      "department_te": "ఆంధ్రప్రదేశ్ మత్స్యశాఖ మరియు బీమా సంస్థ",
+      "recommended_office_types": ["fisheries_district", "fisheries_state"],
+      "how_to_submit": "Confirm active policy coverage and current claim portal procedure with your District Fisheries Officer before submitting documents.",
+      "how_to_submit_te": "పత్రాలు సమర్పించే ముందు జిల్లా మత్స్యశాఖ అధికారి వద్ద పాలసీ కవరేజ్ మరియు పోర్టల్ విధానాన్ని నిర్ధారించుకోండి.",
+      "official_links": [
+        { "title": "PIB — AP GAIS Details", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2291002&lang=2&reg=48" },
+        { "title": "DoF Government of India", "url": "https://dof.gov.in" }
+      ],
+      "verification_note": "Verify exact current year insurer name and form version at the District Fisheries Office. GAIS timelines reported: 120 days intimation, 180 days full submission.",
+      "verification_note_te": "ప్రస్తుత సంవత్సరపు బీమా సంస్థ మరియు ఫారం వివరాలను జిల్లా మత్స్యశాఖ వద్ద నిర్ధారించుకోండి.",
+      "documents": [
+        {
+          "id": "ins_form",
+          "name": "Completed GAIS Claim Form",
+          "name_te": "పూర్తి చేసిన GAIS క్లెయిమ్ ఫారం",
+          "why": "Required to initiate official insurance verification.",
+          "why_te": "అధికారిక బీమా పరిశీలన ప్రారంభించడానికి అవసరం.",
+          "required_status": "mandatory",
+          "where_to_obtain": "District Fisheries Office",
+          "where_to_obtain_te": "జిల్లా మత్స్యశాఖ కార్యాలయం"
+        },
+        {
+          "id": "ins_id",
+          "name": "Aadhaar Card & Active Fisher Proof",
+          "name_te": "ఆధార్ కార్డ్ & క్రియాశీల మత్స్యకారుని రుజువు",
+          "why": "Verifies beneficiary identity and occupation.",
+          "why_te": "లబ్ధిదారుని గుర్తింపు మరియు వృత్తిని నిర్ధారిస్తుంది.",
+          "required_status": "mandatory",
+          "where_to_obtain": "UIDAI / Fisheries Office / Cooperative Society",
+          "where_to_obtain_te": "ఆధార్ / మత్స్యశాఖ కార్యాలయం"
+        },
+        {
+          "id": "ins_incident",
+          "name": "FIR / Incident Report / Hospital Records (as applicable)",
+          "name_te": "FIR / సంఘటన నివేదిక / ఆసుపత్రి రికార్డులు (వర్తించేవి)",
+          "why": "Proves the covered accidental event.",
+          "why_te": "ప్రమాద సంఘటనను నిర్ధారించడానికి.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Police Station / Treating Hospital",
+          "where_to_obtain_te": "పోలీస్ స్టేషన్ / ఆసుపత్రి"
+        },
+        {
+          "id": "ins_bank",
+          "name": "Nominee / Claimant Bank Passbook Copy",
+          "name_te": "నామినీ / క్లెయిమర్ బ్యాంక్ పాస్‌బుక్ కాపీ",
+          "why": "For direct bank transfer of approved benefits.",
+          "why_te": "ఆమోదించిన మొత్తాన్ని బ్యాంక్ ఖాతాకు పంపడానికి.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Bank Branch",
+          "where_to_obtain_te": "బ్యాంక్ శాఖ"
+        },
+        {
+          "id": "ins_heir",
+          "name": "Legal Heir / Death / Disability Certificate (case-specific)",
+          "name_te": "లీగల్ హెయిర్ / మరణ / అంగవైకల్య సర్టిఫికెట్ (సందర్భానుసారం)",
+          "why": "Supports death or disability claim category.",
+          "why_te": "మరణం లేదా అంగవైకల్య క్లెయిమ్ రకాన్ని నిర్ధారిస్తుంది.",
+          "required_status": "optional",
+          "where_to_obtain": "Tahsildar / Registrar / Medical Board",
+          "where_to_obtain_te": "తహశీల్దార్ / రిజిస్ట్రార్ / మెడికల్ బోర్డు"
+        }
+      ]
+    },
+    {
+      "id": "financial_assistance",
+      "title": "Government Financial Assistance / Ban-Period Relief",
+      "title_te": "ప్రభుత్వ ఆర్థిక సహాయం / వేట నిషేధ కాల భృతి",
+      "summary": "Documents commonly required for AP marine fishing ban relief and DBT financial assistance schemes.",
+      "summary_te": "ఆంధ్రప్రదేశ్ వేట నిషేధ కాల భృతి మరియు ప్రత్యక్ష ఆర్థిక సహాయ పథకాల కోసం సాధారణ పత్రాలు.",
+      "urgent": false,
+      "emergency_first": [],
+      "emergency_first_te": [],
+      "department": "Department of Fisheries, AP & Gram/Ward Sachivalayam",
+      "department_te": "ఆంధ్రప్రదేశ్ మత్స్యశాఖ & గ్రామ/వార్డు సచివాలయం",
+      "recommended_office_types": ["fisheries_district", "fisheries_state"],
+      "how_to_submit": "Check current scheme window and apply through your Village/Ward Secretariat or District Fisheries Office.",
+      "how_to_submit_te": "ప్రస్తుత పథకం తేదీలను తెలుసుకుని గ్రామ/వార్డు సచివాలయం లేదా జిల్లా మత్స్యశాఖ కార్యాలయంలో దరఖాస్తు చేయండి.",
+      "official_links": [
+        { "title": "AP Fisheries Department", "url": "https://fisheries.ap.gov.in/" }
+      ],
+      "verification_note": "State scheme names, amounts, and eligibility windows can change by government order. Confirm current active scheme details with your local Sachivalayam or Fisheries Office.",
+      "verification_note_te": "రాష్ట్ర ప్రభుత్వ పథకాల పేర్లు మరియు మొత్తాలు ప్రభుత్వ ఉత్తర్వుల ప్రకారం మారవచ్చు. సచివాలయం లేదా మత్స్యశాఖ వద్ద నిర్ధారించుకోండి.",
+      "documents": [
+        {
+          "id": "fin_aadhaar",
+          "name": "Aadhaar Card (linked to mobile & bank)",
+          "name_te": "ఆధార్ కార్డ్ (మొబైల్ & బ్యాంకుకు లింక్ అయినది)",
+          "why": "Identity verification for Direct Benefit Transfer (DBT).",
+          "why_te": "DBT ద్వారా నగదు బదిలీ మరియు గుర్తింపు కోసం.",
+          "required_status": "mandatory",
+          "where_to_obtain": "UIDAI / Aadhaar Seva Kendra",
+          "where_to_obtain_te": "ఆధార్ సేవా కేంద్రం"
+        },
+        {
+          "id": "fin_bank",
+          "name": "Aadhaar-Seeded Bank Account Passbook",
+          "name_te": "ఆధార్ లింక్ చేసిన బ్యాంక్ పాస్‌బుక్",
+          "why": "Receives direct benefit assistance funds.",
+          "why_te": "ఆర్థిక సహాయం నేరుగా జమ అవ్వడానికి.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Bank Branch",
+          "where_to_obtain_te": "బ్యాంక్ శాఖ"
+        },
+        {
+          "id": "fin_ration",
+          "name": "Ration / Rice Card & Residence Proof",
+          "name_te": "రేషన్ / రైస్ కార్డ్ & నివాస ధృవీకరణ",
+          "why": "Confirms Andhra Pradesh household residency.",
+          "why_te": "ఆంధ్రప్రదేశ్ కుటుంబ నివాసాన్ని నిర్ధారిస్తుంది.",
+          "required_status": "recommended",
+          "where_to_obtain": "Village/Ward Sachivalayam",
+          "where_to_obtain_te": "గ్రామ/వార్డు సచివాలయం"
+        },
+        {
+          "id": "fin_boat_fisher",
+          "name": "Registered Boat RC / Active Fisher Certificate",
+          "name_te": "పడవ RC / క్రియాశీల మత్స్యకారుని ధృవీకరణ",
+          "why": "Verifies active marine fishing livelihood.",
+          "why_te": "క్రియాశీల మత్స్యకారుని జీవనోపాధిని నిర్ధారిస్తుంది.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Fisheries Office / ReALCraft",
+          "where_to_obtain_te": "మత్స్యశాఖ కార్యాలయం / ReALCraft"
+        }
+      ]
+    },
+    {
+      "id": "fisherman_id_card",
+      "title": "Fisherman Identity Card / NFDP Registration",
+      "title_te": "మత్స్యకారుని గుర్తింపు కార్డ్ / NFDP రిజిస్ట్రేషన్",
+      "summary": "Checklist for biometric/digital Fisherman ID card under PMMSY / National Fisheries Digital Platform (NFDP).",
+      "summary_te": "PMMSY / NFDP కింద మత్స్యకారుని గుర్తింపు కార్డ్ పొందడానికి అవసరమైన పత్రాలు.",
+      "urgent": false,
+      "emergency_first": [],
+      "emergency_first_te": [],
+      "department": "Department of Fisheries, AP / DoF India (NFDP)",
+      "department_te": "ఆంధ్రప్రదేశ్ మత్స్యశాఖ / భారత మత్స్య శాఖ (NFDP)",
+      "recommended_office_types": ["fisheries_district", "fisheries_state"],
+      "how_to_submit": "Register via your District Fisheries Office, Village/Ward Secretariat, or the official NFDP portal.",
+      "how_to_submit_te": "జిల్లా మత్స్యశాఖ కార్యాలయం, సచివాలయం లేదా అధికారిక NFDP పోర్టల్ ద్వారా నమోదు చేసుకోండి.",
+      "official_links": [
+        { "title": "DoF Government of India", "url": "https://dof.gov.in" },
+        { "title": "AP Fisheries Department", "url": "https://fisheries.ap.gov.in/" }
+      ],
+      "verification_note": "Confirm current biometric card enrollment schedule with your local District Fisheries Office.",
+      "verification_note_te": "ప్రస్తుత బయోమెట్రిక్ కార్డు నమోదు షెడ్యూల్‌ను జిల్లా మత్స్యశాఖ వద్ద తెలుసుకోండి.",
+      "documents": [
+        {
+          "id": "id_aadhaar",
+          "name": "Aadhaar Card (mobile linked)",
+          "name_te": "ఆధార్ కార్డ్ (మొబైల్ లింక్ అయినది)",
+          "why": "Mandatory primary identity verification.",
+          "why_te": "తప్పనిసరి ప్రాథమిక గుర్తింపు పత్రం.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Family records / UIDAI",
+          "where_to_obtain_te": "కుటుంబ రికార్డులు / ఆధార్ కేంద్రం"
+        },
+        {
+          "id": "id_bonafide",
+          "name": "Bonafide Fisherman Certificate / Co-op Society Letter",
+          "name_te": "మత్స్యకారుని వృత్తి ధృవీకరణ / సహకార సంఘం లేఖ",
+          "why": "Certifies fishing is the applicant's occupation.",
+          "why_te": "మత్స్య వేట ప్రధాన వృత్తి అని నిర్ధారిస్తుంది.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Local Fisheries Office / Fishermen Cooperative Society",
+          "where_to_obtain_te": "స్థానిక మత్స్యశాఖ కార్యాలయం / సహకార సంఘం"
+        },
+        {
+          "id": "id_bank",
+          "name": "Bank Passbook Copy / Cancelled Cheque",
+          "name_te": "బ్యాంక్ పాస్‌బుక్ కాపీ / క్యాన్సిల్ చేసిన చెక్",
+          "why": "Links digital ID for subsidies and DBT.",
+          "why_te": "సబ్సిడీలు మరియు DBT అనుసంధానం కోసం.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Bank Branch",
+          "where_to_obtain_te": "బ్యాంక్ శాఖ"
+        },
+        {
+          "id": "id_address",
+          "name": "Address Proof (Ration Card / Voter ID)",
+          "name_te": "చిరునామా రుజువు (రేషన్ కార్డ్ / ఓటర్ ID)",
+          "why": "Confirms coastal/inland district residence in AP.",
+          "why_te": "ఆంధ్రప్రదేశ్ నివాసాన్ని నిర్ధారిస్తుంది.",
+          "required_status": "recommended",
+          "where_to_obtain": "Family records / Sachivalayam",
+          "where_to_obtain_te": "కుటుంబ రికార్డులు / సచివాలయం"
+        },
+        {
+          "id": "id_photos",
+          "name": "Passport-size Photographs (2–3 copies)",
+          "name_te": "పాస్‌పోర్ట్ సైజు ఫోటోలు (2–3 కాపీలు)",
+          "why": "Printed on identity records and application forms.",
+          "why_te": "గుర్తింపు కార్డు మరియు దరఖాస్తు ఫారం కోసం.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Local photo studio",
+          "where_to_obtain_te": "స్థానిక ఫోటో స్టూడియో"
+        },
+        {
+          "id": "id_caste",
+          "name": "Caste Certificate (if applicable)",
+          "name_te": "కుల ధృవీకరణ పత్రం (వర్తిస్తే)",
+          "why": "Needed when applying under reserved subsidy categories.",
+          "why_te": "రిజర్వ్డ్ సబ్సిడీ కేటగిరీలకు వర్తిస్తే అవసరం.",
+          "required_status": "optional",
+          "where_to_obtain": "MeeSeva / Sachivalayam",
+          "where_to_obtain_te": "మీసేవ / సచివాలయం"
+        }
+      ]
+    },
+    {
+      "id": "boat_registration",
+      "title": "Boat Registration & Fishing License (ReALCraft)",
+      "title_te": "పడవ రిజిస్ట్రేషన్ & వేట లైసెన్స్ (ReALCraft)",
+      "summary": "Official ReALCraft registration and licensing checklist for mechanized, motorized, and traditional fishing craft.",
+      "summary_te": "ReALCraft పోర్టల్ ద్వారా పడవ రిజిస్ట్రేషన్ మరియు లైసెన్స్ పొందడానికి అవసరమైన పత్రాలు.",
+      "urgent": false,
+      "emergency_first": [],
+      "emergency_first_te": [],
+      "department": "Department of Fisheries, AP — ReALCraft Registration Authority",
+      "department_te": "ఆంధ్రప్రదేశ్ మత్స్యశాఖ — ReALCraft రిజిస్ట్రేషన్ విభాగం",
+      "recommended_office_types": ["fisheries_district", "fisheries_state"],
+      "how_to_submit": "Register as a Vessel Owner on realcraft.gov.in, upload scanned documents and vessel photos, then complete inspection/verification at the District Fisheries Office.",
+      "how_to_submit_te": "realcraft.gov.in పోర్టల్‌లో పత్రాలు మరియు పడవ ఫోటోలు అప్‌లోడ్ చేసి, జిల్లా మత్స్యశాఖ కార్యాలయంలో భౌతిక తనిఖీ పూర్తి చేయండి.",
+      "official_links": [
+        { "title": "ReALCraft Official Portal", "url": "https://realcraft.gov.in" },
+        { "title": "AP Fisheries Department", "url": "https://fisheries.ap.gov.in/" }
+      ],
+      "verification_note": "Fees, inspection requirements, and fishing license renewals depend on vessel category (mechanized/motorized/traditional). Confirm with your local DFO.",
+      "verification_note_te": "ఫీజులు మరియు తనిఖీ నిబంధనలు పడవ రకాన్ని బట్టి మారతాయి. DFO వద్ద నిర్ధారించుకోండి.",
+      "documents": [
+        {
+          "id": "br_aadhaar",
+          "name": "Owner Aadhaar Card / ID Proof (PAN / Voter ID)",
+          "name_te": "యజమాని ఆధార్ కార్డ్ / గుర్తింపు పత్రం",
+          "why": "Verifies vessel owner identity and OTP login on ReALCraft.",
+          "why_te": "ReALCraft పోర్టల్‌లో యజమాని గుర్తింపు కోసం.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Owner records",
+          "where_to_obtain_te": "యజమాని రికార్డులు"
+        },
+        {
+          "id": "br_builder",
+          "name": "Builder Certificate / Purchase Invoice & Engine Specs",
+          "name_te": "పడవ బిల్డర్ సర్టిఫికెట్ / ఇన్‌వాయిస్ & ఇంజిన్ వివరాలు",
+          "why": "Records vessel dimensions (LOA, breadth, depth), tonnage, and engine HP.",
+          "why_te": "పడవ కొలతలు మరియు ఇంజిన్ సామర్థ్యాన్ని నిర్ధారిస్తుంది.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Boat builder / seller / engine dealer",
+          "where_to_obtain_te": "పడవ నిర్మాత / విక్రేత / డీలర్"
+        },
+        {
+          "id": "br_photos",
+          "name": "Vessel Photographs (side, bow, stern, engine)",
+          "name_te": "పడవ ఫోటోలు (వైపు, ముందు, వెనుక, ఇంజిన్)",
+          "why": "Visual verification for registration certificate (RC).",
+          "why_te": "రిజిస్ట్రేషన్ సర్టిఫికెట్ తనిఖీ కోసం.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Clear photos taken at harbour/landing center",
+          "where_to_obtain_te": "హార్బర్‌లో తీసిన స్పష్టమైన ఫోటోలు"
+        },
+        {
+          "id": "br_address",
+          "name": "Andhra Pradesh Address Proof",
+          "name_te": "ఆంధ్రప్రదేశ్ చిరునామా రుజువు",
+          "why": "Establishes registration district jurisdiction.",
+          "why_te": "రిజిస్ట్రేషన్ జిల్లా పరిధిని నిర్ధారిస్తుంది.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Aadhaar / Ration Card / Voter ID",
+          "where_to_obtain_te": "ఆధార్ / రేషన్ కార్డ్ / ఓటర్ ID"
+        },
+        {
+          "id": "br_prev_rc",
+          "name": "Previous RC / Transfer / Deregistration Certificate (if second-hand)",
+          "name_te": "పాత RC / బదిలీ పత్రం (పాత పడవ అయితే)",
+          "why": "Needed only for ownership transfer or replacement vessels.",
+          "why_te": "పాత పడవ కొనుగోలు లేదా మార్పిడికి మాత్రమే అవసరం.",
+          "required_status": "optional",
+          "where_to_obtain": "Previous owner / Fisheries Office",
+          "where_to_obtain_te": "పాత యజమాని / మత్స్యశాఖ కార్యాలయం"
+        },
+        {
+          "id": "br_sig",
+          "name": "Digital Signature Scan",
+          "name_te": "డిజిటల్ సంతకం స్కాన్",
+          "why": "Required for ReALCraft profile and catch certificate integration.",
+          "why_te": "ReALCraft ఆన్‌లైన్ పోర్టల్ కోసం అవసరం.",
+          "required_status": "recommended",
+          "where_to_obtain": "Scanned photo of owner's signature on white paper",
+          "where_to_obtain_te": "తెల్ల కాగితంపై సంతకం స్కాన్ కాపీ"
+        }
+      ]
+    },
+    {
+      "id": "equipment_subsidy",
+      "title": "Fishing Equipment / Boat & Net Subsidy",
+      "title_te": "వేట పరికరాలు / పడవ & వలల సబ్సిడీ",
+      "summary": "Common checklist for PMMSY and state fisheries equipment, nets, ice box, or engine subsidy applications.",
+      "summary_te": "PMMSY మరియు రాష్ట్ర మత్స్యశాఖ వలలు, ఐస్ బాక్స్, ఇంజిన్ సబ్సిడీ దరఖాస్తుల కోసం పత్రాలు.",
+      "urgent": false,
+      "emergency_first": [],
+      "emergency_first_te": [],
+      "department": "Department of Fisheries, AP (PMMSY / State Unit)",
+      "department_te": "ఆంధ్రప్రదేశ్ మత్స్యశాఖ (PMMSY విభాగం)",
+      "recommended_office_types": ["fisheries_district", "fisheries_state"],
+      "how_to_submit": "Confirm open subsidy components, quotas, and beneficiary share with your District Fisheries Office before purchasing equipment.",
+      "how_to_submit_te": "పరికరాలు కొనుగోలు చేసే ముందు జిల్లా మత్స్యశాఖ కార్యాలయంలో సబ్సిడీ కోటా మరియు అర్హతను నిర్ధారించుకోండి.",
+      "official_links": [
+        { "title": "DoF / PMMSY Portal", "url": "https://dof.gov.in" },
+        { "title": "AP Fisheries Department", "url": "https://fisheries.ap.gov.in/" }
+      ],
+      "verification_note": "Subsidy percentages and beneficiary categories (General vs SC/ST/Women) depend on the active annual PMMSY/state plan. Verify before spending money.",
+      "verification_note_te": "సబ్సిడీ శాతం మరియు అర్హత నియమాలు వార్షిక ప్రణాళికపై ఆధారపడి ఉంటాయి. కొనుగోలుకు ముందుగా నిర్ధారించుకోండి.",
+      "documents": [
+        {
+          "id": "eq_id",
+          "name": "Aadhaar Card & Fisher ID Card",
+          "name_te": "ఆధార్ కార్డ్ & మత్స్యకారుని ID కార్డ్",
+          "why": "Verifies active fisher identity.",
+          "why_te": "క్రియాశీల మత్స్యకారుని గుర్తింపు కోసం.",
+          "required_status": "mandatory",
+          "where_to_obtain": "UIDAI / Fisheries Office",
+          "where_to_obtain_te": "ఆధార్ / మత్స్యశాఖ కార్యాలయం"
+        },
+        {
+          "id": "eq_bank",
+          "name": "Bank Passbook Copy",
+          "name_te": "బ్యాంక్ పాస్‌బుక్ కాపీ",
+          "why": "Used for subsidy credit or beneficiary verification.",
+          "why_te": "సబ్సిడీ జమ మరియు ధృవీకరణ కోసం.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Bank Branch",
+          "where_to_obtain_te": "బ్యాంక్ శాఖ"
+        },
+        {
+          "id": "eq_caste",
+          "name": "Caste Certificate (if claiming enhanced SC/ST/Women subsidy)",
+          "name_te": "కుల ధృవీకరణ పత్రం (వర్తిస్తే)",
+          "why": "Supports category-based higher subsidy eligibility.",
+          "why_te": "అదనపు సబ్సిడీ అర్హత కోసం.",
+          "required_status": "optional",
+          "where_to_obtain": "MeeSeva / Sachivalayam",
+          "where_to_obtain_te": "మీసేవ / సచివాలయం"
+        },
+        {
+          "id": "eq_quotation",
+          "name": "Equipment Quotation / Invoice (as instructed by DFO)",
+          "name_te": "పరికరాల కొటేషన్ / ఇన్‌వాయిస్ (DFO సూచన ప్రకారం)",
+          "why": "Required to assess unit cost and approved supplier details.",
+          "why_te": "ధర మరియు ఆమోదించిన సరఫరాదారు వివరాల కోసం.",
+          "required_status": "recommended",
+          "where_to_obtain": "Authorized marine equipment vendor",
+          "where_to_obtain_te": "అధీకృత వేట పరికరాల విక్రేత"
+        }
+      ]
+    },
+    {
+      "id": "welfare_scheme",
+      "title": "Government Welfare Scheme Application",
+      "title_te": "ప్రభుత్వ సంక్షేమ పథకం దరఖాస్తు",
+      "summary": "General preparation checklist for central/state fisheries welfare schemes.",
+      "summary_te": "కేంద్ర మరియు రాష్ట్ర మత్స్యకారుల సంక్షేమ పథకాల దరఖాస్తు కోసం సాధారణ పత్రాలు.",
+      "urgent": false,
+      "emergency_first": [],
+      "emergency_first_te": [],
+      "department": "Department of Fisheries, AP / Gram-Ward Sachivalayam",
+      "department_te": "ఆంధ్రప్రదేశ్ మత్స్యశాఖ / గ్రామ-వార్డు సచివాలయం",
+      "recommended_office_types": ["fisheries_district", "fisheries_state"],
+      "how_to_submit": "Check specific scheme guidelines on myScheme or at your local Fisheries Office / Sachivalayam.",
+      "how_to_submit_te": "myScheme పోర్టల్‌లో లేదా స్థానిక మత్స్యశాఖ / సచివాలయంలో ఖచ్చితమైన పథకం నిబంధనలను తెలుసుకోండి.",
+      "official_links": [
+        { "title": "myScheme Official Portal", "url": "https://www.myscheme.gov.in" },
+        { "title": "AP Fisheries Department", "url": "https://fisheries.ap.gov.in/" }
+      ],
+      "verification_note": "Each scheme has its own specific rules. Confirm mandatory documents before applying.",
+      "verification_note_te": "ప్రతి పథకానికి వేర్వేరు నియమాలు ఉంటాయి. దరఖాస్తుకు ముందుగా నిర్ధారించుకోండి.",
+      "documents": [
+        {
+          "id": "ws_aadhaar",
+          "name": "Aadhaar Card & Mobile Number",
+          "name_te": "ఆధార్ కార్డ్ & మొబైల్ నంబర్",
+          "why": "Primary identity and OTP verification.",
+          "why_te": "గుర్తింపు మరియు OTP ధృవీకరణ కోసం.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Family records",
+          "where_to_obtain_te": "కుటుంబ రికార్డులు"
+        },
+        {
+          "id": "ws_bank",
+          "name": "Bank Passbook Copy",
+          "name_te": "బ్యాంక్ పాస్‌బుక్ కాపీ",
+          "why": "Needed for DBT benefits.",
+          "why_te": "DBT ప్రయోజనాల కోసం.",
+          "required_status": "mandatory",
+          "where_to_obtain": "Bank Branch",
+          "where_to_obtain_te": "బ్యాంక్ శాఖ"
+        },
+        {
+          "id": "ws_fisher",
+          "name": "Fisherman ID / Occupation Certificate",
+          "name_te": "మత్స్యకారుని ID / వృత్తి ధృవీకరణ పత్రం",
+          "why": "Establishes eligibility for fisheries-specific schemes.",
+          "why_te": "మత్స్యకారుల పథకాల అర్హత కోసం.",
+          "required_status": "recommended",
+          "where_to_obtain": "Fisheries Office / Cooperative Society",
+          "where_to_obtain_te": "మత్స్యశాఖ కార్యాలయం / సహకార సంఘం"
+        },
+        {
+          "id": "ws_ration",
+          "name": "Ration / Family Card & Photo",
+          "name_te": "రేషన్ / కుటుంబ కార్డ్ & ఫోటో",
+          "why": "Household eligibility verification.",
+          "why_te": "కుటుంబ అర్హత ధృవీకరణ కోసం.",
+          "required_status": "recommended",
+          "where_to_obtain": "Village/Ward Sachivalayam",
+          "where_to_obtain_te": "గ్రామ/వార్డు సచివాలయం"
+        }
+      ]
+    },
+    {
+      "id": "other_fisheries",
+      "title": "Other Fisheries-Related Problems",
+      "title_te": "ఇతర మత్స్యశాఖ సంబంధిత సమస్యలు",
+      "summary": "General checklist when visiting a District Fisheries Office for grievances, cooperative issues, or license queries.",
+      "summary_te": "ఫిర్యాదులు, సహకార సంఘం సమస్యలు లేదా లైసెన్స్ సందేహాల కోసం మత్స్యశాఖను సంప్రదించేటప్పుడు తీసుకెళ్లాల్సినవి.",
+      "urgent": false,
+      "emergency_first": [],
+      "emergency_first_te": [],
+      "department": "District Fisheries Office, AP",
+      "department_te": "జిల్లా మత్స్యశాఖ కార్యాలయం, AP",
+      "recommended_office_types": ["fisheries_district", "fisheries_state"],
+      "how_to_submit": "Write a brief request explaining your issue and submit it with copies of relevant IDs/references to the District Fisheries Office.",
+      "how_to_submit_te": "మీ సమస్యను క్లుప్తంగా రాసి, సంబంధిత గుర్తింపు పత్రాల కాపీలతో జిల్లా మత్స్యశాఖ కార్యాలయంలో సమర్పించండి.",
+      "official_links": [
+        { "title": "AP Fisheries Department", "url": "https://fisheries.ap.gov.in/" }
+      ],
+      "verification_note": "Contact the office first to confirm which officer handles your specific issue.",
+      "verification_note_te": "మీ సమస్యను ఏ అధికారి చూస్తారో ముందుగా ఫోన్ చేసి నిర్ధారించుకోండి.",
+      "documents": [
+        {
+          "id": "ot_letter",
+          "name": "Written Request / Grievance Application",
+          "name_te": "రాతపూర్వక దరఖాస్తు / ఫిర్యాదు పత్రం",
+          "why": "Clearly explains the issue and desired assistance.",
+          "why_te": "మీ సమస్యను మరియు కోరుకునే సహాయాన్ని స్పష్టంగా తెలియజేస్తుంది.",
+          "required_status": "recommended",
+          "where_to_obtain": "Self-written or Village/Ward Sachivalayam helpdesk",
+          "where_to_obtain_te": "స్వయంగా లేదా సచివాలయం సహాయ కేంద్రం"
+        },
+        {
+          "id": "ot_id",
+          "name": "Aadhaar / Fisherman ID Card Copy",
+          "name_te": "ఆధార్ / మత్స్యకారుని ID కార్డ్ కాపీ",
+          "why": "Identifies the applicant for follow-up.",
+          "why_te": "దరఖాస్తుదారుని గుర్తింపు కోసం.",
+          "required_status": "recommended",
+          "where_to_obtain": "Family records",
+          "where_to_obtain_te": "కుటుంబ రికార్డులు"
+        },
+        {
+          "id": "ot_refs",
+          "name": "Earlier Case Reference / Boat RC / Receipts (if any)",
+          "name_te": "మునుపటి రిఫరెన్స్ / పడవ RC / రశీదులు (ఉంటే)",
+          "why": "Helps officers locate your existing records faster.",
+          "why_te": "మీ పాత రికార్డులను త్వరగా గుర్తించడానికి సహాయపడుతుంది.",
+          "required_status": "optional",
+          "where_to_obtain": "Personal records",
+          "where_to_obtain_te": "వ్యక్తిగత రికార్డులు"
+        }
+      ]
+    }
+  ]
+}
