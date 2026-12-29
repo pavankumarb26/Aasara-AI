@@ -117,6 +117,10 @@ class CorsConfigurationTests(unittest.TestCase):
         def health():
             return jsonify({"status": "healthy"})
 
+        @self.app.route("/api/healthcare/dependents/<int:dependent_id>/check-ins", methods=["POST"])
+        def checkins(dependent_id):
+            return jsonify({"success": True})
+
         self.client = self.app.test_client()
 
     def test_allowed_origins_and_authorization_preflight(self):
@@ -142,6 +146,27 @@ class CorsConfigurationTests(unittest.TestCase):
             "/api/health", headers={"Origin": "https://unapproved.example"}
         )
         self.assertNotIn("Access-Control-Allow-Origin", response.headers)
+
+    def test_healthcare_checkin_preflight_allows_idempotency_key(self):
+        for origin in (
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+            "https://aasara-ai-frontend.onrender.com",
+        ):
+            response = self.client.options(
+                "/api/healthcare/dependents/1/check-ins",
+                headers={
+                    "Origin": origin,
+                    "Access-Control-Request-Method": "POST",
+                    "Access-Control-Request-Headers": "authorization,content-type,idempotency-key",
+                },
+            )
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.headers.get("Access-Control-Allow-Origin"), origin)
+            allowed = response.headers.get("Access-Control-Allow-Headers", "").lower()
+            self.assertIn("authorization", allowed)
+            self.assertIn("content-type", allowed)
+            self.assertIn("idempotency-key", allowed)
 
 
 if __name__ == "__main__":

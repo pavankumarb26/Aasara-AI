@@ -14,7 +14,7 @@ def configure_cors(app):
         app,
         resources={r"/api/*": {"origins": list(ALLOWED_ORIGINS)}},
         methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-        allow_headers=["Authorization", "Content-Type"],
+        allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],
         supports_credentials=False,
         max_age=600,
     )
